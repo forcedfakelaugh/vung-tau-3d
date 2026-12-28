@@ -43,25 +43,19 @@ function draw(list, close) {
 }
 const shape = (level, least, off) => draw(rings(level).filter(r => area(r) > least).map(r => thin([...r, r[0]], off).slice(0, -1)).filter(r => r.length > 2), true);
 
-// Main roads light up outwards from Bãi Trước, one group for each step of the loading.
-const out = ([x, z]) => Math.hypot(x + 1007, z + 752), length = p => p.reduce((s, q, i) => i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0);
-const STEPS = 6, main = roads.filter(r => /^(primary|secondary|tertiary)$/.test(r[0])).map(([, , c]) => { const p = []; for (let i = 0; i < c.length; i += 2) p.push([c[i], c[i + 1]]); return out(p[0]) > out(p.at(-1)) ? p.reverse() : p; });      // each starts at its nearer end, so it grows outwards
-const away = p => out(p[p.length >> 1]);
-main.sort((a, b) => away(a) - away(b));
-const near = main.filter(p => away(p) < 7500), share = near.length / STEPS, groups = Array.from({ length: STEPS }, (_, k) => k === STEPS - 1 ? main.slice(Math.floor(k * share)) : main.slice(Math.floor(k * share), Math.floor((k + 1) * share)));
+const main = roads.filter(r => /^(primary|secondary|tertiary)$/.test(r[0])).map(([, , c]) => { const p = []; for (let i = 0; i < c.length; i += 2) p.push([c[i], c[i + 1]]); return p; });
 const words = [['Núi Lớn', -1760, -2960], ['Núi Nhỏ', -640, 640], ['Bãi Trước', -1750, -560], ['Bãi Sau', 2150, -700]];
 const u = v => Math.round(v / UNIT), light = marks.lighthouse, X = [-2900, 3300], Z = [-6300, 1900];
-const svg = `<svg viewBox="${u(X[0])} ${u(Z[0])} ${u(X[1] - X[0])} ${u(Z[1] - Z[0])}" aria-hidden="true">
-<path class="land" d="${shape(low, 8000, 9)}"/>
+const sheet = inside => `<svg viewBox="${u(X[0])} ${u(Z[0])} ${u(X[1] - X[0])} ${u(Z[1] - Z[0])}" aria-hidden="true">${inside}</svg>`;
+// Three sheets: the land with pale roads, the same roads in ink behind a window that slides up from the cape (#load .window in index.html), and the names with the lighthouse.
+const svg = [sheet(`<path class="land" d="${shape(low, 8000, 9)}"/>
 <path class="hill" d="${shape(30, 40000, 10)}"/>
 <path class="hill" d="${shape(110, 20000, 10)}"/>
-<defs>${groups.map((g, k) => `<path id="way${k}" d="${draw(g.map(p => thin(p, 7)), false)}"/>`).join('\n')}
-<linearGradient id="ray"><stop stop-color="#fffbe9" stop-opacity=".85"/><stop offset="1" stop-color="#fffbe9" stop-opacity="0"/></linearGradient></defs>
-${groups.map((_, k) => `<use class="dim" href="#way${k}"/>`).join('')}
-${groups.map((g, k) => `<use class="way" href="#way${k}" style="--l:${Math.ceil(Math.max(...g.map(length)) / UNIT) + 9}"/>`).join('')}
+<path id="ways" d="${draw(main.map(p => thin(p, 7)), false)}"/>`),
+`<div class="window"><div>${sheet('<use href="#ways"/>')}</div></div>`,
+sheet(`<linearGradient id="ray"><stop stop-color="#fffbe9" stop-opacity=".85"/><stop offset="1" stop-color="#fffbe9" stop-opacity="0"/></linearGradient>
 <g transform="translate(${light.map(u).join(' ')})"><path class="ray" fill="url(#ray)" d="M0 0L430-62A434 434 0 0 1 430 62z"/><circle class="lamp" r="9"/></g>
-${words.map(([t, x, z]) => `<text${t.startsWith('Bãi') ? ' class="sea"' : ''} x="${u(x)}" y="${u(z)}">${t}</text>`).join('')}
-</svg>`;
+${words.map(([t, x, z]) => `<text${t.startsWith('Bãi') ? ' class="sea"' : ''} x="${u(x)}" y="${u(z)}">${t}</text>`).join('')}`)].join('\n');
 const page = fs.readFileSync(at('index.html'), 'utf8'), made = page.replace(/<!-- load_map -->[^]*?<!-- \/load_map -->/, () => `<!-- load_map -->${svg}<!-- /load_map -->`);
 if (!made.includes(svg)) throw new Error('index.html: thiếu chỗ đặt bản đồ lúc tải (load_map)');
 if (made !== page) fs.writeFileSync(at('index.html'), made);

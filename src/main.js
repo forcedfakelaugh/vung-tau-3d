@@ -66,8 +66,8 @@ const flood = new THREE.SpotLight('#ffe2b0', 0, 160, .3, .7, 1.6);
 scene.add(flood, flood.target);
 
 const rest = () => new Promise(r => setTimeout(r));
-// The map in index.html lights one group of roads for each part that is really done.
-const ways = [...document.querySelectorAll('#load .way')], lit = n => { for (const w of ways.slice(0, n)) w.classList.add('on'); };
+// The roads on the map in index.html move on towards the next mark with each part that is really done.
+const lit = n => reach(...[[.5, 3], [.6, 3], [.7, 3], [.8, 3.5], [.95, 4], [1, .7]][n - 1]);
 const world = makeWorld({ renderer, camera, small }), fail = e => { again('Không tải được dữ liệu thành phố.'); throw e; };
 const city = await world.open().catch(fail), M = city.marks;
 const { data, h, decks, front } = await world.wait.field.catch(fail); city.seafront = front; lit(1);      // as completed by parkLayout.js in the worker, ground included
