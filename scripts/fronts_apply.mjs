@@ -8,7 +8,7 @@ import { makeHeight } from '../src/height.js';
 import { hasHotel, houseKey } from '../src/places.js';
 import { tradeOf, sameName } from './place_names.mjs';
 import { matchFronts } from './match_fronts.mjs';
-import { openYards, clearPavement, isShop } from './open_yards.mjs';
+import { openYards, clearPavement, clearRoads, isShop } from './open_yards.mjs';
 import { project, plain } from './streets_model.mjs';
 
 const at = f => new URL(`../${f}`, import.meta.url), J = f => JSON.parse(fs.readFileSync(at(f))), city = J('public/data/world.json'), G = city.grid, step = process.argv[2];
@@ -197,9 +197,10 @@ if (step === 'heights') {
   }
   const { touched, gone } = openYards(tiles, strips);
   const named = J('public/data/p/streets.json'), pavement = clearPavement(tiles, city.roads.filter((r, i) => named.streets[named.roads[i]] === 'Bình Giã').map(r => r[2]), 8.6);
-  for (const i of pavement.touched) touched.add(i);
+  const road = clearRoads(tiles, city.roads, .6);
+  for (const i of [...pavement.touched, ...road.touched]) touched.add(i);
   for (const i of touched) fs.writeFileSync(at(`public/data/t/${keys[i]}.json`), JSON.stringify(tiles[i]));
-  console.log(gone, 'guessed yard walls opened before', strips.length, 'shops');
+  console.log(gone, 'guessed yard walls opened before', strips.length, 'shops,', road.gone, 'taken off the roads');
   keys.forEach((k, t) => { if (fs.existsSync(at(`public/data/p/${k}.json`)) || Object.keys(P[t].houses).length) fs.writeFileSync(at(`public/data/p/${k}.json`), JSON.stringify(P[t])); });
   city.paints = palette; fs.writeFileSync(at('public/data/world.json'), JSON.stringify(city)); console.log(palette.length, 'paints,', bytes, 'bytes in p/');
 }

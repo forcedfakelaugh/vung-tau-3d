@@ -18,6 +18,7 @@ Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commi
 - 28/12/2026: nước rút thì đá nổi lên, chạy xe ra Hòn Bà được. `src/tide.js` tính triều từ mặt trăng, mặt trời theo ngày thật và thanh Giờ (`?date=2027-01-22&time=8` để thử); ngưỡng `DRY` khớp theo lichnuoc.com, lệch khoảng 15 đến 30 phút. `src/reef.js` là bãi đá: mặt biển đứng yên, đá lên xuống. Đoán: bề ngang và hình dạng bãi đá, chưa so ảnh thật.
 - 28/12/2026: xe đẩy bị cấm ở vỉa hè (chủ dự án nói), nên tủ kính, xe đẩy chỉ đứng sát cửa quán ăn, tỉ lệ 24 % đếm từ khoảng 58 mặt tiền (`CART` trong `src/pavement-sample.js`; trước là 62 %). Bỏ hẳn xe bánh mì, bánh khọt, cà phê, dừa trên vỉa hè, quảng trường và đường dạo biển (`src/people-places.js`); trên bãi cát còn giữ.
 - 28/12/2026: cổng Hòn Bà dựng lại theo ảnh: mái thẳng, tên thật, câu đối, phượng chầu mặt trời; bỏ lồng đèn và nhà trắng phía sau (`src/honba.js`). Đoán: dấu của vài chữ trong câu đối, chữ cuối "THÀNH", kích thước.
+- 28/12/2026: tường rào, cổng xếp do máy đoán lọt ra lòng đường (chủ dự án thấy ở góc Kim Minh): `clearRoads` trong `scripts/open_yards.mjs` gỡ 137 đoạn nằm trong hoặc cách mép đường dưới 0,6 m; tường chép từ ảnh giữ nguyên.
 
 ## Phạm Hồng Thái: còn lại sau vòng một
 Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.

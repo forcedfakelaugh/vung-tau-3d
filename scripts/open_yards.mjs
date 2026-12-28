@@ -36,3 +36,19 @@ export function clearPavement(tiles, lines, room) {
   tiles.forEach((t, i) => { const n = t.yards?.length; if (!n) return; t.yards = t.yards.filter(([a, b, c, d]) => ![0, .25, .5, .75, 1].some(k => near(a + (c - a) * k, b + (d - b) * k))); if (t.yards.length < n) { touched.add(i); gone += n - t.yards.length; } });
   return { touched, gone };
 }
+
+// Guessed yard walls and gates that ended up in a carriageway, or within `room` metres of its edge: prepare.py laid them before the streets got their
+// real widths and lines. Walls copied from photos carry a style (sixth number) and stay. roads: [kind, width, [x, z, ...]] as in world.json.
+const DRIVEN = /^(primary|secondary|tertiary|trunk|residential|unclassified|living_street)/;
+export function clearRoads(tiles, roads, room) {
+  const C = 25, cells = new Map(), touched = new Set(); let gone = 0;
+  for (const [kind, w, p] of roads) if (DRIVEN.test(kind)) for (let i = 0; i + 3 < p.length; i += 2) {
+    const [a, b, c, d] = p.slice(i, i + 4), r = w / 2 + room;
+    for (let u = Math.floor((Math.min(a, c) - r) / C); u <= Math.floor((Math.max(a, c) + r) / C); u++) for (let v = Math.floor((Math.min(b, d) - r) / C); v <= Math.floor((Math.max(b, d) + r) / C); v++) { const k = `${u},${v}`; (cells.get(k) ?? cells.set(k, []).get(k)).push([a, b, c - a, d - b, r]); }
+  }
+  const inRoad = (x, z) => (cells.get(`${Math.floor(x / C)},${Math.floor(z / C)}`) ?? []).some(([a, b, e, f, r]) => { const t = Math.min(Math.max(((x - a) * e + (z - b) * f) / (e * e + f * f || 1), 0), 1); return Math.hypot(x - a - e * t, z - b - f * t) < r; });
+  tiles.forEach((t, i) => { const n = t.yards?.length; if (!n) return;
+    t.yards = t.yards.filter(([a, b, c, d, , style]) => { if (style) return true; const m = Math.ceil(Math.hypot(c - a, d - b)) || 1; for (let k = 0; k <= m; k++) if (inRoad(a + (c - a) * k / m, b + (d - b) * k / m)) return false; return true; });
+    if (t.yards.length < n) { touched.add(i); gone += n - t.yards.length; } });
+  return { touched, gone };
+}
