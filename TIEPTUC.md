@@ -15,6 +15,7 @@ Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commi
 - 28/12/2026: hẻm 107 Trần Phú (`src/sites/hem107`) và người chụp hình cố định ở đó, ở Cổng Trời, ở bãi cỏ Nghinh Phong. Thêm chỗ chụp hình mới: khai `people` trong `plan.js` của địa danh (xem `src/sites/README.md`). Hẻm 107 mức Nhẹ thêm khoảng 10 lệnh vẽ và tới 9 % tam giác tại chỗ, quá mức cho phép mỗi lần nhưng còn dưới trần (89/200, 207/700 nghìn). Đoán: chiều cao, chiều sâu trong hẻm và mặt sau hai nhà. Chủ dự án nói còn vài chỗ chụp hình nữa, chưa kể tên.
 - 28/12/2026: xe chạy xuyên được hàng cỏ ở con lươn (`src/streets-median.js`); thân cây, cột đèn, rào sắt, vòng xoay vẫn chặn.
 - 28/12/2026: lúc tải hiện bản đồ tĩnh nhúng trong `index.html` (sinh bằng `scripts/load_map.mjs`, `rebuild.sh` tự chạy); đường lan đều từ mũi lên theo tiến độ thật, tia hải đăng quay (`reach` trong `index.html`, `lit` trong `src/main.js`); chỉ dùng transform nên không khựng khi máy bận.
+- 28/12/2026: nước rút thì đá nổi lên, chạy xe ra Hòn Bà được. `src/tide.js` tính triều từ mặt trăng, mặt trời theo ngày thật và thanh Giờ (`?date=2027-01-22&time=8` để thử); ngưỡng `DRY` khớp theo lichnuoc.com, lệch khoảng 15 đến 30 phút. `src/reef.js` là bãi đá: mặt biển đứng yên, đá lên xuống. Đoán: bề ngang và hình dạng bãi đá, chưa so ảnh thật.
 
 ## Phạm Hồng Thái: còn lại sau vòng một
 Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.

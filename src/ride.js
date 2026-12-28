@@ -13,8 +13,9 @@ const NOSE = .85, TYRE = .35;                             // the front wheel run
 const KEY = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r', ShiftLeft: 'run', ShiftRight: 'run', KeyQ: 'back' };
 
 // Scooter riding, seen through the rider's eyes or from behind. `solids` are hand-built landmarks: solids.js finds their floors and walls.
+// `rough(x, z)`: bare rocks, where one can only creep along.
 // `ready(x, z, r)`: are the houses round here loaded. Until they are, the scooter stands still.
-export function makeRide({ city, height, land, collider: { move, indoors }, ready, scene, camera, dom, solids, uniforms, still, onExit }) {
+export function makeRide({ city, height, rough = () => false, land, collider: { move, indoors }, ready, scene, camera, dom, solids, uniforms, still, onExit }) {
   const { x0, z0, nx, nz, step } = city.grid;
   const p = { x: 0, y: 0, z: 0 }, held = new Set(), vel = new THREE.Vector2();
   let on = false, paused = false, waiting = null, yaw = 0, pitch = 0, fall = 0, orbit;
@@ -181,7 +182,7 @@ export function makeRide({ city, height, land, collider: { move, indoors }, read
 
   // Throttle, brake and steering. The view turns with the scooter and drifts back to straight ahead.
   function drive(f, s, dt, fast) {
-    const wet = height(p.x, p.z) < -.2 && p.y < 0, top = wet ? 2 : fast ? FAST : CRUISE;
+    const wet = height(p.x, p.z) < -.2 && p.y < 0, top = wet ? 2 : rough(p.x, p.z) ? 3.5 : fast ? FAST : CRUISE;
     if (f > 0) speed += (speed < 0 ? 14 : speed < top ? (fast ? 6 : 4.5) * f : -5) * dt;
     else if (f < 0) speed = speed > 0 ? Math.max(speed - 14 * dt, 0) : Math.max(speed - 4 * dt, -2);
     else speed *= Math.exp(-dt * .7);

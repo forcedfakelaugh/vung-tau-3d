@@ -61,7 +61,7 @@ Việc không thuộc riêng một tuyến, giữ nguyên từ kế hoạch cũ.
 - [ ] Nhà xây sau giữa năm 2023, nhiều nhất ở ven biển Chí Linh, gồm Blanca City và Sun World (khai trương 02/2026)
 - [ ] Đường nhánh và khu dân cư có ảnh (hiện 31,5% chiều dài đường có ảnh gần đó)
 - [ ] Hẻm chưa có ảnh: theo kiểu nhà của khu lân cận, ghi là đoán
-- [ ] Hòn Bà lúc thủy triều xuống đi bộ ra được
+- [x] Hòn Bà lúc thủy triều xuống ra được (28/12/2026, `src/tide.js`, `src/reef.js`)
 - [ ] Quán ăn, xe đẩy, chợ đông theo giờ; thuyền thúng, ghe cá ở Bến Đá
 - [ ] Âm thanh: sóng, xe máy, chợ, chuông nhà thờ
 - [ ] Mưa, mùa gió, lễ Tết, Lễ hội Nghinh Ông

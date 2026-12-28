@@ -10,6 +10,7 @@ import { makeTerrain } from './terrain.js';
 import { makeFarCity } from './city-far.js';
 import { makeDecks } from './decks.js';
 import { makeSea } from './sea.js';
+import { makeReef } from './reef.js';
 import { makeBuildings } from './buildings.js';
 import { makeTrees, planted } from './trees.js';
 import { makeChrist, makeLighthouse } from './landmarks.js';
@@ -52,11 +53,11 @@ const camera = new THREE.PerspectiveCamera(42, 1, 4, 40000);
 
 const uniforms = { uTime: { value: 0 }, uNight: { value: 0 } };
 const glowing = [];
-let beam, hour = 9;
+let beam, reef, hour = 9;
 const air = makeAtmosphere({ scene, camera, renderer, uniforms });
 function setTime(t) {
   hour = t;
-  air.setTime(t);
+  air.setTime(t); reef?.setTime(t);
   for (const m of glowing) m.emissiveIntensity = m.userData.night * uniforms.uNight.value;
   if (beam) beam.visible = uniforms.uNight.value > .5;
   flood.intensity = 5000 * uniforms.uNight.value;
@@ -84,6 +85,7 @@ const ctx = { cleared, streetLife, scene, camera, renderer, city, land, roads, w
 const windows = groundUniforms(roads, (await world.wait.cover.catch(fail)).cover, city, world.state, renderer, small), terrain = makeTerrain(city, h); lit(2); await rest();
 const { blocks } = await world.wait.far.catch(fail), farCity = makeFarCity(blocks, world.state, uniforms); scene.add(terrain.group, farCity.group, makeDecks(decks, land)); lit(3); await rest();
 scene.add(makeSea(city, uniforms, (await world.wait.sea.catch(fail)).bed)); lit(4); await rest();
+reef = makeReef(city); scene.add(reef.mesh); reef.setTime(hour);
 const seafront = makeSeafront(city, land, renderer, uniforms);
 // Animated pedestrians replace the placeholder beach crowd, even when loaded later.
 seafront.group.traverse(o => {
@@ -170,7 +172,7 @@ const view = ([, [x, z], , up, off], isSite = false) => {
   if (isSite && camera.aspect < 1) t.y -= Math.min(up * .5, Math.hypot(...off) * scale * .055);
   return { t, c: t.clone().addScaledVector(new THREE.Vector3(...off), scale) };
 };
-const lens = camera.fov, ride = makeRide({ city, height: ctx.height, land, collider, ready: ctx.ready, scene, camera, dom: renderer.domElement, solids, uniforms, still, onExit(p, yaw) {
+const lens = camera.fov, ride = makeRide({ city, height: (x, z) => Math.max(ctx.height(x, z), reef.height(x, z)), rough: (x, z) => reef.height(x, z) > land(x, z), land, collider, ready: ctx.ready, scene, camera, dom: renderer.domElement, solids, uniforms, still, onExit(p, yaw) {
   rideUI(false);
   // About a kilometre off, looking down on the whole quarter, the way one was riding
   const t = new THREE.Vector3(p.x, p.y, p.z), c = new THREE.Vector3(p.x + Math.sin(yaw) * 800, p.y + 600, p.z + Math.cos(yaw) * 800); c.y = Math.max(c.y, land(c.x, c.z) + 250);
@@ -229,8 +231,14 @@ addEventListener('keydown', e => {
     showKeys();
   }
 }, true);
+// Beside the rocks out to Hòn Bà: can one go now, and if not, when. Whoever is on them as the water comes back is set down on the nearer shore.
+function tide() {
+  const { x, z } = ride.pos;
+  if (!reef.open && land(x, z) < -.5 && reef.on(x, z)) { const [a, b] = reef.ends, [u, v] = Math.hypot(x - a[0], z - a[1]) < Math.hypot(x - b[0], z - b[1]) ? a : b; ride.warp(u, v); }
+  const say = reef.near(x, z) ? reef.words() : ''; if (say !== $('tide').textContent) $('tide').textContent = say;
+}
 function rideUI(on) {
-  descent = 0;
+  descent = 0; $('tide').textContent = '';
   controls.enabled = !on; controls.stop(); name.hidden = true; flight = null;
   document.body.classList.toggle('riding', on);
   $('ride').textContent = on ? 'Bay lên' : 'Đi xe';
@@ -398,7 +406,7 @@ renderer.setAnimationLoop(now => {
     if (flight.k === 1) { const f = flight; flight = null; f.pose?.enter?.(); }
   }
   if (ride.on) {
-    ride.update(descent ? 0 : dt);
+    ride.update(descent ? 0 : dt); tide();
     if (descent) {
       if (!ride.waiting) descent = Math.max(0, descent - dt / .85);
       const ease = descent * descent * (3 - 2 * descent);
