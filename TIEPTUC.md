@@ -24,6 +24,7 @@ Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `le
 - Giếng Nước chưa có ảnh nhìn từ phía Nguyễn An Ninh. Khoảng 36 chi nhánh chuỗi chưa rõ và 165 chưa có ảnh.
 - Logo cần xem lại: Pharmacity ở Trương Công Định lệch khoảng 11 m; Bách hóa XANH (810, −3189) có thể trùng.
 - Lỗi nhỏ: đường gãy ở (127, 1515), gờ ở (−1067, 515). Trang từng hai lần treo im lặng ngay sau khi đưa lên; nguyên nhân thật chưa chứng minh, nhưng Cloudflare trả `index.html` 200 cho tệp chưa có thì ra đúng lỗi đó. Nay `src/fetch.js` thử lại, `index.html` hiện câu báo và nút tải lại. Trên Firefox (28/12/2026) câu "Tải lâu" từng che lỗi không mở được WebGL và hiện nhầm khi tab nằm nền: đã sửa trong `index.html`; chưa biết chắc máy chủ dự án gặp trường hợp nào.
+- 28/12/2026: bãi biển có thêm vài người lớn mặc đồ bơi hai mảnh (`bikini` trong `src/people-body.js`, tỉ lệ ở `src/people-looks.js`).
 - Nhánh `tieng` (âm thanh) chưa có mã. `bachdang`, `minimap-draft`, `tranphu` là nhánh cũ, xem trước khi xóa.
 
 ## Chờ chủ dự án quyết định
