@@ -31,6 +31,7 @@ import { makePedestrians } from './pedestrians.js';
 import { makeFurniture, KIND_NAMES } from './furniture.js';
 import { lean } from './facadeMesh.js';
 import { Q, lean as gon, makeGovernor, small, touch } from './quality.js';
+import { makeDive } from './dive.js';
 import { readView, streetStops, doorStops, streetTitle } from './search.js';
 import { makeFinder } from './finder.js';
 import { distant, farOff, merge, sortCoast } from './leaner.js';
@@ -181,12 +182,8 @@ const lens = camera.fov, ride = makeRide({ city, height: (x, z) => Math.max(ctx.
   controls.target.copy(t); flight = { k: 0, c0: camera.position.clone(), t0: t.clone(), t, c, lift: 0, time: 2.6, up: true, pose: { yaw: e.y, pitch: e.x, by: Math.atan2(Math.sin(by), Math.cos(by)), to: -Math.atan2(c.y - t.y, 800), fov: [65, lens] } };
 } });
 for (const g of solids) if (g.isGroup && g.parent === scene) { merge(g, beam); distant(g); } merge(seafront.group); const shore = sortCoast(seafront.group), remote = farOff([...solids.filter(o => o.isGroup && o.parent === scene && o.visible).map(o => [o, 4500]), ...seafront.group.children.filter(o => o.isGroup && o.visible).map(o => [o, o.getObjectByName('Tam Thang') ? 4500 : 2500])]);      // the scooter knows their floors and walls by now
-let descent = 0; const places = $('places');
-const atlas = makeMap(city, land, marks, ride, spot => {
-  rideUI(true);
-  ride.enter(null, spot);
-  descent = still ? 0 : 1;
-});
+let dive = null; const places = $('places');
+const atlas = makeMap(city, land, marks, ride, spot => comeDown(spot));
 // Streets and places by name, and links to this very spot.
 const known = [...PLACES.filter(p => p[2]).map(p => ({ name: p[0], go: () => startRide(p[1]) })), { name: 'Mũi Nghinh Phong', go: () => startSiteRide('cape') },
   ...SITES.map(s => ({ name: s.name, go: () => FACING[s.id] ? startSiteRide(s.id) : comeTo(doorStops(city.roads, { x: s.ride?.[0] ?? s.at[0], z: s.ride?.[1] ?? s.at[1] }, s.ride ? { back: 0 } : { back: 14, reach: 400, least: 5 }), s.id !== 'nietban' && [...s.at, Math.max(s.look, 3)]) || startSiteRide(s.id) }))];      // Niết Bàn Tịnh Xá: its own wall fills the view from the lane, so look along the lane
@@ -238,21 +235,18 @@ function tide() {
   const say = reef.near(x, z) ? reef.words() : ''; if (say !== $('tide').textContent) $('tide').textContent = say;
 }
 function rideUI(on) {
-  descent = 0; $('tide').textContent = '';
+  dive = null; $('tide').textContent = '';
   controls.enabled = !on; controls.stop(); name.hidden = true; flight = null;
   document.body.classList.toggle('riding', on);
   $('ride').textContent = on ? 'Bay lên' : 'Đi xe';
   places.selectedIndex = 0;
 }
-// From above, down to a spot on a street. `soar`: fly there first; otherwise begin just over it.
+// From above, down to a spot on a street, in one sweep. `soar`: from where one is; otherwise begin just over it.
 let soar = false;
 function comeDown(spot) {
-  const enter = () => { rideUI(true); ride.enter(null, spot); descent = still ? 0 : 1; };
-  if (!soar || still || ride.on) return enter();
-  // Ends 55 m up looking down, where `descent` takes over; seen through the narrower lens from up here that is 94 m.
-  const yaw = spot.yaw ?? spot.angle, c = new THREE.Vector3(spot.x, spot.y + 94, spot.z), e = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ'), by = yaw - e.y;
-  controls.stop(); name.hidden = true;
-  flight = { k: 0, c0: camera.position.clone(), t0: controls.target.clone(), c, t: new THREE.Vector3(spot.x, spot.y, spot.z), lift: 0, time: THREE.MathUtils.clamp(1.3 + camera.position.distanceTo(c) / 2500, 1.5, 3), pose: { to: -1.45, yaw: e.y, pitch: e.x, by: Math.atan2(Math.sin(by), Math.cos(by)), enter } };
+  if (still || ride.on || !soar) { rideUI(true); ride.enter(null, spot); dive = still ? null : makeDive({ camera, spot, fov: 65, near: true }); return; }
+  const from = flight?.v; rideUI(false); places.selectedIndex = 0; controls.enabled = false;
+  dive = makeDive({ camera, spot, fov: 65, drift: from, target: controls.target });
 }
 const help = $('aloft'), helped = help.innerHTML, name = $('here'); let helpTimer, nameTimer, streetNames = null, shownTags = [];
 const tagAt = (x, y) => shownTags.find(t => Math.abs(x - t.x) < t.el.offsetWidth / 2 + 3 && y > t.y - 46 && y < t.y + 2);
@@ -268,11 +262,11 @@ function tapped(p, x, y) {
 }
 // The street under a resting mouse, by name
 renderer.domElement.addEventListener('pointermove', e => {
-  name.hidden = true; clearTimeout(nameTimer); if (e.pointerType !== 'mouse' || ride.on || e.buttons || flight) return;
+  name.hidden = true; clearTimeout(nameTimer); if (e.pointerType !== 'mouse' || ride.on || e.buttons || flight || dive) return;
   const x = e.clientX, y = e.clientY, tag = tagAt(x, y); renderer.domElement.style.cursor = tag ? 'pointer' : ''; if (tag) return;
   nameTimer = setTimeout(async () => {
     const mine = nameTimer; streetNames ??= fetch(`${import.meta.env.BASE_URL}data/p/streets.json`).then(r => r.ok ? r.json() : null).catch(() => null);
-    const names = await streetNames; if (!names || mine !== nameTimer || ride.on || flight) return;
+    const names = await streetNames; if (!names || mine !== nameTimer || ride.on || flight || dive) return;
     const p = controls.hit(x, y), s = p && streetNear(p).find(s => names.roads[s.id] >= 0); if (!s || s.cost > 120) return;
     name.textContent = streetTitle(names.streets[names.roads[s.id]]); name.hidden = false; name.style.transform = `translate(${Math.min(x + 14, innerWidth - name.offsetWidth - 8)}px,${Math.max(y - 44, 8)}px)`;
   }, 140);
@@ -297,6 +291,7 @@ function go(i, instant = still) {
   flyTo(view(PLACES[i]), instant);
 }
 function flyTo(v, instant = still) {
+  if (dive) { dive = null; controls.enabled = true; }
   if (instant) { camera.position.copy(v.c); controls.target.copy(v.t); flight = null; return; }
   flight = { k: 0, c0: camera.position.clone(), t0: controls.target.clone(), ...v, lift: camera.position.distanceTo(v.c) * .16 };
 }
@@ -367,7 +362,7 @@ if (q.has('ride') && !sent) site ? startSiteRide(q.get('site')) : startRide(PLAC
 
 try {
   const b = JSON.parse(sessionStorage.getItem('vungtau.back')); sessionStorage.removeItem('vungtau.back');
-  if (b) { $('time').value = b.hour; setTime(b.hour); if (b.p) startRide(b.p); else { if (ride.on) ride.exit(); flight = null; camera.position.fromArray(b.c); controls.target.fromArray(b.t); } }
+  if (b) { $('time').value = b.hour; setTime(b.hour); if (b.p) startRide(b.p); else { if (ride.on) ride.exit(); flight = dive = null; controls.enabled = true; camera.position.fromArray(b.c); controls.target.fromArray(b.t); } }
 } catch { /* as if opened anew */ }
 
 // What moves is built beside the pictures, a few milliseconds per frame.
@@ -399,33 +394,31 @@ renderer.setAnimationLoop(now => {
   if (flight) {
     flight.k = Math.min(flight.k + dt / (flight.time ?? 2.6), 1);
     const e = flight.k < .5 ? 4 * flight.k ** 3 : 1 - (2 - 2 * flight.k) ** 3 / 2;
+    const was = v.copy(camera.position).clone();
     camera.position.lerpVectors(flight.c0, flight.c, e); if (flight.up) { const b = e * e; camera.position.x = flight.c0.x + (flight.c.x - flight.c0.x) * b; camera.position.z = flight.c0.z + (flight.c.z - flight.c0.z) * b; }      // up out of the street first, then back
     camera.position.y += Math.sin(e * Math.PI) * flight.lift;
     controls.target.lerpVectors(flight.t0, flight.t, e);
     if (flight.pose) { const { yaw, pitch, by, to, fov } = flight.pose; camera.rotation.set(pitch + (to - pitch) * e, yaw + by * e, 0, 'YXZ'); if (fov) { camera.fov = fov[0] + (fov[1] - fov[0]) * e; camera.updateProjectionMatrix(); } }
-    if (flight.k === 1) { const f = flight; flight = null; f.pose?.enter?.(); }
+    if (dt) (flight.v ??= new THREE.Vector3()).copy(camera.position).sub(was).divideScalar(dt);      // a dive begun now carries on from this speed
+    if (flight.k === 1) flight = null;
   }
+  if (dive && !ride.on && dive.step(dt)) { const d = dive; rideUI(true); camera.fov = lens; ride.enter(null, d.spot); dive = d; }      // near the ground: the scooter is there, the sweep goes on
   if (ride.on) {
-    ride.update(descent ? 0 : dt); tide();
-    if (descent) {
-      if (!ride.waiting) descent = Math.max(0, descent - dt / .85);
-      const ease = descent * descent * (3 - 2 * descent);
-      camera.position.y += ease * 55;
-      camera.rotation.x += (-1.45 - camera.rotation.x) * ease;
-    }
+    ride.update(dive ? 0 : dt); tide();
+    if (dive && dive.land(dt, ride.waiting)) dive = null;
     atlas.update(now);
     document.body.classList.toggle('dash', ride.view.kind === 'xe');      // the scooter's own screen shows the speed
     $('speed').firstChild.data = Math.round(Math.abs(ride.speed) * 3.6);
     controls.target.copy(camera.position).add(camera.getWorldDirection(v).multiplyScalar(60));  // shadows follow the view
   } else {
-    if (camera.fov !== lens && !flight?.pose?.fov) { camera.fov = Math.abs(camera.fov - lens) < .1 ? lens : THREE.MathUtils.lerp(camera.fov, lens, Math.min(dt * 5, 1)); camera.updateProjectionMatrix(); }      // a rise cut short by a hand
+    if (camera.fov !== lens && !dive && !flight?.pose?.fov) { camera.fov = Math.abs(camera.fov - lens) < .1 ? lens : THREE.MathUtils.lerp(camera.fov, lens, Math.min(dt * 5, 1)); camera.updateProjectionMatrix(); }      // a rise cut short by a hand
     // A close view through the gate needs clearance for a person rather than an aerial camera.
     const focus = closeViews.find(s => Math.hypot(controls.target.x - s.at[0], controls.target.z - s.at[1]) < 20);
     const clearance = focus ? THREE.MathUtils.smoothstep(camera.position.distanceTo(controls.target), 18, 40) : 1;
     controls.minDistance = focus ? 3 : 40;
     const near = clearance < 1 || flight?.up && flight.k < .4 ? .25 : 4;
     if (near !== camera.near) { camera.near = near; camera.updateProjectionMatrix(); }
-    if (!flight?.pose) controls.update(dt);
+    if (!flight?.pose && !dive) controls.update(dt);
     const floor = flight?.up ? 1 : focus ? THREE.MathUtils.lerp(focus.cameraFloor, 6, clearance) : 6;
     camera.position.y = Math.max(camera.position.y, Math.max(land(camera.position.x, camera.position.z), 0) + floor);
   }
@@ -437,14 +430,14 @@ renderer.setAnimationLoop(now => {
   shore(camera); remote(camera); air.follow(controls.target);
   if (!drawn && (now - began > 5000 || world.tiles.every(t => t.d > 250 || !t.houses || buildings.has(t)) && (!ride.on || !ride.waiting))) { drawn = 1; lit(6); air.warm(scene).then(() => { drawn = 2; }); setTimeout(() => { drawn = 2; }, 3000); }
   if (drawn < 2) return governor.end(now, true);
-  calm = !ride.on && !flight && hour === seen.hour && camera.position.distanceToSquared(seen.p) < 1e-4 && 1 - Math.abs(camera.quaternion.dot(seen.q)) < 1e-9; seen.p.copy(camera.position); seen.q.copy(camera.quaternion); seen.hour = hour;
+  calm = !ride.on && !flight && !dive && hour === seen.hour && camera.position.distanceToSquared(seen.p) < 1e-4 && 1 - Math.abs(camera.quaternion.dot(seen.q)) < 1e-9; seen.p.copy(camera.position); seen.q.copy(camera.quaternion); seen.hour = hour;
   if (!sized) resize();
   farCity.update(camera); terrain.clip(camera); air.render(dt);
   const used = [], told = help.getBoundingClientRect(), bar = $('panel').getBoundingClientRect().top; shownTags = [];
   for (const { el, half, p, reach, go } of tags) {
     v.copy(p).project(camera); const d = camera.position.distanceTo(p);
     const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight;
-    const show = !ride.on && !flight?.pose && v.z < 1 && x > half + 4 && x < innerWidth - half - 4 && y > 48 && y < bar && d > 200 && d < reach && !used.some(u => Math.abs(u[0] - x) < u[2] + half + 6 && Math.abs(u[1] - y) < 44) && !(y > told.top && y - 46 < told.bottom && x - half < told.right) && !behindHill(camera.position, p);      // none behind the hint
+    const show = !ride.on && !dive && !flight?.pose && v.z < 1 && x > half + 4 && x < innerWidth - half - 4 && y > 48 && y < bar && d > 200 && d < reach && !used.some(u => Math.abs(u[0] - x) < u[2] + half + 6 && Math.abs(u[1] - y) < 44) && !(y > told.top && y - 46 < told.bottom && x - half < told.right) && !behindHill(camera.position, p);      // none behind the hint
     if (show) { used.push([x, y, half]); shownTags.push({ el, x, y, go }); }
     el.style.display = show ? '' : 'none';
     el.style.transform = `translate(${x}px,${y - 14}px) translate(-50%,-100%)`;
