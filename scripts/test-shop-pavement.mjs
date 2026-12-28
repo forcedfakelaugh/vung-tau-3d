@@ -11,13 +11,14 @@ const front = (x, trade, what = 5, text = '') => ({
 });
 
 function layout(rows, blocked = [], depth = 5, far = () => false) {
-  const props = [], taken = blocked.slice(), reserve = (...spot) => taken.push(spot);
+  const props = [], spots = [], taken = blocked.slice(), reserve = (...spot) => taken.push(spot);
   const bikes = shopPavement(rows, {
     far, reserve, height: () => 1, ramp() {},
     road: (x, z) => ({ x, z: depth + 5, d: depth - z, w: 10 }),
     clear: (x, z, r, gap) => z >= r && z + gap <= depth && taken.every(([a, b, s]) => Math.hypot(x - a, z - b) >= r + s),
-    put: (kind, x, z, nx, nz, { r }) => { reserve(x, z, r); if (!far(x, z, 0)) props.push(kind); }
+    put: (kind, x, z, nx, nz, { r }) => { reserve(x, z, r); if (!far(x, z, 0)) { props.push(kind); spots.push([kind, z]); } }
   });
+  Object.defineProperty(props, 'spots', { value: spots });
   return { props, bikes };
 }
 
@@ -91,4 +92,11 @@ test('street samples influence density without overriding the trade', () => {
   assert.ok(frontage('shop', 'Ba Cu').bikes > frontage('shop', 'Đường 3 Tháng 2').bikes);
   assert.ok(frontage('meals', 'Thống Nhất').shade > frontage('meals', 'Ba Cu').shade);
   assert.equal(frontage('repair', 'Thống Nhất').shade, 0);
+});
+
+test('a food cart stands at the door, at the counted rate, never out on the pavement', () => {
+  const { spots } = layout(Array.from({ length: 400 }, (_, i) => front(i * 10, 0, 5, 'Cơm')), [], 12).props;
+  const carts = spots.filter(([kind]) => kind === 'cart');
+  assert.ok(carts.length > 400 * .17 && carts.length < 400 * .31, `${carts.length}`);
+  assert.ok(carts.every(([, z]) => z < .5));
 });

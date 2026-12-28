@@ -16,12 +16,16 @@ const counts = {
   'Đường 3 Tháng 2': [5, 1, 0, 0, 1, 1], 'Lý Thường Kiệt': [4, 9, 0, 0, 1, 0]
 };
 
+// Glass food cases or carts at an eatery's own door: 14 of about 58 fronts whose doorway can be seen,
+// by eye, daylight panoramas of 2024-2025 on eleven streets. Next to none stood out on the pavement.
+const CART = 14 / 58;
+
 // Small street samples: blend with the city rate instead of treating a zero as a ban.
 export function frontage(type, street) {
   const [n, bikes, , shade, board, pot] = counts[type], row = counts[street];
   const local = row ? (row[1] + 8) / (row[0] + 5) / (99 / 62) : 1;
   const rate = (count, i) => count && row ? (count + row[i]) / (n + row[0]) : count / n;
-  return { bikes: bikes / n * local, shade: rate(shade, 3), board: rate(board, 4), pot: rate(pot, 5) };
+  return { bikes: bikes / n * local, shade: rate(shade, 3), board: rate(board, 4), pot: rate(pot, 5), cart: CART };
 }
 
 // Phạm Hồng Thái, 22 June 2025: parked cars per 60 m from the photos, held to two a side to spare weak computers (up to seven were counted), [to x, north kerb, south kerb]. A row without gaps is about ten, and one place in five or so is refused later (mouths of lanes, junctions), hence / 8.

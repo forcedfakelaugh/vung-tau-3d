@@ -118,9 +118,6 @@ export function makePlaces(ctx, seafrontRoot) {
 
   // ---- scenes. slots: [x, z, turn, clip, kinds, tool or option]; props: [name, x, z, turn, colour]. Local +z looks at the street.
   const COL = ['#c8322c', '#2f62b8', '#2f8a4a', '#d8a020', '#2f62b8', '#c8322c'], scenes = {
-    banhmi: r => ({ r: 1.3, props: [['banhmi', 0, 0], ['parasol', -.95, -.25, 0, COL[r(1) * 6 | 0]], ['stool', 1.3, -.3, 0, '#c8322c']], slots: [[0, -.72, 0, 'sell', 'seller', 'glove'], [-.3, .95, PI, 'phone', 'any', 'phone', .6], [.45, 1.0, PI - .3, 'stand', 'any', 0, .5]] }),
-    banhkhot: r => { const c = COL[r(1) * 6 | 0]; return { r: 2.6, props: [['banhkhot', -1.5, 0], ['parasol', -1.0, -.75, 0, COL[r(2) * 6 | 0]], ...table(1.0, 0, c, r)], slots: [[-1.5, -.78, 0, 'sell', 'seller', 0], ...seats(1.0, 0, r, 'any')] }; },
-    coffee: r => { const c = COL[r(1) * 6 | 0]; return { r: 3, props: [['coffee', -2.4, -.15], ['parasol', -1.6, -.7, 0, COL[r(2) * 6 | 0]], ...table(-.35, .1, c, r), ...table(1.75, 0, c, r)], slots: [[-2.4, -.8, 0, 'sell', 'seller', 0], ...seats(-.35, .1, r, 'any', 3), ...seats(1.75, 0, r, 'any', 6)] }; },
     coconut: r => ({ r: 1.4, props: [['coconut', 0, 0], ['parasol', .85, -.35, 0, COL[r(1) * 6 | 0]], ['stool', -1.1, -.1, 0, '#2f62b8']], slots: [[-.1, -.74, .1, 'sell', 'seller', 0], [.2, .95, PI, 'stand', 'any', 0, .5], [-1.1, -.1, .6, 'drink', 'any', 'glass', .5]] }),
     fruit: r => ({ r: 1.1, props: [['baskets', 0, .1]], slots: [[0, -.5, 0, 'squat', 'hat', 0], [.35, .85, PI + .2, 'talk', 'woman', 'sack', .55]] }),
     chat: r => ({ r: 1, props: [], slots: ring(2 + r(1) * 2.6 | 0, .52, r, ['talk', 'stand', 'hips', 'talk']) }),
@@ -154,14 +151,14 @@ export function makePlaces(ctx, seafrontRoot) {
     for (const { at: [x, z], turn, r, slots } of spots) if (floor(x / CELL) === ci && floor(z / CELL) === cj) { cell.sites.push({ type: 'spot', x, z, h: turn, y: walkTop(x, z), seed: hash(x * 1.7, z * .9) * 1e4, live: null, r, props: [], slots }); post(x, z, r); }
     for (let e = 0; e < cell.entries.length; e += 2) {
       const L = lines[cell.entries[e]], i = cell.entries[e + 1], q = hash(L.id * 3.7 + i, 5); open(L, i); if (!L.ok[i] || !L.free[i]) continue;
-      if (L.kind === 'square') { if (q < .3) { const wet = wetAt(L.x[i], L.z[i]); const s = hash(i, L.id) < .5 ? 2.6 : -2.6, x = L.x[i] + L.nx[i] * s, z = L.z[i] + L.nz[i] * s; if (!built(x, z) && !built(x + 1.3, z) && !built(x - 1.3, z) && !built(x, z + 1.3) && !built(x, z - 1.3) && !hits(x, z, 1)) site(cell, wet ? 'splash' : pick(['photo', 'chat', 'photo', 'dacau', 'chat', 'coconut'], q / .3), x, z, hash(i, 3) * 6.28, paving(x, z)); } continue; }
-      if (L.kind === 'front') { if (L.half > 1 ? q < .1 : q < .035) { const side = L.half > 1 ? -1 : 1, x = L.x[i] + L.nx[i] * 2.1 * side, z = L.z[i] + L.nz[i] * 2.1 * side; if (!built(x, z) && !hits(x, z, 1.5)) site(cell, pick(['coconut', 'fruit', 'chat', 'photo', 'coffee', 'sweep'], hash(i, 8)), x, z, atan2(-L.nx[i] * side, -L.nz[i] * side), walkTop(x, z)); } continue; }
+      if (L.kind === 'square') { if (q < .3) { const wet = wetAt(L.x[i], L.z[i]); const s = hash(i, L.id) < .5 ? 2.6 : -2.6, x = L.x[i] + L.nx[i] * s, z = L.z[i] + L.nz[i] * s; if (!built(x, z) && !built(x + 1.3, z) && !built(x - 1.3, z) && !built(x, z + 1.3) && !built(x, z - 1.3) && !hits(x, z, 1)) site(cell, wet ? 'splash' : pick(['photo', 'chat', 'photo', 'dacau', 'chat'], q / .3), x, z, hash(i, 3) * 6.28, paving(x, z)); } continue; }
+      if (L.kind === 'front') { if (L.half > 1 ? q < .1 : q < .035) { const side = L.half > 1 ? -1 : 1, x = L.x[i] + L.nx[i] * 2.1 * side, z = L.z[i] + L.nz[i] * 2.1 * side; if (!built(x, z) && !hits(x, z, 1.5)) site(cell, pick(['fruit', 'chat', 'photo', 'sweep'], hash(i, 8)), x, z, atan2(-L.nx[i] * side, -L.nz[i] * side), walkTop(x, z)); } continue; }
       if (L.kind !== 'road') continue;
       const wide = L.w >= 8; if (q > (wide ? .16 : .075)) continue;
-      const type = pick(wide ? ['coffee', 'banhmi', 'banhkhot', 'coconut', 'fruit', 'chat', 'coffee', 'sweep'] : ['fruit', 'chat', 'banhmi', 'chat', 'coffee', 'sweep', 'banhkhot'], hash(i * 1.3, L.id)), s = L.side, big = type === 'coffee' || type === 'banhkhot';
+      const type = pick(wide ? [0, 0, 0, 0, 'fruit', 'chat', 0, 'sweep'] : ['fruit', 'chat', 0, 'chat', 0, 'sweep', 0], hash(i * 1.3, L.id)), s = L.side; if (!type) continue;      // 0: no carts, stoves or tables out on a pavement, the city does not allow them
       const o = wide ? 1.0 : .55, x = L.x[i] + L.nx[i] * s * o, z = L.z[i] + L.nz[i] * s * o, h = atan2(-L.nx[i] * s, -L.nz[i] * s);
-      if (inIsland(x,z) || !clear(x, z, wide ? .75 : .45, L.road) || hits(x, z, big ? 2.2 : 1.1) || ctx.parked?.(x, z, big ? 2.8 : 1.3)) continue;
-      const u = cos(h), v = -sin(h), far = big ? 2.6 : 1.1; if ([-far, -far / 2, far / 2, far].some(k => hits(x + u * k, z + v * k, .8) || indoors(x + u * k, z + v * k) || onRoad(x + u * k, z + v * k, .15, L.road))) continue;
+      if (inIsland(x,z) || !clear(x, z, wide ? .75 : .45, L.road) || hits(x, z, 1.1) || ctx.parked?.(x, z, 1.3)) continue;
+      const u = cos(h), v = -sin(h), far = 1.1; if ([-far, -far / 2, far / 2, far].some(k => hits(x + u * k, z + v * k, .8) || indoors(x + u * k, z + v * k) || onRoad(x + u * k, z + v * k, .15, L.road))) continue;
       site(cell, type, x, z, h, walkTop(x, z));
       const span = Math.ceil(far / STEP) + 1; if (type !== 'sweep') for (let j = max(0, i - span); j <= min(L.n - 1, i + span); j++) { const t = wide ? 1.35 : 1.05; L.x[j] -= L.nx[j] * s * t; L.z[j] -= L.nz[j] * s * t; L.half_[j] = .15; }  // passers-by keep to the kerb here
     }

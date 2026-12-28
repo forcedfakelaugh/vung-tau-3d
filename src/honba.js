@@ -90,6 +90,11 @@ const M = {
   gateTile: std(0xd2552f, 0.78),
   red: std(0xa8281f, 0.7),
   yellow: std(0xe7b53c, 0.6),
+  maroon: std(0x6b2430, 0.55),
+  gateBack: std(0xa85a2c, 0.8),
+  ochre: std(0xd9b44e, 0.9),
+  teal: std(0x2a8f86, 0.6),
+  blue: std(0x3a68b0, 0.6),
   green: std(0x2f4a3c, 0.8),
   window: glow(0x39434a, 0xffc070, 1.6),
   lamp: glow(0xfff0d0, 0xffd48a, 3),
@@ -244,30 +249,86 @@ function temple(b) {
   for (const x of [5, 7.6]) for (let i = 0; i < n; i += 5) b.beam(M.white, V(x, level(i) + 0.05, z0 + i * run), V(x, level(i + 5) + 0.05, z0 + (i + 5) * run), 0.22, 0.6);
 }
 
+// Words on the gate, read from photographs (some accents worn off): a round plaque for each word of the two pillars.
+const COUPLET = ['THIÊN THU HIỂN HÁCH GIÁNG TAM QUAN', 'VẠN CỔ ANH LINH CHIẾU NGŨ THÀNH'].map((s) => s.split(' '));
+const POST = 2.1, BOARD = [3.7, 0.86, 4.22]; // half the distance between the pillars; board width, height, middle
+
+const PAINT = [M.maroon, M.gateBack, M.ochre, M.teal, M.blue]; // only on the gate: drawn from swatches beside the words, in one mesh
+
+function lettering(group) {
+  const c = document.createElement('canvas'), W = c.width = 1024, H = c.height = 512, g = c.getContext('2d');
+  const say = (text, x, y, size, wide) => { g.font = `800 ${size}px "Arial Narrow", Arial, sans-serif`; g.fillText(text, x, y, wide); };
+  const parts = [], plate = (geo, x, y, w, h, m) => {
+    const uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (x + uv.getX(i) * w) / W, 1 - (y + (1 - uv.getY(i)) * h) / H);
+    parts.push((geo.index ? geo.toNonIndexed() : geo).applyMatrix4(m));
+  };
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#a81d2c'; g.fillRect(0, 0, W, 240);
+  g.fillStyle = '#e2ae45'; say('MIẾU HÒN BÀ', 520, 112, 142, 800); say('THẮNG TAM', 160, 208, 44, 260); say('VŨNG TÀU', 878, 208, 44, 240);
+  plate(new THREE.PlaneGeometry(BOARD[0], BOARD[1]), 0, 0, W, 240, at(0, BOARD[2], 0.165));
+  COUPLET.forEach((words, side) => words.forEach((word, i) => {
+    const x = i * 130, y = 246 + side * 132;
+    g.fillStyle = '#dca944'; g.fillRect(x, y, 128, 128);
+    g.fillStyle = '#7a1a22'; say(word, x + 64, y + 68, word.length > 3 ? 52 : 66, 104);
+    plate(new THREE.CircleGeometry(0.19, 14), x, y, 128, 128, at((side * 2 - 1) * POST, 4.4 - i * 0.5, 0.275));
+  }));
+  for (const o of [...group.children]) {
+    const k = PAINT.indexOf(o.material), n = o.geometry.attributes.position.count;
+    if (k < 0) continue;
+    g.fillStyle = `#${o.material.color.getHexString()}`; g.fillRect(924, 246 + k * 53, 100, 53);
+    o.geometry.setAttribute('uv', new THREE.Float32BufferAttribute(Array.from({ length: n * 2 }, (_, i) => (i % 2 ? 1 - (272 + k * 53) / H : 974 / W)), 2));
+    parts.push(o.geometry); group.remove(o);
+  }
+  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  const mesh = new THREE.Mesh(mergeGeometries(parts), new THREE.MeshStandardMaterial({ map, roughness: 0.7 }));
+  mesh.name = 'lettering'; mesh.castShadow = mesh.receiveShadow = true;
+  group.add(mesh);
+}
+
+// The painted figures on the ridge: two phoenixes facing a flaming sun, and a curled blue-green one at each corner.
+function ridgeFigures(b, y) {
+  b.ball(M.red, 0.15, 0.15, 0.09, 0, y + 0.32, 0);
+  for (let i = -3; i <= 3; i++) {
+    const a = i * 0.42, r = i % 2 ? 0.36 : 0.46 - Math.abs(i) * 0.03;
+    b.add(M.yellow, new THREE.ConeGeometry(0.06, r, 4).translate(0, r / 2, 0).rotateZ(-a), at(0, y + 0.3, -0.03));
+  }
+  b.ball(M.cream, 0.24, 0.09, 0.12, 0, y + 0.08, 0, 6);
+  for (const s of [-1, 1]) {
+    const p = (x, h) => V(s * x, y + h, 0);
+    b.ball(M.yellow, 0.27, 0.13, 0.12, s * 1.0, y + 0.14, 0);
+    b.beam(M.yellow, p(0.78, 0.17), p(0.68, 0.36), 0.08, 0.08);
+    b.ball(M.yellow, 0.08, 0.07, 0.06, s * 0.66, y + 0.39, 0, 6);
+    for (const [x, h] of [[1.4, 0.5], [1.52, 0.4], [1.56, 0.28]]) b.beam(M.teal, p(0.95, 0.2), p(x, h), 0.14, 0.1);
+    for (const h of [0.08, 0.2]) b.beam(M.yellow, p(1.2, 0.12), p(1.8, h), 0.07, 0.06);
+    b.ball(M.blue, 0.2, 0.17, 0.12, s * 1.95, y + 0.17, 0, 6);
+    b.beam(M.blue, p(2.05, 0.2), p(2.22, 0.42), 0.09, 0.09);
+    for (const z of [-1, 1]) {
+      const q = V(s * 2.95, y - 0.5, z * 0.92);
+      b.beam(M.teal, q, q.clone().add(V(s * 0.12, 0.26, z * 0.05)), 0.13, 0.13);
+      b.beam(M.blue, q.clone().add(V(s * 0.12, 0.26, z * 0.05)), q.clone().add(V(-s * 0.1, 0.42, 0)), 0.09, 0.09);
+    }
+  }
+}
+
 // Gate over the lower path. Origin on the ground between its posts; steps go down 0.45 m per metre.
 function gate(b) {
-  const w = 2.2, foot = FOOT - 6;
+  const w = POST, foot = FOOT - 6;
   b.span(M.base, -3, 3, FOOT, 0.05, -1.3, 1.2);
   b.span(M.paving, -3, 3, 0.05, 0.15, -1.3, 1.2);
   for (const s of [-1, 1]) {
-    b.box(M.red, 0.5, 3.9, 0.5, s * w, 0.15, 0);
-    b.box(M.base, 0.72, 0.35, 0.72, s * w, 0.15, 0);
-    for (const dz of [-1, 1]) for (let i = 0; i < 6; i++) b.box(M.yellow, 0.24, 0.3, 0.04, s * w, 0.75 + i * 0.5, dz * 0.26);
+    b.box(M.maroon, 0.5, 3.85, 0.5, s * w, 0.85, 0);
+    b.box(M.base, 0.95, 0.75, 0.95, s * w, 0.15, 0);
   }
-  b.box(M.gateTile, 5, 0.95, 0.3, 0, 3.1, 0);
-  for (const y of [3.05, 4]) b.box(M.red, 5.1, 0.12, 0.4, 0, y, 0);
-  // blocks standing for the letters of the name
-  for (const dz of [-1, 1]) [-1.45, -1.05, -0.65, -0.1, 0.3, 0.7, 1.25, 1.6].forEach((x) => b.box(M.yellow, 0.27, 0.42, 0.04, x, 3.38, dz * 0.16));
-  hipRoof(b, M.gateTile, { x: 0, y: 4.12, z: 0, ex: 3.3, ez: 1.15, rx: 2.5, rz: 0.06, h: 0.75, lift: 0.14, gap: 0.4 });
-  b.box(M.white, 5.1, 0.14, 0.2, 0, 4.86, 0);
-  for (const s of [-1, 1]) {
-    for (const dz of [-1, 1]) horn(b, M.white, V(s * 3.25, 4.24, dz * 1.1), s * 0.8, dz * 0.5, 0.45);
-    b.ball(M.lamp, 0.17, 0.22, 0.17, s * 1.75, 2.72, 0);
-  }
-  // white altar house behind the right post
-  b.span(M.white, 1.5, 4.4, FOOT, 3, -3.6, -1.5);
-  b.span(M.base, 1.3, 4.6, 3, 3.15, -3.8, -1.3);
-  b.span(M.window, 2, 3.9, 1.7, 2.5, -1.52, -1.46);
+  b.box(M.gateBack, BOARD[0], BOARD[1], 0.3, 0, BOARD[2] - BOARD[1] / 2, 0); // nothing is written on the side of the temple
+  // a straight roof on a thick white slab
+  b.box(M.white, 6.1, 0.2, 2.1, 0, 4.68, 0);
+  hipRoof(b, M.gateTile, { x: 0, y: 4.9, z: 0, ex: 3.15, ez: 1.15, rx: 2.4, rz: 0.06, h: 0.62, gap: 0.3 });
+  b.box(M.red, 4.9, 0.12, 0.18, 0, 5.48, 0);
+  ridgeFigures(b, 5.6);
+  // low yellow wall beside the path, behind the right post
+  b.span(M.ochre, 1.2, 4.2, FOOT, 1.55, -2.6, -2.35);
+  for (const x of [1.2, 4.2]) b.box(M.ochre, 0.35, 1.8 - FOOT, 0.35, x, FOOT, -2.48);
 
   // steps to the shore, bending once
   const n = 32, run = 0.4, fall = 0.18, bend = (z) => -0.9 * sin(max(0, z - 2) * 0.16);
@@ -286,6 +347,7 @@ export function makeHonBa() {
   const s = new Builder('slope');
   gate(s);
   const slope = s.build();
+  lettering(slope);
   slope.position.set(-6, -6.4, 22); // main.js moves it onto the real ground
   group.add(slope);
   return group;

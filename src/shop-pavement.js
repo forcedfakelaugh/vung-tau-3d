@@ -70,11 +70,14 @@ export function shopPavement(fronts, { far, road, clear, put, reserve, height, r
       if (shade && clear(...point(a, d), 1.14, 1.23, 1.24))
         stand('parasol', a, d, .24, { tint: known?.shade ?? SHADE[rand(10) * SHADE.length | 0], s: .86 });
       const tint = rand(8) < .54 ? '#c72321' : '#1955b7';
-      const cart = !known?.table && trade === 0 && rand(7) < .62 && stand('cart', side * edge(.79), .95, .79, { s: .89 });
+      // Carts are not allowed out on the pavement: a glass case stands only at the door, its back to the shop front.
+      const caseAt = side * edge(.79);
+      const cart = !known?.table && trade === 0 && half > 1.4 && rand(7) < rates.cart && stand('cart', caseAt, .42, .42, { s: .89 });
+      if (cart) for (const e of [-.37, .37]) reserve(...point(caseAt + e, .42), .42);
       const table = d => stand('set', side * edge(.75), d, .75, { tint, s: .83 }, h - .5);
-      const seated = table(cart ? 2.55 : .96) || table(cart ? 3.7 : 2.3);
+      const seated = table(cart ? 1.75 : .96) || table(cart ? 2.9 : 2.3);
       if (!cart && !seated) stand('stack', side * edge(.52), .65, .52, { tint, s: .8 });
-      if (!cart && seated && rand(9) < .48) table(2.52);
+      if (!cart && seated && rand(9) < .24) table(2.52);
     } else if (repair) stand('tyres', side * edge(.38), .52, .38);
     else if (grocery || gasShop) {
       const gas = gasShop || trade === 2 && h < .21;
