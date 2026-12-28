@@ -1,6 +1,6 @@
 # Vũng Tàu 3D: quy tắc cho agent
 
-Đọc theo thứ tự: file này, rồi `TIEPTUC.md` (đang dở gì, làm tiếp từ đâu), `KEHOACH.md` (kế hoạch, bảng từng tuyến), `README.md`, `src/sites/README.md` (khi dựng địa danh).
+Đọc theo thứ tự: file này, rồi `TIEPTUC.md` (đang dở gì, làm tiếp từ đâu), `KEHOACH.md` (kế hoạch, bảng từng tuyến), `docs/KYTHUAT.md`, `src/sites/README.md` (khi dựng địa danh).
 
 ## Mục tiêu của chủ dự án
 - Người Vũng Tàu, nhất là người xa quê, chạy xe qua thành phố phải thấy thân quen và nhận ra được. Đây là ưu tiên số một.

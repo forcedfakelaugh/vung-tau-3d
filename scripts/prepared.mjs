@@ -13,7 +13,7 @@ if (process.argv[2] === 'save') {
   const all = { about: 'Written by prepare.py, see scripts/prepared.mjs', outlines: hash(), heights: tiles.map(t => t.buildings.map(b => b[0])), yards: tiles.map(t => t.yards), trees: tiles.map(t => t.trees), roads: city.roads, high: [...high] };
   fs.writeFileSync(KEPT, zlib.gzipSync(JSON.stringify(all), { level: 9 })); console.log('kept as prepared:', n, 'houses');
 } else {
-  const stop = why => { console.error(`${why}: run scripts/prepare.py first (see README.md)`); process.exit(1); };
+  const stop = why => { console.error(`${why}: run scripts/prepare.py first (see docs/KYTHUAT.md)`); process.exit(1); };
   if (!fs.existsSync(KEPT)) stop('data/raw/prepared.json.gz is missing');
   const old = JSON.parse(zlib.gunzipSync(fs.readFileSync(KEPT)));
   tiles.forEach((t, i) => { t.buildings.splice(old.heights[i].length); });

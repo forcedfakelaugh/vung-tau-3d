@@ -1,5 +1,5 @@
 // Builds Khu 5 tầng: every flat of the 27 blocks, walls, courts, gates, shops, market. Runs once, in its own worker, when the viewer comes near.
-// Features follow photographs (tadale.com 2026, anchoivungtau.vn 2021, congdoanpetrovietnam.vn 2023, petrotimes.vn 2014-2021): see README.
+// Features follow photographs (tadale.com 2026, anchoivungtau.vn 2021, congdoanpetrovietnam.vn 2023, petrotimes.vn 2014-2021): see docs/KYTHUAT.md.
 import { SLABS, LOW, WALL, COURTS, PLAY, FLOOR as FH, STOREYS, BODY, combOf, inEstate, replaced } from './khu5tang-plan.js';
 import { inside } from './collide.js';
 import { makeHeight } from './height.js';
