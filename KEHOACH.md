@@ -124,6 +124,7 @@ Việc không thuộc riêng một tuyến, giữ nguyên từ kế hoạch cũ.
 - [x] Cây ven đường to, rậm và sẫm hơn theo ảnh thật (`b877bab`, 26/12/2026)
 - [x] Bản đồ vẽ sẵn nền, chỉ vẽ đường trong khung nhìn (`430da4f`)
 - [x] 96 mặt tiền ở Nguyễn An Ninh, Trần Hưng Đạo, Lương Thế Vinh (`2bb39b6`)
+- [x] Quảng trường Trưng Vương dựng lại theo ảnh (28/12/2026); nhà hai bên Trưng Trắc, Trưng Nhị chưa làm
 - [x] Mốc trong phố: cổng đình Thắng Nhì, vòm hoa Trần Hưng Đạo, trụ điện 30 Tháng 4, Viện kiểm sát, SCB, FPT Shop, Trí Hải, Kim Minh, góc CellphoneS và Biti's (`93732ad`)
 - [x] Mốc ven biển: tháp DoubleTree, rào thủy cung, cổng Bạch Dinh, vòm trắng Tao Phùng, Love Beach, Oasis Sea (`93732ad`)
 - [x] Nguyễn An Ninh vòng một: trụ sở phường Tam Thắng, tường sân golf Paradise (`fd3f4df`)
