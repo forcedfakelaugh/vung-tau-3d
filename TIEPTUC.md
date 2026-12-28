@@ -28,7 +28,7 @@ Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `le
 - Lỗi nhỏ: đường gãy ở (127, 1515), gờ ở (−1067, 515). Trang từng hai lần treo im lặng ngay sau khi đưa lên; nguyên nhân thật chưa chứng minh, nhưng Cloudflare trả `index.html` 200 cho tệp chưa có thì ra đúng lỗi đó. Nay `src/fetch.js` thử lại, `index.html` hiện câu báo và nút tải lại. Trên Firefox (28/12/2026) câu "Tải lâu" từng che lỗi không mở được WebGL và hiện nhầm khi tab nằm nền: đã sửa trong `index.html`; chưa biết chắc máy chủ dự án gặp trường hợp nào.
 - 28/12/2026: bãi biển có thêm vài người lớn mặc đồ bơi hai mảnh (`bikini` trong `src/people-body.js`, tỉ lệ ở `src/people-looks.js`).
 - 28/12/2026: ô "Chọn nơi" và "Hình ảnh" dùng mũi tên riêng, cách mép phải 12 px (`index.html`); chưa thử trên Safari, iPhone thật.
-- Nhánh `tieng` (âm thanh) chưa có mã. `bachdang`, `minimap-draft`, `tranphu` là nhánh cũ, xem trước khi xóa.
+- Âm thanh chưa có mã. Các nhánh cũ đã dọn hết (28/12/2026), chỉ còn `lich-su-cu` giữ lịch sử trước khi mở mã: không xóa, không push.
 
 ## Chờ chủ dự án quyết định
 - Ảnh hoặc video các chỗ thiếu: Nguyễn Thái Học, Đồ Chiểu, Hoàng Văn Thụ, Phan Đăng Lưu, Bàu Sen, cổng THPT Vũng Tàu ban ngày, Phan Chu Trinh, Lý Thường Kiệt.
