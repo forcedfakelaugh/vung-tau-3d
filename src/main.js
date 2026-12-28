@@ -66,9 +66,11 @@ const flood = new THREE.SpotLight('#ffe2b0', 0, 160, .3, .7, 1.6);
 scene.add(flood, flood.target);
 
 const rest = () => new Promise(r => setTimeout(r));
+// The map in index.html lights one group of roads for each part that is really done.
+const ways = [...document.querySelectorAll('#load .way')], lit = n => { for (const w of ways.slice(0, n)) w.classList.add('on'); };
 const world = makeWorld({ renderer, camera, small }), fail = e => { again('Không tải được dữ liệu thành phố.'); throw e; };
 const city = await world.open().catch(fail), M = city.marks;
-const { data, h, decks, front } = await world.wait.field.catch(fail); city.seafront = front;      // as completed by parkLayout.js in the worker, ground included
+const { data, h, decks, front } = await world.wait.field.catch(fail); city.seafront = front; lit(1);      // as completed by parkLayout.js in the worker, ground included
 const land = makeHeight(city.grid, h), roads = openRoads(data), walk = makeWalk({ roads, land, front, decks }), collider = makeCollider();
 const { x0: gx, z0: gz, nx: gw, nz: gd, step: gs } = city.grid, controls = makeAloft({ camera, dom: renderer.domElement, land, still, bounds: [gx, gz, gx + (gw - 1) * gs, gz + (gd - 1) * gs], heart: [1500, -3800], tap: (p, x, y) => tapped(p, x, y) });
 const parts = [], glow = g => { g.traverse(o => { for (const m of [o.material ?? []].flat()) if (m.userData.night && !glowing.includes(m)) { glowing.push(m); m.emissiveIntensity = m.userData.night * uniforms.uNight.value; } }); return g; };
@@ -79,9 +81,9 @@ const put = (g, [x, z], turn = 0) => {
 };
 // Everything shares one context; each part returns { group, update(dt)? }.
 const ctx = { cleared, streetLife, scene, camera, renderer, city, land, roads, walk, height: walk.height, indoors: collider.indoors, uniforms, still, small, hour: () => hour };
-const windows = groundUniforms(roads, (await world.wait.cover.catch(fail)).cover, city, world.state, renderer, small), terrain = makeTerrain(city, h); await rest();
-const { blocks } = await world.wait.far.catch(fail), farCity = makeFarCity(blocks, world.state, uniforms); scene.add(terrain.group, farCity.group, makeDecks(decks, land)); await rest();
-scene.add(makeSea(city, uniforms, (await world.wait.sea.catch(fail)).bed)); await rest();
+const windows = groundUniforms(roads, (await world.wait.cover.catch(fail)).cover, city, world.state, renderer, small), terrain = makeTerrain(city, h); lit(2); await rest();
+const { blocks } = await world.wait.far.catch(fail), farCity = makeFarCity(blocks, world.state, uniforms); scene.add(terrain.group, farCity.group, makeDecks(decks, land)); lit(3); await rest();
+scene.add(makeSea(city, uniforms, (await world.wait.sea.catch(fail)).bed)); lit(4); await rest();
 const seafront = makeSeafront(city, land, renderer, uniforms);
 // Animated pedestrians replace the placeholder beach crowd, even when loaded later.
 seafront.group.traverse(o => {
@@ -90,7 +92,7 @@ seafront.group.traverse(o => {
 scene.add(glow(seafront.group)); front.trees = planted.filter((_, i) => i % 4 !== 1); collider.add('front', [], front.trees); world.plant(planted); await rest();
 solids.push(...new Set([...seafront.solids, ...seafront.group.children.filter(o => o.isMesh && !o.isInstancedMesh)]));   // plain meshes: paving and the steps to the sand
 const buildings = makeBuildings(ctx, world), trees = makeTrees(ctx, world), streets = makeStreets(ctx, world, windows, h);
-parts.push(buildings, trees, streets); for (const p of parts) scene.add(glow(p.group)); await rest();
+parts.push(buildings, trees, streets); for (const p of parts) scene.add(glow(p.group)); lit(5); await rest();
 
 // The street layer: furniture, ramps, marks on the ground, parked vehicles, people's places, and all that one can bump into.
 let furniture = null, traffic = null, people = null; const loaded = new Map();
@@ -326,7 +328,7 @@ look.onchange = () => { const name = look.value; look.blur(); switching.textCont
 let lost = false;
 renderer.domElement.addEventListener('webglcontextlost', e => {
   e.preventDefault(); e.stopImmediatePropagation(); if (lost) return; lost = true; const p = ride.on ? [ride.pos.x, ride.pos.z] : null, soon = Date.now() - (+sessionStorage.getItem('vungtau.lost') || 0) < 45000;
-  $('load').textContent = soon ? 'Máy hết bộ nhớ đồ họa. Hãy đóng bớt trang khác rồi tải lại.' : 'Đang dựng lại thành phố…'; $('load').classList.remove('done'); if (soon) return;
+  $('loadText').textContent = soon ? 'Máy hết bộ nhớ đồ họa. Hãy đóng bớt trang khác rồi tải lại.' : 'Đang dựng lại thành phố…'; $('load').classList.remove('done'); if (soon) return;
   try { sessionStorage.setItem('vungtau.lost', Date.now()); sessionStorage.setItem('vungtau.back', JSON.stringify({ c: camera.position.toArray(), t: controls.target.toArray(), p, hour })); } catch { /* starts from the beginning */ }
   if (!document.hidden) governor.lower(); const again = () => { if (!document.hidden) location.reload(); }; document.addEventListener('visibilitychange', again); setTimeout(again, 600);
 }, true);
@@ -425,7 +427,7 @@ renderer.setAnimationLoop(now => {
     p.update?.(dt);
   }
   shore(camera); remote(camera); air.follow(controls.target);
-  if (!drawn && (now - began > 5000 || world.tiles.every(t => t.d > 250 || !t.houses || buildings.has(t)) && (!ride.on || !ride.waiting))) { drawn = 1; air.warm(scene).then(() => { drawn = 2; }); setTimeout(() => { drawn = 2; }, 3000); }
+  if (!drawn && (now - began > 5000 || world.tiles.every(t => t.d > 250 || !t.houses || buildings.has(t)) && (!ride.on || !ride.waiting))) { drawn = 1; lit(6); air.warm(scene).then(() => { drawn = 2; }); setTimeout(() => { drawn = 2; }, 3000); }
   if (drawn < 2) return governor.end(now, true);
   calm = !ride.on && !flight && hour === seen.hour && camera.position.distanceToSquared(seen.p) < 1e-4 && 1 - Math.abs(camera.quaternion.dot(seen.q)) < 1e-9; seen.p.copy(camera.position); seen.q.copy(camera.quaternion); seen.hour = hour;
   if (!sized) resize();

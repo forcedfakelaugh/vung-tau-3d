@@ -18,3 +18,4 @@ uv run -q --with numpy --with shapely python scripts/street_trees.py tiles | sho
 node scripts/far_looks.mjs
 node scripts/pack.mjs
 node scripts/search_index.mjs  # names for the search, from the signs as they now stand
+node scripts/load_map.mjs      # the still map shown while the city loads
