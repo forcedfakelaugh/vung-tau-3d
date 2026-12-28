@@ -15,3 +15,5 @@ Bảng hiệu của chuỗi lớn dùng logo thật: ghi tên tệp trong `publi
 Xem thử: `?site=<id>`, thêm `&ride=1` để lái xe ở đó. Đầu `build.js` ghi nguồn ảnh, điều gì thấy trong ảnh và điều gì là đoán.
 
 Cây và bụi trong bồn dùng chung mẫu và mức chi tiết của cây đường phố. Khai báo trong `plan.js` bằng `garden: [[x, z, scale, y, model, lift]]`. Tọa độ theo gốc và góc `turn` của địa danh. Để `y` là `null` nếu trồng trên mặt đất tại gốc cây, hoặc ghi cao độ tương đối so với nền địa danh nếu trồng trên sân thượng. Mặc định dùng bụi `bui`, độ nâng `lift` bằng 0. Với thân cây cần chặn xe, đặt thêm `post` ở cùng vị trí trong `build.js`.
+
+Người đứng ở chỗ cố định, như chỗ hay chụp hình: `people: [{ at: [x, z], turn, r, slots }]` trong `plan.js` (`at` là tọa độ thế giới). Mỗi `slots` là `[x, z, góc, động tác, ai, cầm gì, tỉ lệ có mặt, pha, cao hơn nền]`, tính theo `at` và `turn`. `visitress` là khách nữ, `visitor` là khách bất kỳ, đều là người lớn. Chỉ có mặt ban ngày.

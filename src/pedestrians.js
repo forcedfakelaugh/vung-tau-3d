@@ -108,20 +108,20 @@ export function* makePedestrians(ctx) {
   }
 
   // ------------------------------------------------------------ fixed scenes
-  function shown(s) { return s.sea ? bathing : s.type === 'night' ? (hour > 17.5 || hour < .5 ? 1 : 0) : ['family', 'castle', 'floats'].includes(s.type) ? max(bathing, .0) * .9 : s.type === 'sweep' ? (hour < 8 && hour > 4 || hour > 17 && hour < 21 ? .8 : .12) : s.play ? (hour > 5 && hour < 9 || hour > 15.5 && hour < 20.5 ? .9 : .08) : s.type === 'angler' ? .75 : crowd; }
+  function shown(s) { return s.type === 'spot' ? (hour > 5.3 && hour < 18.8 ? 1.1 : 0) : s.sea ? bathing : s.type === 'night' ? (hour > 17.5 || hour < .5 ? 1 : 0) : ['family', 'castle', 'floats'].includes(s.type) ? max(bathing, .0) * .9 : s.type === 'sweep' ? (hour < 8 && hour > 4 || hour > 17 && hour < 21 ? .8 : .12) : s.play ? (hour > 5 && hour < 9 || hour > 15.5 && hour < 20.5 ? .9 : .08) : s.type === 'angler' ? .75 : crowd; }
   function start(s) {
     const c = cos(s.h), n = sin(s.h), ids = s.ids = []; s.men = []; s.live = true; sites.push(s);
     for (const [name, x, z, t = 0, color] of s.props) { const u = s.x + x * c + z * n, v = s.z - x * n + z * c; ids.push(props.add(name, u, s.y, v, s.h + t, color)); }
-    s.slots.forEach(([x, z, t, clip, who, what, odds = 1, ph], k) => {
-      const r = q => hash(s.seed + k * 13.7, q); if (r(1) > odds || !s.play && k && r(2) > .35 + crowd * .75) return; const p = free(); if (!p) return;
+    s.slots.forEach(([x, z, t, clip, who, what, odds = 1, ph, lift = 0], k) => {
+      const guest = who === 'visitor' || who === 'visitress', r = q => hash(s.seed + k * 13.7, q); if (r(1) > odds || !s.play && k && r(2) > .35 + crowd * .75) return; const p = free(); if (!p) return;
       const seated = clip.startsWith('sit') || clip === 'drink' || clip === 'squat' || clip === 'sand' || clip === 'lean';
-      let kind = who === 'any' ? pickKind(r(3), seated) : who === 'child' ? (r(3) < .5 ? 'boy' : 'girl') : who === 'hat' ? 'seller' : who === 'angler' ? (r(3) < .4 ? 'grandpa' : 'man') : who, seed = s.seed + k * 31;
-      for (let q = 0; q < 6; q++) { dress(p, kind, seed + q * 7.7); if (!(seated && ['dress', 'aodai'].includes(p.body)) && !(who === 'angler' && p.child)) break; }
+      let kind = who === 'any' ? pickKind(r(3), seated) : who === 'child' ? (r(3) < .5 ? 'boy' : 'girl') : who === 'hat' ? 'seller' : who === 'angler' ? (r(3) < .4 ? 'grandpa' : 'man') : who === 'visitress' ? 'woman' : who === 'visitor' ? (r(3) < .55 ? 'woman' : 'man') : who, seed = s.seed + k * 31;
+      for (let q = 0, n = guest ? 24 : 6; q < n; q++) { dress(p, kind, seed + q * 7.7); if (guest ? (who === 'visitress' && r(5) < .75 ? p.body === 'dress' : ['dress', 'shirt', 'tee'].includes(p.body)) && !(p.opt >> OPT.mask & 1) : !(seated && ['dress', 'aodai'].includes(p.body)) && !(who === 'angler' && p.child)) break; }
       if (who === 'hat' && !(p.opt >> OPT.nonla & 1)) p.opt += 2 ** OPT.nonla; if (what === 'phone') p.opt += 2 ** OPT.phone; else if (what && what in { glass: 1, broom: 1, racquet: 1, rod: 1, ring: 1 }) p.tool = tool(what);
       if (seated || p.tool || s.sea) p.opt &= ~(2 ** OPT.sack | 2 ** OPT.tote | 2 ** OPT.pack); if (s.sea) p.opt &= ~(2 ** OPT.mask);
       if (seated && !p.child && !s.sea) p.size = .97 + r(5) * .05;
       p.site = s; p.sx = s.x + x * c + z * n; p.sz = s.z - x * n + z * c; p.st = s.h + t; p.x = p.sx; p.z = p.sz; p.turn = p.st; p.sclip = clip; p.gait = 'walk'; play(p, clip); if (ph !== undefined) p.phase = ph + now / 1.9; else p.phase = r(6); p.rate = ph !== undefined ? 1 / 1.9 : (clip === 'crawl' ? .7 : clip === 'splash' ? .55 : clip === 'sweep' ? .62 : .16 + r(7) * .08);
-      const g = s.sea === 1 ? ctx.land(p.x, p.z) : s.sea ? 0 : s.y; p.y = p.floor = s.sea === 2 ? (clip === 'float' ? -1.05 : clip === 'crawl' ? -.98 : -1.02) * p.size : max(g, s.sea ? -1.12 * p.size : g); s.men.push(p);
+      const g = s.type === 'spot' ? ctx.height(p.x, p.z) + lift : s.sea === 1 ? ctx.land(p.x, p.z) : s.sea ? 0 : s.y; p.y = p.floor = s.sea === 2 ? (clip === 'float' ? -1.05 : clip === 'crawl' ? -.98 : -1.02) * p.size : max(g, s.sea ? -1.12 * p.size : g); s.men.push(p);
     });
     if (s.play) s.ball = props.add('shuttle', s.x, s.y + 1, s.z);
   }

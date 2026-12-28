@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { inIsland } from './circles.js';
 import { inside } from './collide.js';
 import { hash } from './people-looks.js';
+import { SITES } from './sites/index.js';
 
 const STEP = 2, ENTRY = 6, CELL = 60;                    // metres between points of a line, points between entries, size of a cell
 const key = (i, j) => i * 100003 + j, { floor, hypot, min, max, abs, sin, cos, PI, atan2 } = Math;
@@ -150,6 +151,7 @@ export function makePlaces(ctx, seafrontRoot) {
 
   function fill(cell, ci, cj) {                          // the scenes of one cell; false: its houses are not loaded yet
     if (!ready((ci + .5) * CELL, (cj + .5) * CELL, CELL * .7)) return false; cell.sites = [];
+    for (const { at: [x, z], turn, r, slots } of spots) if (floor(x / CELL) === ci && floor(z / CELL) === cj) { cell.sites.push({ type: 'spot', x, z, h: turn, y: walkTop(x, z), seed: hash(x * 1.7, z * .9) * 1e4, live: null, r, props: [], slots }); post(x, z, r); }
     for (let e = 0; e < cell.entries.length; e += 2) {
       const L = lines[cell.entries[e]], i = cell.entries[e + 1], q = hash(L.id * 3.7 + i, 5); open(L, i); if (!L.ok[i] || !L.free[i]) continue;
       if (L.kind === 'square') { if (q < .3) { const wet = wetAt(L.x[i], L.z[i]); const s = hash(i, L.id) < .5 ? 2.6 : -2.6, x = L.x[i] + L.nx[i] * s, z = L.z[i] + L.nz[i] * s; if (!built(x, z) && !built(x + 1.3, z) && !built(x - 1.3, z) && !built(x, z + 1.3) && !built(x, z - 1.3) && !hits(x, z, 1)) site(cell, wet ? 'splash' : pick(['photo', 'chat', 'photo', 'dacau', 'chat', 'coconut'], q / .3), x, z, hash(i, 3) * 6.28, paving(x, z)); } continue; }
@@ -187,6 +189,8 @@ export function makePlaces(ctx, seafrontRoot) {
     }
     return true;
   }
+  // Landmarks where people always take pictures say so in their plan.js: people: [{ at, turn, r, slots }], slots as above, height over the ground as the ninth number.
+  const spots = SITES.flatMap(s => s.people ?? []);
   const cellAt = (ci, cj) => cells.get(key(ci, cj)) ?? (cells.set(key(ci, cj), { entries: [], sites: null }), cells.get(key(ci, cj)));
   return { add, drop, lines, open, levelAt, cellAt, fill, indoors, onRoad, postsAt, built, STEP, CELL, clearWay(x0, z0, x1, z1) { for (let i = 1; i < 6; i++) { const x = x0 + (x1 - x0) * i / 6, z = z0 + (z1 - z0) * i / 6; if (indoors(x, z) || built(x, z)) return false; } return true; } };
 }

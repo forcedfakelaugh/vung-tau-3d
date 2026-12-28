@@ -81,6 +81,7 @@ Việc không thuộc riêng một tuyến, giữ nguyên từ kế hoạch cũ.
 - [x] 30 Tháng 4 vòng hai: Tứ Hải bo tròn, tháp kính xanh, cẩu và đèn cảng, PTSC Marine, Castrol, An Khang, Phong Vũ, Apollo, cổng mái ngói, nhà nghỉ Thành Công, biển thu về cỡ thật.
 - [x] Ba Cu vòng hai: nhà cổ góc Lê Lợi, khách sạn trắng, logo adidas, Anh Tuấn, Đường Sách, Kem Tràng Tiền.
 - [x] Võ Thị Sáu vòng hai: tháp tròn hồng, Pink Billiards, Cô Tư, Cao Su Hotel, cổng ngói, đảo cây tùng; bỏ VILLA AMY, SEA HOUSE không có ảnh
+- [x] Chỗ chụp hình: hẻm 107 Trần Phú, Cổng Trời và bãi cỏ Mũi Nghinh Phong, có người chụp hình đứng sẵn
 - [x] Trần Phú vòng hai: FamilyMart, Kim Phát, vòm Bãi Dâu, Sea & Sun, Cây Dừa, cổng gỗ, tường đá, trường Hòa Bình, nhà tháp ngói, Lâm Đường, vựa hải sản
 - [x] Bình Giã vòng hai: Minh Đăng, WinMart+ góc bo, Bún đậu Hà Bắc, Hải Vy, quán 79, Gỗ Phương Nam, cổng ngói, Hẻm 145
 - [x] Phan Chu Trinh vòng hai: 3H Grand, trụ sở khu phố, The Coast, Novena, hàng cây ra biển, chỗ Momma Roza's và Chiic House

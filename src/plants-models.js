@@ -9,7 +9,7 @@ export const ATLAS = {
   coA: [512, 1792, 256, 256], coB: [768, 1792, 256, 256], weed: [1024, 1792, 256, 256], hoaA: [1280, 1792, 256, 256], hoaB: [1536, 1792, 256, 256], fern: [1792, 1792, 256, 256],
 };
 const PALM = 0, CORK = 1, ROUGH = 2, SMOOTH = 3;         // bark strips
-const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), { sin, cos, PI, min, max, hypot } = Math;
+const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), { sin, cos, PI, min, max, hypot, abs } = Math;
 export const random = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const clamp = (v, a = 0, b = 1) => min(max(v, a), b), smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
 
@@ -88,7 +88,7 @@ const taper = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) *
 
 // A bunch of leaf cards round `hub`. Middle distance: one or two larger cards in the same place.
 function bunch(b, r, lod, hub, out, { name, far = name, n = 9, size = 1.1, spread = .7, flat = 0, droop = .3, tint = () => [1, 1, 1], hang = 0, farN = 2, farSize = 2.1, segs = 2 }) {
-  const k = lod ? farN : n, S = lod ? size * farSize : size;
+  const k = lod ? farN : n, S = lod ? size * farSize : size, one = (q, i) => Array.isArray(q) ? q[(i + (abs(hub.x * 9 + hub.z * 5) | 0)) % q.length] : q;     // a list: leaves and flowers mixed
   for (let i = 0; i < k; i++) {
     const a = r() * 6.283, e = Math.asin(r() * 1.7 - .7), d = dir(a, e).multiplyScalar(.9).addScaledVector(out, .55);
     if (flat) d.y = d.y * (1 - flat) + flat * (.12 + r() * .3);
@@ -96,7 +96,7 @@ function bunch(b, r, lod, hub, out, { name, far = name, n = 9, size = 1.1, sprea
     d.normalize();
     const side = V().crossVectors(d, UP); if (side.lengthSq() < .02) side.set(1, 0, 0); side.normalize().applyAxisAngle(d, (r() - .5) * (flat ? .7 : 2.6));
     const s = S * (.8 + r() * .45), p = hub.clone().addScaledVector(d, spread * (lod ? -.25 : r() * .5) - s * .22).add(V(r() - .5, (r() - .5) * (1 - flat * .8), r() - .5).multiplyScalar(spread * (lod ? .5 : 1)));
-    b.card(p, d, side, s, s, lod ? far : name, { tint: tint(r), droop: droop * (.5 + r()), hub, segs: lod ? 1 : segs, phase: r() });
+    b.card(p, d, side, s, s, one(lod ? far : name, i), { tint: tint(r), droop: droop * (.5 + r()), hub, segs: lod ? 1 : segs, phase: r() });
   }
 }
 
@@ -351,6 +351,10 @@ export const TREES = {
     leaf: { name: 'phuong', far: 'dense', n: 3, size: 1.25, spread: .8, tint: vary([1, 1, .75], .24), farN: 1, farSize: 1.9 }, shade: { dark: .4, low: .4, hub: 1 } }),
   me: tamarind,
   thong: cloudPine,
+  // An old bougainvillea hanging over a wall: more leaves than flowers.
+  gian: lod => grow(lod, 73, { trunk: .5, girth: .07, tip: .8, limbs: 11, subs: 3, subFrom: .3, top: .5,
+    limb: (t, s) => ({ at: .4 + t * .6, up: .7 + s() * .6, len: 2 + s() * .9, pull: V(0, -1, 0), bend: 1, girth: .03 }),
+    leaf: { name: ['rungA', 'giay', 'rungA', 'giay', 'rungA'], far: ['dense', 'giay', 'dense'], n: 4, size: .85, spread: .6, droop: .45, tint: vary([.8, .85, .85], .14), farN: 1, farSize: 1.9 }, shade: { dark: .45 } }),
 };
 
 // Small plants near the camera: crossed cards standing on the ground.
