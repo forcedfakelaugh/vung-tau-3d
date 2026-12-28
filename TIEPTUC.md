@@ -1,0 +1,29 @@
+# Làm tiếp từ đây
+
+Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commit.
+
+## Tình trạng
+- Trang https://vungtau.app: xem `git log main`, bản đưa lên gần nhất gồm tuyến Phạm Hồng Thái vòng một và cách di chuyển mới khi nhìn từ trên cao (`src/aloft.js`).
+- Logo các chuỗi đã rà toàn thành phố: 21 chi nhánh chờ ảnh (`../vung-tau-3d-data/logo/chua-ro.md`); chưa có tệp logo: Đông Á (nay là Vikki). Logo MB, Saigonbank có tệp nhưng chưa có chỗ dùng. Khó nhận ra ở 32 m: Canifa, Guardian, SeABank, FamilyMart, Mixue, Li-Ning, J&T.
+- Bảy tuyến Bình Giã, Võ Thị Sáu, Hoàng Hoa Thám, Phan Chu Trinh, Hạ Long, Trần Phú, 30 Tháng 4 xong vòng một (27/12/2026). Vòng hai đã xong Thùy Vân, Lê Lợi, 3 Tháng 2, Phạm Hồng Thái, Bình Giã, Phan Chu Trinh, Võ Thị Sáu, Trần Phú, 30 Tháng 4, Ba Cu. Vòng hai các tuyến có ảnh đã xong hết. Đã sửa 19 biển chuỗi khó thấy; ảnh thẳng mặt cả 98 biển ở `../vung-tau-3d-data/tuyen/chuoi/`. Sau đó không làm thêm vòng cho cả tuyến: chỉ sửa địa danh, cửa hàng, cơ quan, logo sai hoặc thiếu theo một danh sách có điểm dừng. Đo mức Đầy đủ phải chờ 12 giây mỗi điểm, chờ ít hơn thì ô chưa tải hết và số sai. Codex chạy sandbox chỉ viết mã; người điều phối dựng lại, chụp, đo, commit. agy hết hạn mức tới tối 28/12/2026.
+- Khi chạy xe, mốc biển và mốc trên núi cách quá 4,5 km (nhà nhỏ 2,5 km) không vẽ: `farOff` trong `src/leaner.js`. Từ trên cao vẫn vẽ đủ.
+- Mốc nhỏ cạnh nhau: đặt `by` để dựng chung (`src/sites/together.js`). Sau khi gộp phải chụp lại ảnh, vì bài kiểm tra chung không thấy mốc bị mất.
+- Các worktree `../vung-tau-3d-pht*` và `../vung-tau-3d-trencao` đã gộp hết.
+
+## Phạm Hồng Thái: còn lại sau vòng một
+Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.
+- Cây me lớn gần s 610 đang tạm dùng muồng. Đoạn bắc s 540–549 bị rào che trong ảnh.
+- Mặt đường còn sáng hơn ảnh; mẫu cây `sao` thân nhạt và nghiêng hơn thật.
+- Đoán hoặc suy ra: số 6 trên biển trường mầm non, tên công an (từ OSM), chiều cao Everest và SeABank.
+- Nhìn từ trên cao: chưa thử trên điện thoại và touchpad thật.
+- Đo tải: số tam giác dao động tới hơn 10 % do xe cộ chạy ngẫu nhiên, nên đo nhiều lần trước khi kết luận.
+
+## Việc còn lại sau tuyến này
+- Theo bảng trong `KEHOACH.md`: các tuyến chưa chấm, rồi vòng hai những tuyến điểm còn thấp. Hai chỗ hơn 200 lệnh vẽ ở mức Nhẹ: 3 Tháng 2 điểm 11, Nguyễn An Ninh điểm 4 khi đông xe.
+- Giếng Nước chưa có ảnh nhìn từ phía Nguyễn An Ninh. Khoảng 36 chi nhánh chuỗi chưa rõ và 165 chưa có ảnh.
+- Logo cần xem lại: Pharmacity ở Trương Công Định lệch khoảng 11 m; Bách hóa XANH (810, −3189) có thể trùng.
+- Lỗi nhỏ: đường gãy ở (127, 1515), gờ ở (−1067, 515). Trang từng hai lần treo im lặng ngay sau khi đưa lên; nguyên nhân thật chưa chứng minh, nhưng Cloudflare trả `index.html` 200 cho tệp chưa có thì ra đúng lỗi đó. Nay `src/fetch.js` thử lại, `index.html` hiện câu báo và nút tải lại. Trên Firefox (28/12/2026) câu "Tải lâu" từng che lỗi không mở được WebGL và hiện nhầm khi tab nằm nền: đã sửa trong `index.html`; chưa biết chắc máy chủ dự án gặp trường hợp nào.
+- Nhánh `tieng` (âm thanh) chưa có mã. `bachdang`, `minimap-draft`, `tranphu` là nhánh cũ, xem trước khi xóa.
+
+## Chờ chủ dự án quyết định
+- Ảnh hoặc video các chỗ thiếu: Nguyễn Thái Học, Đồ Chiểu, Hoàng Văn Thụ, Phan Đăng Lưu, Bàu Sen, cổng THPT Vũng Tàu ban ngày, Phan Chu Trinh, Lý Thường Kiệt.

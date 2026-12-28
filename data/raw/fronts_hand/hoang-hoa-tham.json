@@ -1,0 +1,4270 @@
+[
+ {
+  "lon": 107.078048,
+  "lat": 10.341627,
+  "face": 127,
+  "width": 4.9,
+  "storeys": 2,
+  "ground": "house",
+  "balcony": false,
+  "paint": "#e6dec8",
+  "trim": "#8a7f6c",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "2001784263602636",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE colonial 2-storey cream building with red-tile hip roof behind car park"
+ },
+ {
+  "lon": 107.078082,
+  "lat": 10.341602,
+  "face": 126,
+  "width": 4.6,
+  "storeys": 2,
+  "ground": "house",
+  "balcony": false,
+  "paint": "#e6dec8",
+  "trim": "#8a7f6c",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "2001784263602636",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE middle bay of 2-storey cream colonial building with red-tile hip roof"
+ },
+ {
+  "lon": 107.078101,
+  "lat": 10.341553,
+  "face": 165,
+  "width": 3.1,
+  "storeys": 2,
+  "ground": "glazed",
+  "balcony": false,
+  "paint": "#a4d4d8",
+  "trim": "#e6dec8",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "2001784263602636",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE right bay of colonial building with pale-blue ice-cream/cafe frontage"
+ },
+ {
+  "lon": 107.078164,
+  "lat": 10.341488,
+  "face": 127,
+  "width": 4.0,
+  "storeys": 1,
+  "ground": "glazed",
+  "balcony": false,
+  "paint": "#8ec4c8",
+  "trim": "#e8e4d8",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "585965210447376",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE pale-mint modern cafe/shop front in front of cream colonial villa; alt seq clear of SUV"
+ },
+ {
+  "lon": 107.078193,
+  "lat": 10.341467,
+  "face": 127,
+  "width": 4.0,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#d8cfb8",
+  "trim": "#5a4636",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "445957724883812",
+  "date": "2024-11-09",
+  "sure": 0.8,
+  "note": "NE left open garden pavilion of Cô Ba Vũng Tàu behind dark low wall/trees"
+ },
+ {
+  "lon": 107.078222,
+  "lat": 10.341445,
+  "face": 127,
+  "width": 4.0,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#d8cfb8",
+  "trim": "#5a4636",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "445957724883812",
+  "date": "2024-11-09",
+  "sure": 0.8,
+  "note": "NE right open garden bay of Cô Ba Vũng Tàu beside main entrance"
+ },
+ {
+  "lon": 107.079533,
+  "lat": 10.340793,
+  "face": 111,
+  "width": 6.2,
+  "storeys": 2,
+  "ground": "house",
+  "balcony": false,
+  "paint": "#e6dfc8",
+  "trim": "#8a7866",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "432952166315719",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE 2-storey cream house with front porch/yard; alt seq clear of Thuận Phát minibus"
+ },
+ {
+  "lon": 107.079578,
+  "lat": 10.340777,
+  "face": 109,
+  "width": 4.2,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e8e6e0",
+  "trim": "#7c848c",
+  "roof": "flat",
+  "awning": {
+   "color": "#8a929a"
+  },
+  "sign": null,
+  "photo": "564081366574494",
+  "date": "2024-11-09",
+  "sure": 0.8,
+  "note": "NE 2-storey white house with metal canopy beside Cô Hằng; alt seq clear of minibus"
+ },
+ {
+  "lon": 107.079618,
+  "lat": 10.340762,
+  "face": 110,
+  "width": 5.2,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#ebe6d4",
+  "trim": "#2e4c36",
+  "roof": "metal",
+  "awning": {
+   "color": "#4c5452"
+  },
+  "sign": {
+   "text": "HỦ TIẾU MỰC - BÁNH KHỌT CÔ HẰNG",
+   "bg": "#e2dc78",
+   "fg": "#9e2420",
+   "where": "full width"
+  },
+  "photo": "1227022478406565",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE Hủ Tiếu Mực - Bánh Khọt Cô Hằng left bay; yellow sign, open dining"
+ },
+ {
+  "lon": 107.07967,
+  "lat": 10.340674,
+  "face": 103,
+  "width": 4.8,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#ebe6d4",
+  "trim": "#2e4c36",
+  "roof": "metal",
+  "awning": {
+   "color": "#4c5452"
+  },
+  "sign": {
+   "text": "HỦ TIẾU MỰC - BÁNH KHỌT CÔ HẰNG",
+   "bg": "#e2dc78",
+   "fg": "#9e2420",
+   "where": "full width"
+  },
+  "photo": "584300994248077",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE Hủ Tiếu Mực - Bánh Khọt Cô Hằng right bay"
+ },
+ {
+  "lon": 107.079712,
+  "lat": 10.340664,
+  "face": 103,
+  "width": 4.8,
+  "storeys": 1,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#e8e8e4",
+  "trim": "#3c8044",
+  "roof": "flat",
+  "awning": {
+   "color": "#888c90"
+  },
+  "sign": null,
+  "photo": "960464222769682",
+  "date": "2024-11-09",
+  "sure": 0.8,
+  "note": "NE #15 narrow 1-storey white house with closed grey shutter & green corner sign (unreadable text) before alley"
+ },
+ {
+  "lon": 107.079894,
+  "lat": 10.340616,
+  "face": 110,
+  "width": 5.3,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#2e2e30",
+  "trim": "#c4963c",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "EBISU",
+   "bg": "#242426",
+   "fg": "#d44a38",
+   "where": "full width"
+  },
+  "photo": "1435183347441625",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #17A Ebisu Japanese restaurant; dark charcoal/wood front with Carlsberg fence"
+ },
+ {
+  "lon": 107.079939,
+  "lat": 10.3406,
+  "face": 110,
+  "width": 5.3,
+  "storeys": 4,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#ecebe8",
+  "trim": "#26282c",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "Hotel MINH CHÂU",
+   "bg": "#222428",
+   "fg": "#d4b44a",
+   "where": "over door"
+  },
+  "photo": "1528911998505345",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE Hotel Minh Châu; 4-storey white upper walls with balconies, black marble ground floor"
+ },
+ {
+  "lon": 107.079984,
+  "lat": 10.340583,
+  "face": 110,
+  "width": 5.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e0d2",
+  "trim": "#3a4046",
+  "roof": "metal",
+  "awning": {
+   "color": "#4a4e52"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT CÔ HAI",
+   "bg": "#d8cc64",
+   "fg": "#2a5234",
+   "where": "full width"
+  },
+  "photo": "1528911998505345",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE Bánh Khọt Cô Hai; 1-storey open stall with pale-yellow sign"
+ },
+ {
+  "lon": 107.080064,
+  "lat": 10.340566,
+  "face": 93,
+  "width": 5.4,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#ebe6d8",
+  "trim": "#3a6e44",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a5e60"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT CÔ HAI CÂY SUNG",
+   "bg": "#e2d450",
+   "fg": "#b82422",
+   "where": "full width"
+  },
+  "photo": "1101150621536525",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #19 Bánh Khọt Cô Hai Cây Sung left bay; yellow/red sign"
+ },
+ {
+  "lon": 107.080114,
+  "lat": 10.340563,
+  "face": 93,
+  "width": 5.4,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#ebe6d8",
+  "trim": "#3a6e44",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a5e60"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT CÔ HAI CÂY SUNG",
+   "bg": "#e2d450",
+   "fg": "#b82422",
+   "where": "full width"
+  },
+  "photo": "1719962625494313",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #19 Bánh Khọt Cô Hai Cây Sung right bay / transition to Cây Sung"
+ },
+ {
+  "lon": 107.080163,
+  "lat": 10.340561,
+  "face": 93,
+  "width": 5.4,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eae8e0",
+  "trim": "#2f6b3e",
+  "roof": "metal",
+  "awning": {
+   "color": "#585e5a"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT CÂY SUNG",
+   "bg": "#eef0ec",
+   "fg": "#2a6e3c",
+   "where": "full width"
+  },
+  "photo": "1719962625494313",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #19 Bánh Khọt Cây Sung left bay; white/green sign"
+ },
+ {
+  "lon": 107.080206,
+  "lat": 10.340533,
+  "face": 95,
+  "width": 4.2,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eae8e0",
+  "trim": "#2f6b3e",
+  "roof": "metal",
+  "awning": {
+   "color": "#585e5a"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT CÂY SUNG",
+   "bg": "#eef0ec",
+   "fg": "#2a6e3c",
+   "where": "full width"
+  },
+  "photo": "567780349171296",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #19 Bánh Khọt Cây Sung middle bay"
+ },
+ {
+  "lon": 107.080244,
+  "lat": 10.34053,
+  "face": 95,
+  "width": 4.2,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eae8e0",
+  "trim": "#2f6b3e",
+  "roof": "metal",
+  "awning": {
+   "color": "#585e5a"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT CÂY SUNG",
+   "bg": "#eef0ec",
+   "fg": "#2a6e3c",
+   "where": "full width"
+  },
+  "photo": "567780349171296",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #19 Bánh Khọt Cây Sung right bay beside dark eatery"
+ },
+ {
+  "lon": 107.080755,
+  "lat": 10.340404,
+  "face": 106,
+  "width": 6.0,
+  "storeys": 1,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#c8ccb8",
+  "trim": "#6c7a64",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "911054397616288",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #23 small 1-storey pale-sage concrete house with closed green roller shutter; alt seq clear of mixer truck"
+ },
+ {
+  "lon": 107.08083,
+  "lat": 10.3404,
+  "face": 104,
+  "width": 5.8,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6dec6",
+  "trim": "#b89632",
+  "roof": "metal",
+  "awning": {
+   "color": "#6a6c6e"
+  },
+  "sign": {
+   "text": "BÁNH CANH RIÊU CUA Bề Bề 2",
+   "bg": "#d8c456",
+   "fg": "#8c2420",
+   "where": "full width"
+  },
+  "photo": "760838232896407",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE Bánh Canh Riêu Cua Bề Bề 2; yellow/brown sign, open dining"
+ },
+ {
+  "lon": 107.080895,
+  "lat": 10.340386,
+  "face": 95,
+  "width": 5.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e2e6ea",
+  "trim": "#2a568a",
+  "roof": "flat",
+  "awning": {
+   "color": "#4e6274"
+  },
+  "sign": {
+   "text": "KEM VINH",
+   "bg": "#282a2e",
+   "fg": "#e8c838",
+   "where": "over door"
+  },
+  "photo": "889985069978708",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #33 left bay Kem Vinh beside Cơm 8A"
+ },
+ {
+  "lon": 107.080942,
+  "lat": 10.340382,
+  "face": 95,
+  "width": 5.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e6e8",
+  "trim": "#22588c",
+  "roof": "flat",
+  "awning": {
+   "color": "#4a5a68"
+  },
+  "sign": {
+   "text": "CƠM 8A",
+   "bg": "#265a8a",
+   "fg": "#e86438",
+   "where": "full width"
+  },
+  "photo": "1306294067030747",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #33 Cơm 8A (Canh Chua Cá Kho Tộ) beside Huyền Nguyễn Store"
+ },
+ {
+  "lon": 107.080996,
+  "lat": 10.340359,
+  "face": 89,
+  "width": 4.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#ecebe8",
+  "trim": "#364462",
+  "roof": "flat",
+  "awning": {
+   "color": "#58606c"
+  },
+  "sign": {
+   "text": "Huyền Nguyễn Store",
+   "bg": "#e6e4de",
+   "fg": "#2a2c30",
+   "where": "full width"
+  },
+  "photo": "469612386139952",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE Huyền Nguyễn Store (white clothing shop) left of Trí Hải"
+ },
+ {
+  "lon": 107.081036,
+  "lat": 10.34036,
+  "face": 89,
+  "width": 4.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e6ea",
+  "trim": "#263670",
+  "roof": "flat",
+  "awning": {
+   "color": "#364878"
+  },
+  "sign": {
+   "text": "SIÊU THỊ ĐẶC SẢN TRÍ HẢI",
+   "bg": "#243672",
+   "fg": "#f0f2f5",
+   "where": "full width"
+  },
+  "photo": "469612386139952",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE Siêu Thị Đặc Sản Trí Hải; dark-blue sign, open shop"
+ },
+ {
+  "lon": 107.081075,
+  "lat": 10.34036,
+  "face": 89,
+  "width": 4.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eae6d8",
+  "trim": "#3a6e42",
+  "roof": "flat",
+  "awning": {
+   "color": "#546058"
+  },
+  "sign": {
+   "text": "BÚN BÒ HUẾ - PHỞ BÒ",
+   "bg": "#e2dc76",
+   "fg": "#a82422",
+   "where": "full width"
+  },
+  "photo": "3436653823304526",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE Bún Bò Huế - Phở Bò - Bò Kho - Lẩu Bò; yellow sign"
+ },
+ {
+  "lon": 107.081116,
+  "lat": 10.34034,
+  "face": 103,
+  "width": 5.1,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#ecebe4",
+  "trim": "#3a7846",
+  "roof": "flat",
+  "awning": {
+   "color": "#5c6460"
+  },
+  "sign": {
+   "text": "BÁNH CANH GHẸ",
+   "bg": "#548a46",
+   "fg": "#d82824",
+   "where": "full width"
+  },
+  "photo": "3436653823304526",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #37 Bánh Canh Ghẹ left bay; 3-storey cream building behind green/yellow sign"
+ },
+ {
+  "lon": 107.081157,
+  "lat": 10.34033,
+  "face": 104,
+  "width": 4.1,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#ecebe4",
+  "trim": "#3a7846",
+  "roof": "flat",
+  "awning": {
+   "color": "#5c6460"
+  },
+  "sign": {
+   "text": "BÁNH CANH GHẸ",
+   "bg": "#548a46",
+   "fg": "#d82824",
+   "where": "full width"
+  },
+  "photo": "3436653823304526",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #37 Bánh Canh Ghẹ right bay next to Cầm Đồ Mai Xinh"
+ },
+ {
+  "lon": 107.081195,
+  "lat": 10.34032,
+  "face": 104,
+  "width": 4.3,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#42464a",
+  "trim": "#c8a43e",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "CẦM ĐỒ 39 MAI XINH",
+   "bg": "#32363a",
+   "fg": "#d8b448",
+   "where": "full width"
+  },
+  "photo": "2403733219963566",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #39 Cầm Đồ 39 Mai Xinh; charcoal/dark-grey 2-storey facade, gold lettering"
+ },
+ {
+  "lon": 107.081225,
+  "lat": 10.340288,
+  "face": 110,
+  "width": 4.1,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e8e8e6",
+  "trim": "#c82442",
+  "roof": "flat",
+  "awning": {
+   "color": "#a8243a"
+  },
+  "sign": {
+   "text": "PHỤ KIỆN ĐIỆN THOẠI HỒNG KHANH",
+   "bg": "#cc2444",
+   "fg": "#f4f4f2",
+   "where": "full width"
+  },
+  "photo": "903112028552300",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #41 Phụ Kiện Điện Thoại Hồng Khanh; bright crimson sign on white building"
+ },
+ {
+  "lon": 107.081294,
+  "lat": 10.340303,
+  "face": 109,
+  "width": 9.1,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6dfb8",
+  "trim": "#7c5838",
+  "roof": "flat",
+  "awning": {
+   "color": "#8a7852"
+  },
+  "sign": {
+   "text": "VĂN SEN",
+   "bg": "#d8c46a",
+   "fg": "#a82220",
+   "where": "full width"
+  },
+  "photo": "844679167742322",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #43/43B wide 9.1m building housing Thế Giới Tóc Nam A. Hào (left) and Văn Sen (right)"
+ },
+ {
+  "lon": 107.081646,
+  "lat": 10.340197,
+  "face": 104,
+  "width": 5.3,
+  "storeys": 3,
+  "ground": "shutter",
+  "balcony": true,
+  "paint": "#deb89a",
+  "trim": "#8a6852",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "482604577535234",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE 3-storey peach/tan house with arched recessed balconies and closed ground shutter"
+ },
+ {
+  "lon": 107.081693,
+  "lat": 10.340186,
+  "face": 104,
+  "width": 5.3,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#d69e82",
+  "trim": "#b8242c",
+  "roof": "flat",
+  "awning": {
+   "color": "#c82a34"
+  },
+  "sign": {
+   "text": "ĐẠI LÝ XỔ SỐ KIẾN THIẾT PHÚ TÀI 28",
+   "bg": "#c8242e",
+   "fg": "#f4dc52",
+   "where": "full width"
+  },
+  "photo": "1254300982288709",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #43B/45 Đại Lý Xổ Số Kiến Thiết Phú Tài 28; red sign on 3-storey salmon house"
+ },
+ {
+  "lon": 107.081784,
+  "lat": 10.340158,
+  "face": 104,
+  "width": 5.4,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e4dc",
+  "trim": "#2a568a",
+  "roof": "metal",
+  "awning": {
+   "color": "#2a5a92"
+  },
+  "sign": {
+   "text": "BÁNH MÌ - XÔI THỊT - NƯỚC ÉP - SINH TỐ",
+   "bg": "#2c6496",
+   "fg": "#f4f4f2",
+   "where": "valance"
+  },
+  "photo": "573515171921470",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE corner stall left of #55 Tấm Bến Đình; blue awning/banner, open"
+ },
+ {
+  "lon": 107.081831,
+  "lat": 10.340146,
+  "face": 104,
+  "width": 5.4,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#ebeae6",
+  "trim": "#8c2c52",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a6872"
+  },
+  "sign": {
+   "text": "TẤM BẾN ĐÌNH",
+   "bg": "#ecebe8",
+   "fg": "#8e2848",
+   "where": "full width"
+  },
+  "photo": "3446722538964319",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #55 Tấm Bến Đình (Hủ Tiếu Trộn - Hải Sản); 1-storey open eatery before alley"
+ },
+ {
+  "lon": 107.082095,
+  "lat": 10.340131,
+  "face": 99,
+  "width": 4.4,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#38343c",
+  "trim": "#d4b444",
+  "roof": "flat",
+  "awning": {
+   "color": "#6c3050"
+  },
+  "sign": {
+   "text": "ĐẠI LÝ VÉ SỐ THUẬN PHÁT",
+   "bg": "#4c2238",
+   "fg": "#e8cc4a",
+   "where": "full width"
+  },
+  "photo": "1201674427604236",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE Đại Lý Vé Số Thuận Phát; dark maroon/green lottery agency; full text confirmed in N050"
+ },
+ {
+  "lon": 107.082135,
+  "lat": 10.340125,
+  "face": 99,
+  "width": 4.4,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e4e0",
+  "trim": "#4a4e54",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a5c62"
+  },
+  "sign": {
+   "text": "QUÁN HỦ TIẾU CÂY ME",
+   "bg": "#e8e8e4",
+   "fg": "#363a40",
+   "where": "full width"
+  },
+  "photo": "927827858683102",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE Quán Hủ Tiếu Cây Me; 1-storey open stall with grey/white sign"
+ },
+ {
+  "lon": 107.082175,
+  "lat": 10.340119,
+  "face": 99,
+  "width": 4.4,
+  "storeys": 4,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#dfe2e6",
+  "trim": "#46505a",
+  "roof": "flat",
+  "awning": {
+   "color": "#646c72"
+  },
+  "sign": {
+   "text": "RAU MÁ 67",
+   "bg": "#4c6a42",
+   "fg": "#f0e8a0",
+   "where": "over door"
+  },
+  "photo": "1227024611898638",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #67 left bay of 4-storey light-grey building with Rau Má 67 stall"
+ },
+ {
+  "lon": 107.082215,
+  "lat": 10.340112,
+  "face": 99,
+  "width": 4.4,
+  "storeys": 4,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#dfe2e6",
+  "trim": "#46505a",
+  "roof": "flat",
+  "awning": {
+   "color": "#646c72"
+  },
+  "sign": {
+   "text": "MOTEL CHÂU TUẤN",
+   "bg": "#8e2422",
+   "fg": "#f2dc58",
+   "where": "full width"
+  },
+  "photo": "1227024611898638",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #67 Motel Châu Tuấn; 4-storey light-grey building with recessed balconies"
+ },
+ {
+  "lon": 107.082394,
+  "lat": 10.340081,
+  "face": 109,
+  "width": 3.5,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e8c4b4",
+  "trim": "#c43028",
+  "roof": "gable",
+  "awning": {
+   "color": "#606468"
+  },
+  "sign": {
+   "text": "CƠM GÀ XỐI MỠ",
+   "bg": "#e4c838",
+   "fg": "#b8201e",
+   "where": "full width"
+  },
+  "photo": "3848331192146841",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #71 Cơm Gà Xối Mỡ; 3-storey salmon/cream house behind yellow/red sign; alt seq clear"
+ },
+ {
+  "lon": 107.082425,
+  "lat": 10.340052,
+  "face": 112,
+  "width": 5.1,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#c89c2e",
+  "trim": "#7c261c",
+  "roof": "flat",
+  "awning": {
+   "color": "#58524c"
+  },
+  "sign": {
+   "text": "THUẬN PHÚC FOODS",
+   "bg": "#c89e2e",
+   "fg": "#7a241c",
+   "where": "full width"
+  },
+  "photo": "1143163777229242",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #73 Thuận Phúc Foods left bay; 2-storey ochre-yellow fascia, open dining"
+ },
+ {
+  "lon": 107.082469,
+  "lat": 10.340035,
+  "face": 112,
+  "width": 5.1,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#c89c2e",
+  "trim": "#7c261c",
+  "roof": "flat",
+  "awning": {
+   "color": "#58524c"
+  },
+  "sign": {
+   "text": "THUẬN PHÚC FOODS",
+   "bg": "#c89e2e",
+   "fg": "#7a241c",
+   "where": "full width"
+  },
+  "photo": "430899306538079",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #73 Thuận Phúc Foods right bay (Hủ Tiếu Tôm Tích - Bánh Canh Ốc)"
+ },
+ {
+  "lon": 107.082526,
+  "lat": 10.340039,
+  "face": 103,
+  "width": 5.7,
+  "storeys": 1,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#dcdad6",
+  "trim": "#8c2628",
+  "roof": "metal",
+  "awning": {
+   "color": "#6a6e72"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT 75",
+   "bg": "#e8e6e2",
+   "fg": "#9e2426",
+   "where": "roof"
+  },
+  "photo": "577245581440750",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #75 Quán 75 Bánh Khọt 75 left bay; closed grey roller shutter"
+ },
+ {
+  "lon": 107.082574,
+  "lat": 10.340028,
+  "face": 103,
+  "width": 4.9,
+  "storeys": 1,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#dcdad6",
+  "trim": "#8c2628",
+  "roof": "metal",
+  "awning": {
+   "color": "#6a6e72"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT 75",
+   "bg": "#e8e6e2",
+   "fg": "#9e2426",
+   "where": "roof"
+  },
+  "photo": "851068913590048",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #75 Quán 75 Bánh Khọt 75 right bay; closed grey roller shutter"
+ },
+ {
+  "lon": 107.082665,
+  "lat": 10.339995,
+  "face": 109,
+  "width": 9.2,
+  "storeys": 2,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#ece4cc",
+  "trim": "#3e7048",
+  "roof": "hip",
+  "awning": {
+   "color": "#e6e8e4"
+  },
+  "sign": {
+   "text": "Bếp Chay Cỏ May",
+   "bg": "#eceae2",
+   "fg": "#3a6e42",
+   "where": "over door"
+  },
+  "photo": "1602005883999499",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #77 Bếp Chay Cỏ May; 2-storey cream villa with red-tile hip roof behind white garden wall/gate"
+ },
+ {
+  "lon": 107.082962,
+  "lat": 10.339878,
+  "face": 103,
+  "width": 9.7,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#eadcb8",
+  "trim": "#b42c24",
+  "roof": "hip",
+  "awning": null,
+  "sign": {
+   "text": "ĐÌNH THẦN THẮNG TAM",
+   "bg": "#b82822",
+   "fg": "#f2dc5c",
+   "where": "over door"
+  },
+  "photo": "927368638729721",
+  "date": "2024-11-09",
+  "sure": 0.95,
+  "note": "NE #79 Đình Thần Thắng Tam; traditional red-and-cream temple ceremonial gate with curved tile roof"
+ },
+ {
+  "lon": 107.083511,
+  "lat": 10.339863,
+  "face": 95,
+  "width": 4.1,
+  "storeys": 5,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#eeedea",
+  "trim": "#5c6066",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "580811017847663",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE modern 5-storey white corner building (left bay) with open raised portico"
+ },
+ {
+  "lon": 107.083548,
+  "lat": 10.33986,
+  "face": 95,
+  "width": 4.1,
+  "storeys": 5,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#eeedea",
+  "trim": "#5c6066",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "594916066307050",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE modern 5-storey white building (right bay) beside small Photocopy stall"
+ },
+ {
+  "lon": 107.083577,
+  "lat": 10.339783,
+  "face": 102,
+  "width": 5.6,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e2dc",
+  "trim": "#4e565e",
+  "roof": "metal",
+  "awning": {
+   "color": "#6e747a"
+  },
+  "sign": {
+   "text": "TẠP HÓA HÀ VÂN",
+   "bg": "#e6e8e4",
+   "fg": "#345e3c",
+   "where": "full width"
+  },
+  "photo": "535351909391376",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #83 Photocopy & Tạp Hóa Hà Vân; 1-storey open stall with white/green sign"
+ },
+ {
+  "lon": 107.083627,
+  "lat": 10.339773,
+  "face": 102,
+  "width": 5.6,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#ecebe8",
+  "trim": "#2c3440",
+  "roof": "flat",
+  "awning": {
+   "color": "#5c626a"
+  },
+  "sign": {
+   "text": "NHÀ NGHỈ NAM LONG",
+   "bg": "#e4e6e8",
+   "fg": "#9e2422",
+   "where": "full width"
+  },
+  "photo": "1212165279869337",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #85 Nhà Nghỉ Nam Long; 2-storey white building, open ground floor"
+ },
+ {
+  "lon": 107.083683,
+  "lat": 10.339808,
+  "face": 95,
+  "width": 4.5,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#382c26",
+  "trim": "#4c8a48",
+  "roof": "flat",
+  "awning": {
+   "color": "#3e7a42"
+  },
+  "sign": {
+   "text": "CÀ PHÊ MUỐI CHÚ LONG",
+   "bg": "#2e241e",
+   "fg": "#e8c448",
+   "where": "full width"
+  },
+  "photo": "927024716020255",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #87 Cà Phê Muối Chú Long left bay; dark-brown/green open coffee kiosk"
+ },
+ {
+  "lon": 107.083725,
+  "lat": 10.339805,
+  "face": 95,
+  "width": 4.5,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#382c26",
+  "trim": "#4c8a48",
+  "roof": "flat",
+  "awning": {
+   "color": "#3e7a42"
+  },
+  "sign": {
+   "text": "CÀ PHÊ MUỐI CHÚ LONG",
+   "bg": "#2e241e",
+   "fg": "#e8c448",
+   "where": "full width"
+  },
+  "photo": "1161726185512611",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #87 Cà Phê Muối Chú Long right bay next to Trạm Y Tế Thắng Tam"
+ },
+ {
+  "lon": 107.084232,
+  "lat": 10.339607,
+  "face": 117,
+  "width": 3.8,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#dcd4c4",
+  "trim": "#5c2624",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a5e62"
+  },
+  "sign": {
+   "text": "HỦ TIẾU MỰC",
+   "bg": "#5a2420",
+   "fg": "#e6c854",
+   "where": "full width"
+  },
+  "photo": "1513095456063055",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "NE #91 Hủ Tiếu Mực; 1-storey open stall with dark-maroon fascia"
+ },
+ {
+  "lon": 107.084263,
+  "lat": 10.339591,
+  "face": 117,
+  "width": 3.8,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e0cc",
+  "trim": "#8c2824",
+  "roof": "metal",
+  "awning": {
+   "color": "#5c6268"
+  },
+  "sign": {
+   "text": "LONG BÁNH KHỌT",
+   "bg": "#dfd448",
+   "fg": "#8e201e",
+   "where": "full width"
+  },
+  "photo": "917132113726865",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #97 Long Bánh Khọt; 1-storey open eatery with yellow fascia sign"
+ },
+ {
+  "lon": 107.084475,
+  "lat": 10.339482,
+  "face": 156,
+  "width": 4.6,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e4e0",
+  "trim": "#26528c",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a626c"
+  },
+  "sign": {
+   "text": "CƠM TẤM 103",
+   "bg": "#e8d642",
+   "fg": "#264e8a",
+   "where": "full width"
+  },
+  "photo": "603005012250773",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #103 Cơm Tấm 103; 1-storey open eatery with yellow/blue-red sign"
+ },
+ {
+  "lon": 107.084538,
+  "lat": 10.33947,
+  "face": 140,
+  "width": 4.8,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eaece8",
+  "trim": "#245aa8",
+  "roof": "flat",
+  "awning": {
+   "color": "#386ab0"
+  },
+  "sign": {
+   "text": "NHÀ THUỐC THANH PHÚC 9",
+   "bg": "#245ea8",
+   "fg": "#f4f4f2",
+   "where": "full width"
+  },
+  "photo": "582236481161400",
+  "date": "2024-11-09",
+  "sure": 0.95,
+  "note": "NE #105 Nhà Thuốc Thanh Phúc 9 / Lá Nhà Homestay; 3-storey white/blue corner building"
+ },
+ {
+  "lon": 107.084541,
+  "lat": 10.339421,
+  "face": 141,
+  "width": 3.9,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6eae8",
+  "trim": "#3a78b4",
+  "roof": "metal",
+  "awning": {
+   "color": "#4c6c84"
+  },
+  "sign": {
+   "text": "BÚN RIÊU NGỌC LAN - BÁNH CANH GHẸ",
+   "bg": "#8cbce0",
+   "fg": "#224a7c",
+   "where": "full width"
+  },
+  "photo": "582236481161400",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #107 Bún Riêu Ngọc Lan - Bánh Canh Ghẹ left bay; light-blue full-width sign"
+ },
+ {
+  "lon": 107.084564,
+  "lat": 10.339393,
+  "face": 141,
+  "width": 3.9,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6eae8",
+  "trim": "#3a78b4",
+  "roof": "metal",
+  "awning": {
+   "color": "#4c6c84"
+  },
+  "sign": {
+   "text": "BÚN RIÊU NGỌC LAN - BÁNH CANH GHẸ",
+   "bg": "#8cbce0",
+   "fg": "#224a7c",
+   "where": "full width"
+  },
+  "photo": "582236481161400",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #109 Bún Riêu Ngọc Lan - Bánh Canh Ghẹ right bay"
+ },
+ {
+  "lon": 107.084619,
+  "lat": 10.339384,
+  "face": 142,
+  "width": 4.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e6e8",
+  "trim": "#2a384c",
+  "roof": "metal",
+  "awning": {
+   "color": "#4c545e"
+  },
+  "sign": {
+   "text": "TIỆM ĐIỆN MINH TÀI",
+   "bg": "#e6e8ea",
+   "fg": "#243448",
+   "where": "full width"
+  },
+  "photo": "482379754960659",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #111 Tiệm Điện Minh Tài (with Senko awning); 1-storey open electrical shop"
+ },
+ {
+  "lon": 107.085341,
+  "lat": 10.338168,
+  "face": 151,
+  "width": 6.8,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e2d6",
+  "trim": "#7a5234",
+  "roof": "metal",
+  "awning": {
+   "color": "#6a6e70"
+  },
+  "sign": {
+   "text": "CƠM TẤM & GHẸ - LẨU",
+   "bg": "#e6e4de",
+   "fg": "#b82428",
+   "where": "over door"
+  },
+  "photo": "576132178161228",
+  "date": "2024-11-10",
+  "sure": 0.8,
+  "note": "NE #127 Cơm Tấm & Ghẹ - Lẩu open stall at left edge of bamboo-arch garden entrance"
+ },
+ {
+  "lon": 107.085366,
+  "lat": 10.338124,
+  "face": 149,
+  "width": 4.5,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#a07446",
+  "trim": "#b82824",
+  "roof": "gable",
+  "awning": null,
+  "sign": null,
+  "photo": "576132178161228",
+  "date": "2024-11-10",
+  "sure": 0.85,
+  "note": "NE #129 left half of tall bamboo A-frame entrance arch with red barrier gate"
+ },
+ {
+  "lon": 107.085389,
+  "lat": 10.338086,
+  "face": 150,
+  "width": 5.2,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#a07446",
+  "trim": "#b82824",
+  "roof": "gable",
+  "awning": null,
+  "sign": null,
+  "photo": "576132178161228",
+  "date": "2024-11-10",
+  "sure": 0.85,
+  "note": "NE #129 right half of tall bamboo A-frame entrance arch with red barrier gate"
+ },
+ {
+  "lon": 107.085407,
+  "lat": 10.338055,
+  "face": 151,
+  "width": 2.6,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4dec8",
+  "trim": "#7a5836",
+  "roof": "metal",
+  "awning": {
+   "color": "#64686c"
+  },
+  "sign": null,
+  "photo": "912270173817523",
+  "date": "2024-11-09",
+  "sure": 0.8,
+  "note": "NE narrow open corner stall between bamboo arch and Hủ Tiếu Quốc"
+ },
+ {
+  "lon": 107.085417,
+  "lat": 10.338011,
+  "face": 151,
+  "width": 6.9,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eae4d0",
+  "trim": "#9e2422",
+  "roof": "metal",
+  "awning": {
+   "color": "#686c70"
+  },
+  "sign": {
+   "text": "HỦ TIẾU QUỐC",
+   "bg": "#e0ca4c",
+   "fg": "#9c221e",
+   "where": "full width"
+  },
+  "photo": "1310711236963926",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "NE #131 Hủ Tiếu Quốc left bay; yellow/red sign, metal roof"
+ },
+ {
+  "lon": 107.085448,
+  "lat": 10.337957,
+  "face": 150,
+  "width": 6.8,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eae4d0",
+  "trim": "#9e2422",
+  "roof": "metal",
+  "awning": {
+   "color": "#686c70"
+  },
+  "sign": {
+   "text": "HỦ TIẾU QUỐC",
+   "bg": "#e0ca4c",
+   "fg": "#9c221e",
+   "where": "full width"
+  },
+  "photo": "1703704047145074",
+  "date": "2024-11-10",
+  "sure": 0.85,
+  "note": "NE #131 Hủ Tiếu Quốc right bay (Hủ Tiếu Mực)"
+ },
+ {
+  "lon": 107.085483,
+  "lat": 10.337932,
+  "face": 149,
+  "width": 2.0,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e8e2cc",
+  "trim": "#8e2420",
+  "roof": "flat",
+  "awning": {
+   "color": "#4a4e54"
+  },
+  "sign": {
+   "text": "NGỌC DIỄM",
+   "bg": "#d8c44a",
+   "fg": "#8c201e",
+   "where": "full width"
+  },
+  "photo": "1524946651541079",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "NE #133 Lò Nướng Bánh Bông Lan Trứng Muối Ngọc Diễm; 2-storey cream house, yellow sign"
+ },
+ {
+  "lon": 107.085539,
+  "lat": 10.337808,
+  "face": 158,
+  "width": 28.1,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e2d4",
+  "trim": "#2e7a48",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a646c"
+  },
+  "sign": {
+   "text": "BAKERY TƯỜNG VÂN",
+   "bg": "#2c7a48",
+   "fg": "#f2f2ee",
+   "where": "full width"
+  },
+  "photo": "922173159370070",
+  "date": "2024-11-10",
+  "sure": 0.8,
+  "note": "NE #133/135 wide 28m plan frontage spanning small house, fenced gap, Trái Cây 89 & Bakery Tường Vân"
+ },
+ {
+  "lon": 107.085628,
+  "lat": 10.337674,
+  "face": 149,
+  "width": 4.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e8e6de",
+  "trim": "#2a6e42",
+  "roof": "flat",
+  "awning": {
+   "color": "#3c6848"
+  },
+  "sign": {
+   "text": "NHÀ THUỐC GIA AN",
+   "bg": "#246e40",
+   "fg": "#f4f4f0",
+   "where": "full width"
+  },
+  "photo": "554265484011628",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "NE Nhà Thuốc Gia An; green-sign pharmacy next to Bakery Tường Vân"
+ },
+ {
+  "lon": 107.085649,
+  "lat": 10.337638,
+  "face": 151,
+  "width": 4.9,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4cfa8",
+  "trim": "#9a7a54",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "3598189420478236",
+  "date": "2024-11-10",
+  "sure": 0.85,
+  "note": "NE apartment complex entrance / curved beige 2-storey podium right of Nhà Thuốc Gia An"
+ },
+ {
+  "lon": 107.086415,
+  "lat": 10.336433,
+  "face": 178,
+  "width": 14.4,
+  "storeys": 4,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#cbe0dc",
+  "trim": "#4e6468",
+  "roof": "flat",
+  "awning": {
+   "color": "#3e5a56"
+  },
+  "sign": {
+   "text": "HOÀNG CẦM",
+   "bg": "#2e3034",
+   "fg": "#d4b44a",
+   "where": "over door"
+  },
+  "photo": "9546339675382509",
+  "date": "2024-11-10",
+  "sure": 0.8,
+  "note": "NE Võ Thị Sáu corner 4-storey light-mint building with green shutters; Hoàng Cầm on left"
+ },
+ {
+  "lon": 107.086491,
+  "lat": 10.33635,
+  "face": 146,
+  "width": 5.1,
+  "storeys": 2,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#2c2e32",
+  "trim": "#348a54",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "1251043619540145",
+  "date": "2024-11-10",
+  "sure": 0.75,
+  "note": "NE Võ Thị Sáu SE block; 2-storey matte-black building with green shutter, partial sign '...SAKI'"
+ },
+ {
+  "lon": 107.086517,
+  "lat": 10.336312,
+  "face": 146,
+  "width": 5.1,
+  "storeys": 2,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#2c2e32",
+  "trim": "#348a54",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "1201139290984696",
+  "date": "2024-11-10",
+  "sure": 0.75,
+  "note": "NE right bay of 2-storey matte-black building with green shutter"
+ },
+ {
+  "lon": 107.086925,
+  "lat": 10.335539,
+  "face": 146,
+  "width": 4.6,
+  "storeys": 2,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#e0d4b8",
+  "trim": "#7a766c",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "1634873040547552",
+  "date": "2025-05-18",
+  "sure": 0.8,
+  "note": "NE #167 Công an phường compound; cream gate pillars & perimeter wall, hip-roofed building inside"
+ },
+ {
+  "lon": 107.086948,
+  "lat": 10.335505,
+  "face": 145,
+  "width": 4.5,
+  "storeys": 2,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#e0d4b8",
+  "trim": "#7a766c",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "686690204269757",
+  "date": "2025-05-18",
+  "sure": 0.8,
+  "note": "NE #171 Công an phường compound wall & gate pillars"
+ },
+ {
+  "lon": 107.086974,
+  "lat": 10.335468,
+  "face": 145,
+  "width": 5.2,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#dfd4b8",
+  "trim": "#68706e",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "2046350132559518",
+  "date": "2025-05-18",
+  "sure": 0.85,
+  "note": "NE #171 cream hip-roofed guardhouse and wall of Công an phường"
+ },
+ {
+  "lon": 107.086989,
+  "lat": 10.335424,
+  "face": 145,
+  "width": 4.5,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#e0d4b8",
+  "trim": "#807a6e",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "1030465635845673",
+  "date": "2025-05-18",
+  "sure": 0.75,
+  "note": "NE #177 cream/yellow compound perimeter wall with motorcycles parked along sidewalk"
+ },
+ {
+  "lon": 107.087012,
+  "lat": 10.335391,
+  "face": 145,
+  "width": 4.5,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#e0d4b8",
+  "trim": "#807a6e",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "1030465635845673",
+  "date": "2025-05-18",
+  "sure": 0.75,
+  "note": "NE #181 right end of cream/yellow compound perimeter wall before hotel block"
+ },
+ {
+  "lon": 107.077881,
+  "lat": 10.341423,
+  "face": -52,
+  "width": 4.9,
+  "storeys": 2,
+  "ground": "fence",
+  "balcony": true,
+  "paint": "#e6c89e",
+  "trim": "#a0483e",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "TRỤ SỞ KHU PHỐ 3",
+   "bg": "#b42e2a",
+   "fg": "#f4f2ec",
+   "where": "over door"
+  },
+  "photo": "2001784263602636",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Trụ Sở Khu Phố 3 (between Nguyễn Hoàng Bakery corner and An Dương Dương); cream/peach 2-storey with metal gate"
+ },
+ {
+  "lon": 107.077921,
+  "lat": 10.341403,
+  "face": -61,
+  "width": 4.7,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#4aa4ae",
+  "trim": "#ecece8",
+  "roof": "flat",
+  "awning": {
+   "color": "#4e565e"
+  },
+  "sign": {
+   "text": "AN DƯƠNG DƯƠNG",
+   "bg": "#e6d842",
+   "fg": "#284e8a",
+   "where": "full width"
+  },
+  "photo": "2001784263602636",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #8/10 An Dương Dương Cơm Tấm - Phở - Hủ Tiếu Mực left bay; bright teal 3-storey"
+ },
+ {
+  "lon": 107.077958,
+  "lat": 10.341383,
+  "face": -61,
+  "width": 4.7,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#4aa4ae",
+  "trim": "#ecece8",
+  "roof": "flat",
+  "awning": {
+   "color": "#4e565e"
+  },
+  "sign": {
+   "text": "AN DƯƠNG DƯƠNG",
+   "bg": "#e6d842",
+   "fg": "#284e8a",
+   "where": "full width"
+  },
+  "photo": "27845527915060507",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #8/10 An Dương Dương / Tư Hà middle bay; teal 3-storey"
+ },
+ {
+  "lon": 107.077995,
+  "lat": 10.341362,
+  "face": -61,
+  "width": 4.7,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#7ca8c4",
+  "trim": "#e8eaec",
+  "roof": "flat",
+  "awning": {
+   "color": "#4e5c68"
+  },
+  "sign": {
+   "text": "TƯ HÀ",
+   "bg": "#2866a8",
+   "fg": "#e8d642",
+   "where": "full width"
+  },
+  "photo": "27845527915060507",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #10 Tư Hà; blue fascia sign on light-blue/white 3-storey building"
+ },
+ {
+  "lon": 107.078303,
+  "lat": 10.341162,
+  "face": -55,
+  "width": 20.0,
+  "storeys": 2,
+  "ground": "glazed",
+  "balcony": false,
+  "paint": "#2e3034",
+  "trim": "#989ca2",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "LOX NIGHT CLUB",
+   "bg": "#24262a",
+   "fg": "#d8c898",
+   "where": "over door"
+  },
+  "photo": "881224250792047",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #12B LOX Night Club; wide 20m dark charcoal/glass modern club with sloped metal trim"
+ },
+ {
+  "lon": 107.079091,
+  "lat": 10.340644,
+  "face": -80,
+  "width": 5.9,
+  "storeys": 3,
+  "ground": "shutter",
+  "balcony": true,
+  "paint": "#e6e8e4",
+  "trim": "#3c7c48",
+  "roof": "flat",
+  "awning": {
+   "color": "#5c6468"
+  },
+  "sign": {
+   "text": "NHÀ THUỐC DƯƠNG THÙY",
+   "bg": "#e8ece8",
+   "fg": "#2c6e3c",
+   "where": "full width"
+  },
+  "photo": "597513415951318",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #16 Nhà Thuốc Dương Thùy; 3-storey white house, closed pale-yellow roller shutter"
+ },
+ {
+  "lon": 107.079144,
+  "lat": 10.340635,
+  "face": -80,
+  "width": 5.9,
+  "storeys": 3,
+  "ground": "shutter",
+  "balcony": true,
+  "paint": "#dfe4e6",
+  "trim": "#2a568e",
+  "roof": "flat",
+  "awning": {
+   "color": "#325c92"
+  },
+  "sign": {
+   "text": "TẠP HÓA TRÁI CÂY BỐN MÙA",
+   "bg": "#e6eae8",
+   "fg": "#244c80",
+   "where": "full width"
+  },
+  "photo": "1629587964296212",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Tạp Hóa Trái Cây Bốn Mùa; 3-storey pale-blue/white house, closed roller shutter"
+ },
+ {
+  "lon": 107.079197,
+  "lat": 10.340625,
+  "face": -80,
+  "width": 5.9,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e4e6e8",
+  "trim": "#245aa4",
+  "roof": "flat",
+  "awning": {
+   "color": "#3a4c60"
+  },
+  "sign": {
+   "text": "CỬA HÀNG THÀNH CÔNG",
+   "bg": "#2662a8",
+   "fg": "#f4f4f2",
+   "where": "full width"
+  },
+  "photo": "1629587964296212",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #22 Cửa Hàng Thành Công (Nhựa Bình Minh / Apollo); blue/white hardware shop, open"
+ },
+ {
+  "lon": 107.079251,
+  "lat": 10.340616,
+  "face": -80,
+  "width": 5.9,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e8e8e4",
+  "trim": "#325892",
+  "roof": "flat",
+  "awning": {
+   "color": "#4c5662"
+  },
+  "sign": {
+   "text": "PHỞ HÙNG",
+   "bg": "#345e98",
+   "fg": "#e85444",
+   "where": "full width"
+  },
+  "photo": "928568985269058",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #24 Phở Hùng; 2-storey white building with blue/red sign, open dining"
+ },
+ {
+  "lon": 107.079326,
+  "lat": 10.340579,
+  "face": -77,
+  "width": 5.1,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e0d2",
+  "trim": "#8e4a2e",
+  "roof": "flat",
+  "awning": {
+   "color": "#6a645e"
+  },
+  "sign": {
+   "text": "NHÀ THUỐC THÙY TÙNG",
+   "bg": "#985234",
+   "fg": "#e8d64a",
+   "where": "full width"
+  },
+  "photo": "1612764052957946",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Nhà Thuốc Thùy Tùng; brown/gold sign over open pharmacy"
+ },
+ {
+  "lon": 107.079367,
+  "lat": 10.340564,
+  "face": -71,
+  "width": 4.4,
+  "storeys": 3,
+  "ground": "lattice",
+  "balcony": true,
+  "paint": "#ecebe8",
+  "trim": "#34363a",
+  "roof": "flat",
+  "awning": {
+   "color": "#585c62"
+  },
+  "sign": null,
+  "photo": "2313147202366361",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #26 3-storey white house with ornate dark-bronze/black iron gate & dark trim"
+ },
+ {
+  "lon": 107.079406,
+  "lat": 10.34055,
+  "face": -70,
+  "width": 4.8,
+  "storeys": 2,
+  "ground": "shutter",
+  "balcony": true,
+  "paint": "#eceae4",
+  "trim": "#a82e36",
+  "roof": "flat",
+  "awning": {
+   "color": "#565a60"
+  },
+  "sign": {
+   "text": "SHOP NGƯỜI LỚN",
+   "bg": "#b8363c",
+   "fg": "#f4f2ee",
+   "where": "over door"
+  },
+  "photo": "432952166315719",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Shop Người Lớn; 2-storey white house with closed grey shutter and burgundy sign"
+ },
+ {
+  "lon": 107.079448,
+  "lat": 10.340529,
+  "face": -84,
+  "width": 5.0,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#eaeae6",
+  "trim": "#3c4a64",
+  "roof": "flat",
+  "awning": {
+   "color": "#585c62"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT 28",
+   "bg": "#e8eaec",
+   "fg": "#243c6e",
+   "where": "full width"
+  },
+  "photo": "432952166315719",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #28 Bánh Khọt 28 Tôm & Mực Sữa left/NW bay; 3-storey white building"
+ },
+ {
+  "lon": 107.079494,
+  "lat": 10.340525,
+  "face": -84,
+  "width": 5.0,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#eaeae6",
+  "trim": "#3c4a64",
+  "roof": "flat",
+  "awning": {
+   "color": "#585c62"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT 28",
+   "bg": "#e8eaec",
+   "fg": "#243c6e",
+   "where": "full width"
+  },
+  "photo": "432952166315719",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #28D adjacent 3-storey white house with balconies & open/shutter front"
+ },
+ {
+  "lon": 107.079537,
+  "lat": 10.340503,
+  "face": -70,
+  "width": 4.9,
+  "storeys": 2,
+  "ground": "lattice",
+  "balcony": true,
+  "paint": "#eaeae6",
+  "trim": "#3e4246",
+  "roof": "flat",
+  "awning": {
+   "color": "#64686c"
+  },
+  "sign": null,
+  "photo": "564081366574494",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #30 2-storey white house with black/cream collapsible lattice gate right of Trạm Cà Phê"
+ },
+ {
+  "lon": 107.079579,
+  "lat": 10.340488,
+  "face": -70,
+  "width": 4.9,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#323030",
+  "trim": "#d4a846",
+  "roof": "metal",
+  "awning": {
+   "color": "#383636"
+  },
+  "sign": {
+   "text": "TRẠM Cà Phê",
+   "bg": "#262424",
+   "fg": "#d8b048",
+   "where": "full width"
+  },
+  "photo": "584300994248077",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #32 Trạm Cà Phê; dark charcoal/black open cafe with gold lettering"
+ },
+ {
+  "lon": 107.079621,
+  "lat": 10.340472,
+  "face": -70,
+  "width": 4.9,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#323030",
+  "trim": "#d4a846",
+  "roof": "metal",
+  "awning": {
+   "color": "#383636"
+  },
+  "sign": {
+   "text": "TRẠM Cà Phê",
+   "bg": "#262424",
+   "fg": "#d8b048",
+   "where": "full width"
+  },
+  "photo": "584300994248077",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #32 Trạm Cà Phê SE bay beside Massage Như Ý"
+ },
+ {
+  "lon": 107.079661,
+  "lat": 10.340456,
+  "face": -72,
+  "width": 4.8,
+  "storeys": 2,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#e4e2dc",
+  "trim": "#a82438",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "MASSAGE FOOT & BODY NHƯ Ý",
+   "bg": "#9e2034",
+   "fg": "#d8dc4a",
+   "where": "full width"
+  },
+  "photo": "960464222769682",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Massage Foot & Body Như Ý NW bay; crimson/green sign, closed mint shutter"
+ },
+ {
+  "lon": 107.079703,
+  "lat": 10.340443,
+  "face": -72,
+  "width": 4.8,
+  "storeys": 2,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#e4e2dc",
+  "trim": "#a82438",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "MASSAGE FOOT & BODY NHƯ Ý",
+   "bg": "#9e2034",
+   "fg": "#d8dc4a",
+   "where": "full width"
+  },
+  "photo": "960464222769682",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Massage Foot & Body Như Ý SE bay; closed mint shutter"
+ },
+ {
+  "lon": 107.079778,
+  "lat": 10.340402,
+  "face": -73,
+  "width": 13.6,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e6e4",
+  "trim": "#3c5472",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a6878"
+  },
+  "sign": {
+   "text": "BÁNH CANH MỰC QUẬY",
+   "bg": "#3c587a",
+   "fg": "#e8e8e4",
+   "where": "full width"
+  },
+  "photo": "1435183347441625",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #34 wide 13.6m open seafood restaurant (Bề Bề - Ghẹ - Chả Mực / Bánh Canh Mực Quậy) under metal pergola"
+ },
+ {
+  "lon": 107.080084,
+  "lat": 10.340317,
+  "face": -76,
+  "width": 4.7,
+  "storeys": 2,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#d8e0d4",
+  "trim": "#2a5e8c",
+  "roof": "flat",
+  "awning": {
+   "color": "#2a568e"
+  },
+  "sign": {
+   "text": "BÁNH XÈO CÔ TRÚC RAU RỪNG",
+   "bg": "#d8cc52",
+   "fg": "#b82422",
+   "where": "full width"
+  },
+  "photo": "1101150621536525",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #38 Bánh Xèo Cô Trúc Rau Rừng; closed green shutter, yellow/red sign & blue awning"
+ },
+ {
+  "lon": 107.080126,
+  "lat": 10.340306,
+  "face": -76,
+  "width": 4.7,
+  "storeys": 2,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#e4e2d8",
+  "trim": "#3a7848",
+  "roof": "flat",
+  "awning": {
+   "color": "#486e54"
+  },
+  "sign": null,
+  "photo": "1668865817338834",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW closed green shutter bay between Bánh Xèo Cô Trúc and Quang Bình"
+ },
+ {
+  "lon": 107.080168,
+  "lat": 10.340296,
+  "face": -76,
+  "width": 4.7,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e2d2",
+  "trim": "#b8962c",
+  "roof": "flat",
+  "awning": {
+   "color": "#5a5e60"
+  },
+  "sign": {
+   "text": "QUANG BÌNH",
+   "bg": "#e4cc3c",
+   "fg": "#8e2422",
+   "where": "full width"
+  },
+  "photo": "1559532124668776",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #40 Cơ Sở Bông Lan Trứng Muối Quang Bình; yellow sign on 2-storey cream corner"
+ },
+ {
+  "lon": 107.08021,
+  "lat": 10.340285,
+  "face": -76,
+  "width": 4.7,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eae6d8",
+  "trim": "#7a7e82",
+  "roof": "flat",
+  "awning": {
+   "color": "#5a5e60"
+  },
+  "sign": null,
+  "photo": "567780349171296",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #40 SE bay/alley corner left of Quang Bình"
+ },
+ {
+  "lon": 107.080256,
+  "lat": 10.340268,
+  "face": -76,
+  "width": 4.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e2cc",
+  "trim": "#7a8c44",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a6058"
+  },
+  "sign": {
+   "text": "BÁNH CANH - BÁNH ĐA - BÚN BỀ BỀ",
+   "bg": "#dcd458",
+   "fg": "#8e2420",
+   "where": "full width"
+  },
+  "photo": "868592825432212",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Bánh Canh - Bánh Đa - Bún Bề Bề NW bay; lime-yellow fascia sign"
+ },
+ {
+  "lon": 107.080298,
+  "lat": 10.340257,
+  "face": -76,
+  "width": 5.2,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e2cc",
+  "trim": "#7a8c44",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a6058"
+  },
+  "sign": {
+   "text": "BÁNH CANH - BÁNH ĐA - BÚN BỀ BỀ",
+   "bg": "#dcd458",
+   "fg": "#8e2420",
+   "where": "full width"
+  },
+  "photo": "868592825432212",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Bánh Canh - Bánh Đa - Bún Bề Bề middle bay"
+ },
+ {
+  "lon": 107.080338,
+  "lat": 10.340244,
+  "face": -80,
+  "width": 4.1,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e2cc",
+  "trim": "#7a8c44",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a6058"
+  },
+  "sign": {
+   "text": "BÁNH CANH - BÁNH ĐA - BÚN BỀ BỀ",
+   "bg": "#dcd458",
+   "fg": "#8e2420",
+   "where": "full width"
+  },
+  "photo": "868592825432212",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Bánh Canh - Bánh Đa - Bún Bề Bề SE bay next to #42 Cơm Niêu Ngon Vũng Tàu"
+ },
+ {
+  "lon": 107.080375,
+  "lat": 10.340238,
+  "face": -80,
+  "width": 4.1,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eae8e2",
+  "trim": "#3a4a62",
+  "roof": "metal",
+  "awning": {
+   "color": "#525860"
+  },
+  "sign": {
+   "text": "Cơm niêu Ngon Vũng Tàu",
+   "bg": "#e8eaec",
+   "fg": "#2a4478",
+   "where": "full width"
+  },
+  "photo": "938507561470171",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #42 Cơm Niêu Ngon Vũng Tàu; 1-storey open restaurant with white/blue fascia"
+ },
+ {
+  "lon": 107.080495,
+  "lat": 10.340196,
+  "face": -85,
+  "width": 4.7,
+  "storeys": 2,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#dcd8cc",
+  "trim": "#2e7844",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "HỆ THỐNG MASSAGE THƯỢNG HẢI",
+   "bg": "#24262a",
+   "fg": "#e8b43c",
+   "where": "full width"
+  },
+  "photo": "929820488477598",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #44 Hệ Thống Massage Thượng Hải; black/gold sign over closed green roller shutter"
+ },
+ {
+  "lon": 107.080578,
+  "lat": 10.34013,
+  "face": -89,
+  "width": 7.9,
+  "storeys": 2,
+  "ground": "lattice",
+  "balcony": false,
+  "paint": "#e8c4c8",
+  "trim": "#a8342e",
+  "roof": "flat",
+  "awning": {
+   "color": "#b8342c"
+  },
+  "sign": {
+   "text": "Ốc Bybo",
+   "bg": "#2c6496",
+   "fg": "#f2f2ee",
+   "where": "full width"
+  },
+  "photo": "1620084508942072",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #46 wide 7.9m corner: Ốc Bybo (left, blue sign) & Rooster Beers (right, pink 2-storey with yellow iron gates)"
+ },
+ {
+  "lon": 107.080782,
+  "lat": 10.340136,
+  "face": -76,
+  "width": 4.2,
+  "storeys": 1,
+  "ground": "glazed",
+  "balcony": false,
+  "paint": "#e6e6e4",
+  "trim": "#3c4046",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "541666048822460",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW 1-storey white building with dark-grey steel/glass storefront; alt seq clear of mixer truck"
+ },
+ {
+  "lon": 107.080823,
+  "lat": 10.340126,
+  "face": -76,
+  "width": 4.9,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e8ea",
+  "trim": "#2a4678",
+  "roof": "metal",
+  "awning": {
+   "color": "#4c5460"
+  },
+  "sign": {
+   "text": "CỬA HÀNG XE MÁY TẤN PHÁT",
+   "bg": "#dce2e8",
+   "fg": "#243e72",
+   "where": "full width"
+  },
+  "photo": "2807856959385954",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Cửa Hàng Xe Máy Tấn Phát; 1-storey open motorbike dealer; alt seq clear of mixer truck"
+ },
+ {
+  "lon": 107.080861,
+  "lat": 10.340117,
+  "face": -76,
+  "width": 3.6,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e8ea",
+  "trim": "#2a4678",
+  "roof": "metal",
+  "awning": {
+   "color": "#4c5460"
+  },
+  "sign": {
+   "text": "CỬA HÀNG XE MÁY TẤN PHÁT",
+   "bg": "#dce2e8",
+   "fg": "#243e72",
+   "where": "full width"
+  },
+  "photo": "2807856959385954",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Cửa Hàng Xe Máy Tấn Phát SE bay (Bán Xe Trả Góp)"
+ },
+ {
+  "lon": 107.080894,
+  "lat": 10.340109,
+  "face": -77,
+  "width": 3.9,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e2e6dc",
+  "trim": "#3a6842",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a625c"
+  },
+  "sign": {
+   "text": "Quán Ăn 72 Ngon",
+   "bg": "#dce2d4",
+   "fg": "#285e36",
+   "where": "full width"
+  },
+  "photo": "1306294067030747",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #48 Quán Ăn 72 Ngon (Bánh Canh Ghẹ - Hủ Tiếu Mực); pale-green sign, open"
+ },
+ {
+  "lon": 107.080938,
+  "lat": 10.340098,
+  "face": -76,
+  "width": 6.0,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e8e8e4",
+  "trim": "#8c2628",
+  "roof": "metal",
+  "awning": {
+   "color": "#6a6c70"
+  },
+  "sign": {
+   "text": "THẾ GIỚI MẮT KÍNH",
+   "bg": "#ecece8",
+   "fg": "#8e2224",
+   "where": "full width"
+  },
+  "photo": "1259874861969467",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Thế Giới Mắt Kính; white/red sign, open optical shop"
+ },
+ {
+  "lon": 107.080988,
+  "lat": 10.340086,
+  "face": -77,
+  "width": 5.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e8e4d0",
+  "trim": "#3a6e42",
+  "roof": "metal",
+  "awning": {
+   "color": "#5c605c"
+  },
+  "sign": {
+   "text": "CƠM GÀ XỐI MỠ ANH VY",
+   "bg": "#e0d864",
+   "fg": "#2a5e34",
+   "where": "full width"
+  },
+  "photo": "1636870110540460",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #50 Cơm Gà Xối Mỡ - Cơm Sườn Anh Vy (at Lương Văn Can junction); yellow/green sign"
+ },
+ {
+  "lon": 107.081034,
+  "lat": 10.340074,
+  "face": -76,
+  "width": 5.0,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6d242",
+  "trim": "#34322e",
+  "roof": "flat",
+  "awning": {
+   "color": "#4e4a44"
+  },
+  "sign": {
+   "text": "DAVI BAKERY",
+   "bg": "#e4ce3a",
+   "fg": "#2e4c78",
+   "where": "full width"
+  },
+  "photo": "1636870110540460",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Davi Bakery Chi Nhánh 6 (Bông Lan Trứng Muối); yellow fascia, open"
+ },
+ {
+  "lon": 107.081087,
+  "lat": 10.340077,
+  "face": -77,
+  "width": 5.7,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e6e8ea",
+  "trim": "#2a568e",
+  "roof": "flat",
+  "awning": {
+   "color": "#3c5878"
+  },
+  "sign": {
+   "text": "CỬA HÀNG ĐIỆN NƯỚC TRUNG HÒA",
+   "bg": "#2a5a96",
+   "fg": "#f2f2ee",
+   "where": "full width"
+  },
+  "photo": "2403733219963566",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Cửa Hàng Điện Nước Trung Hòa (Nhựa Bình Minh); 3-storey cream/white building"
+ },
+ {
+  "lon": 107.08114,
+  "lat": 10.340048,
+  "face": -77,
+  "width": 7.1,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6eae2",
+  "trim": "#2e6e42",
+  "roof": "flat",
+  "awning": {
+   "color": "#466e50"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT BÀ TÁM",
+   "bg": "#327a48",
+   "fg": "#f0ece0",
+   "where": "full width"
+  },
+  "photo": "9005023696226678",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #52A Bánh Khọt Bà Tám; 2-storey white building with green full-width sign"
+ },
+ {
+  "lon": 107.081221,
+  "lat": 10.340038,
+  "face": -77,
+  "width": 10.4,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e8e4d6",
+  "trim": "#b82834",
+  "roof": "flat",
+  "awning": {
+   "color": "#c82e38"
+  },
+  "sign": {
+   "text": "TẠP HÓA 52",
+   "bg": "#e8e6e2",
+   "fg": "#383634",
+   "where": "full width"
+  },
+  "photo": "1086968682888591",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #52 Tạp Hóa 52 (Bia Saigon); open corner grocery; alt seq clear of Bus #22"
+ },
+ {
+  "lon": 107.081496,
+  "lat": 10.339997,
+  "face": -77,
+  "width": 3.6,
+  "storeys": 2,
+  "ground": "lattice",
+  "balcony": true,
+  "paint": "#e8e6de",
+  "trim": "#4a5c74",
+  "roof": "flat",
+  "awning": {
+   "color": "#6e88a4"
+  },
+  "sign": null,
+  "photo": "1615369522398325",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #58 NW bay; 2-storey cream house with metal lattice gate & blue-white striped awning; alt seq clear of Bus #22"
+ },
+ {
+  "lon": 107.081528,
+  "lat": 10.339989,
+  "face": -77,
+  "width": 3.6,
+  "storeys": 2,
+  "ground": "lattice",
+  "balcony": true,
+  "paint": "#e8e6de",
+  "trim": "#4a5c74",
+  "roof": "flat",
+  "awning": {
+   "color": "#6e88a4"
+  },
+  "sign": null,
+  "photo": "27874368922178963",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #58 middle bay; 2-storey cream house with metal lattice gate & blue-white striped awning; alt seq clear"
+ },
+ {
+  "lon": 107.08156,
+  "lat": 10.339982,
+  "face": -77,
+  "width": 3.6,
+  "storeys": 2,
+  "ground": "lattice",
+  "balcony": true,
+  "paint": "#e8e6de",
+  "trim": "#4a5c74",
+  "roof": "flat",
+  "awning": {
+   "color": "#6e88a4"
+  },
+  "sign": null,
+  "photo": "27874368922178963",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #58 SE bay; 2-storey cream house with metal lattice gate & blue-white striped awning; alt seq clear"
+ },
+ {
+  "lon": 107.081594,
+  "lat": 10.339969,
+  "face": -82,
+  "width": 4.4,
+  "storeys": 3,
+  "ground": "lattice",
+  "balcony": true,
+  "paint": "#eae8e2",
+  "trim": "#34363c",
+  "roof": "flat",
+  "awning": {
+   "color": "#3e4046"
+  },
+  "sign": {
+   "text": "AMY'S WINE HOUSE",
+   "bg": "#2c2e34",
+   "fg": "#e8e8e4",
+   "where": "full width"
+  },
+  "photo": "27874368922178963",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #60 Amy's Wine House (Nhà Rượu Vang); 3-storey white house, black fascia & lattice gate; alt seq clear"
+ },
+ {
+  "lon": 107.081633,
+  "lat": 10.339964,
+  "face": -82,
+  "width": 4.4,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#9ed0cc",
+  "trim": "#2a6e68",
+  "roof": "flat",
+  "awning": {
+   "color": "#326ea0"
+  },
+  "sign": {
+   "text": "Chính Dừa 69",
+   "bg": "#348a58",
+   "fg": "#f0e8a4",
+   "where": "over door"
+  },
+  "photo": "1560589801232889",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #62/64 Chính Dừa 69; 2-storey pale-mint house with blue awning, open ground; alt seq clear"
+ },
+ {
+  "lon": 107.081678,
+  "lat": 10.339958,
+  "face": -83,
+  "width": 5.5,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6dc94",
+  "trim": "#a82628",
+  "roof": "metal",
+  "awning": {
+   "color": "#c42e32"
+  },
+  "sign": {
+   "text": "TẠP HÓA CÔ ÚT",
+   "bg": "#e8e6de",
+   "fg": "#36383e",
+   "where": "full width"
+  },
+  "photo": "1107404187765300",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #66 Tạp Hóa Cô Út (Bia Saigon); 1-storey open grocery with red/yellow awning; alt seq clear"
+ },
+ {
+  "lon": 107.081732,
+  "lat": 10.339951,
+  "face": -82,
+  "width": 6.4,
+  "storeys": 2,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#d8e4dc",
+  "trim": "#2c7c48",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "BIA HƠI HÀ NỘI HOÀNG HOA THÁM",
+   "bg": "#c8262a",
+   "fg": "#f2dc4a",
+   "where": "full width"
+  },
+  "photo": "1107404187765300",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #66/68 Bia Hơi Hà Nội Hoàng Hoa Thám; closed green shutter & big red/yellow sign; alt seq clear"
+ },
+ {
+  "lon": 107.081786,
+  "lat": 10.339946,
+  "face": -76,
+  "width": 4.1,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#3cb486",
+  "trim": "#f0f2ee",
+  "roof": "flat",
+  "awning": {
+   "color": "#325898"
+  },
+  "sign": {
+   "text": "Nail HẠNH",
+   "bg": "#2858a2",
+   "fg": "#f2f2ee",
+   "where": "full width"
+  },
+  "photo": "1707873813328187",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #68 Nail Hạnh; bright emerald-green 3-storey house with balconies & blue fascia sign"
+ },
+ {
+  "lon": 107.081822,
+  "lat": 10.339937,
+  "face": -76,
+  "width": 4.1,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#3cb486",
+  "trim": "#f0f2ee",
+  "roof": "flat",
+  "awning": {
+   "color": "#325898"
+  },
+  "sign": {
+   "text": "Nail HẠNH",
+   "bg": "#2858a2",
+   "fg": "#f2f2ee",
+   "where": "full width"
+  },
+  "photo": "1091465925891384",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #68 SE bay of Nail Hạnh / transition to Davi Bakery"
+ },
+ {
+  "lon": 107.081858,
+  "lat": 10.339928,
+  "face": -76,
+  "width": 4.1,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6d242",
+  "trim": "#34322e",
+  "roof": "flat",
+  "awning": {
+   "color": "#58524c"
+  },
+  "sign": {
+   "text": "DAVI BAKERY",
+   "bg": "#e4ce3a",
+   "fg": "#2e4c78",
+   "where": "full width"
+  },
+  "photo": "586308527173808",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #72 Davi Bakery Chi Nhánh 7 (Bông Lan Trứng Muối) NW bay"
+ },
+ {
+  "lon": 107.081894,
+  "lat": 10.339919,
+  "face": -76,
+  "width": 4.1,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6d242",
+  "trim": "#34322e",
+  "roof": "flat",
+  "awning": {
+   "color": "#58524c"
+  },
+  "sign": {
+   "text": "DAVI BAKERY",
+   "bg": "#e4ce3a",
+   "fg": "#2e4c78",
+   "where": "full width"
+  },
+  "photo": "489600374124880",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #72 Davi Bakery Chi Nhánh 7 SE bay; alt seq clear of Bus #22"
+ },
+ {
+  "lon": 107.081929,
+  "lat": 10.339887,
+  "face": -78,
+  "width": 5.1,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e4e4e0",
+  "trim": "#684e42",
+  "roof": "flat",
+  "awning": {
+   "color": "#2a7a52"
+  },
+  "sign": {
+   "text": "CÀ PHÊ 74 Bình dân",
+   "bg": "#5e4a42",
+   "fg": "#f2f0ec",
+   "where": "full width"
+  },
+  "photo": "532476276476843",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #74 Cà Phê 74 Bình dân NW bay; brown fascia, green-white striped awning; alt seq clear"
+ },
+ {
+  "lon": 107.081972,
+  "lat": 10.339878,
+  "face": -77,
+  "width": 4.5,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e4e4e0",
+  "trim": "#684e42",
+  "roof": "flat",
+  "awning": {
+   "color": "#2a7a52"
+  },
+  "sign": {
+   "text": "CÀ PHÊ 74 Bình dân",
+   "bg": "#5e4a42",
+   "fg": "#f2f0ec",
+   "where": "full width"
+  },
+  "photo": "532476276476843",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #74 Cà Phê 74 Bình dân SE bay; alt seq clear of Bus #22"
+ },
+ {
+  "lon": 107.08204,
+  "lat": 10.339925,
+  "face": -78,
+  "width": 5.2,
+  "storeys": 3,
+  "ground": "fence",
+  "balcony": true,
+  "paint": "#e6e6e2",
+  "trim": "#6c7076",
+  "roof": "gable",
+  "awning": null,
+  "sign": null,
+  "photo": "1201674427604236",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #76 3-storey cream/white house with triangular gable roof, balconies, white vertical fence gate"
+ },
+ {
+  "lon": 107.082053,
+  "lat": 10.339861,
+  "face": -77,
+  "width": 5.3,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#eaeae6",
+  "trim": "#5c626a",
+  "roof": "gable",
+  "awning": null,
+  "sign": {
+   "text": "PHƯƠNG NAM HOTEL",
+   "bg": "#c8ccd0",
+   "fg": "#3a4252",
+   "where": "full width"
+  },
+  "photo": "1201674427604236",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #78 Phương Nam Hotel NW bay; 3-storey white hotel with triangular gable roof"
+ },
+ {
+  "lon": 107.0821,
+  "lat": 10.33985,
+  "face": -78,
+  "width": 5.2,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#eaeae6",
+  "trim": "#5c626a",
+  "roof": "gable",
+  "awning": null,
+  "sign": {
+   "text": "PHƯƠNG NAM HOTEL",
+   "bg": "#c8ccd0",
+   "fg": "#3a4252",
+   "where": "full width"
+  },
+  "photo": "927827858683102",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #78 Phương Nam Hotel SE bay"
+ },
+ {
+  "lon": 107.082161,
+  "lat": 10.339884,
+  "face": -78,
+  "width": 6.2,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e4e8e6",
+  "trim": "#3a6e44",
+  "roof": "flat",
+  "awning": {
+   "color": "#4a6258"
+  },
+  "sign": {
+   "text": "NHÀ THUỐC TƯ NHÂN KHÁNH LINH",
+   "bg": "#e8ecea",
+   "fg": "#2c5e3a",
+   "where": "over door"
+  },
+  "photo": "1227024611898638",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #80 wide 8.2m 3-storey white building: Soya Food & Drink (right) and Nhà Thuốc Khánh Linh (left)"
+ },
+ {
+  "lon": 107.082213,
+  "lat": 10.339872,
+  "face": -77,
+  "width": 5.4,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e4e8e6",
+  "trim": "#2c6a60",
+  "roof": "flat",
+  "awning": {
+   "color": "#488a7c"
+  },
+  "sign": {
+   "text": "RAU MÁ (RÙA)",
+   "bg": "#c8d8cc",
+   "fg": "#24584c",
+   "where": "full width"
+  },
+  "photo": "461860903147222",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #80B Rau Má (Rùa) Since 2017; 3-storey white building with balconies & teal awning"
+ },
+ {
+  "lon": 107.082295,
+  "lat": 10.339809,
+  "face": -77,
+  "width": 4.1,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#ece4cc",
+  "trim": "#8c745c",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "3951727691774663",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #82 2-storey cream/white house behind street-side stall/alley"
+ },
+ {
+  "lon": 107.082554,
+  "lat": 10.339752,
+  "face": -77,
+  "width": 6.7,
+  "storeys": 2,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#e6d8c0",
+  "trim": "#8a5a42",
+  "roof": "hip",
+  "awning": null,
+  "sign": {
+   "text": "TRUNG TÂM VĂN HÓA, THỂ THAO HỌC TẬP CỘNG ĐỒNG PHƯỜNG 2",
+   "bg": "#264e8c",
+   "fg": "#f2f2ee",
+   "where": "over door"
+  },
+  "photo": "851068913590048",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Trung Tâm Văn Hóa Thể Thao Học Tập Cộng Đồng Phường 2; gated public compound with cream pillars"
+ },
+ {
+  "lon": 107.082638,
+  "lat": 10.339733,
+  "face": -77,
+  "width": 6.1,
+  "storeys": 2,
+  "ground": "house",
+  "balcony": false,
+  "paint": "#e6dcba",
+  "trim": "#6e685c",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "1520328045291069",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW 2-storey pale-yellow/cream building beside community centre; alt seq clear of Bus #22"
+ },
+ {
+  "lon": 107.082699,
+  "lat": 10.339776,
+  "face": -78,
+  "width": 4.7,
+  "storeys": 2,
+  "ground": "house",
+  "balcony": false,
+  "paint": "#e6e0cc",
+  "trim": "#646058",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "544423578517205",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW 2-storey cream residential house with white grille gate right of Bánh Khọt Dì Hương"
+ },
+ {
+  "lon": 107.082738,
+  "lat": 10.339767,
+  "face": -76,
+  "width": 4.2,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e2d6",
+  "trim": "#3a6e44",
+  "roof": "flat",
+  "awning": {
+   "color": "#4c5450"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT DÌ HƯƠNG",
+   "bg": "#e4dc54",
+   "fg": "#9e2420",
+   "where": "full width"
+  },
+  "photo": "1360763524896595",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #84A Bánh Khọt Dì Hương; yellow/red sign over open eatery"
+ },
+ {
+  "lon": 107.082776,
+  "lat": 10.339759,
+  "face": -78,
+  "width": 4.2,
+  "storeys": 4,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#b88a78",
+  "trim": "#483846",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "RUBY 86 MASSAGE",
+   "bg": "#3e3a42",
+   "fg": "#c82874",
+   "where": "full width"
+  },
+  "photo": "1114581440012134",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #86 Ruby 86 Massage; 4-storey terracotta/grey building with balconies; alt seq clear"
+ },
+ {
+  "lon": 107.083035,
+  "lat": 10.339669,
+  "face": -73,
+  "width": 5.1,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e2e4e0",
+  "trim": "#2c6e44",
+  "roof": "metal",
+  "awning": {
+   "color": "#4c5850"
+  },
+  "sign": {
+   "text": "SỬA XE DUY TÂM",
+   "bg": "#e6e8e4",
+   "fg": "#2a5e3c",
+   "where": "full width"
+  },
+  "photo": "793913436173875",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #88 Sửa Xe Duy Tâm (Castrol / Sửa Xe Chuyên Nghiệp); 1-storey open workshop; alt seq clear"
+ },
+ {
+  "lon": 107.083061,
+  "lat": 10.339608,
+  "face": -78,
+  "width": 4.3,
+  "storeys": 1,
+  "ground": "lattice",
+  "balcony": false,
+  "paint": "#d8dad6",
+  "trim": "#4e5258",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a5e62"
+  },
+  "sign": {
+   "text": "HỦ TIẾU CHAY",
+   "bg": "#7e2624",
+   "fg": "#e8d254",
+   "where": "over door"
+  },
+  "photo": "548189357835154",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #90 1-storey weathered white house with iron gate and maroon Hủ Tiếu Chay sign"
+ },
+ {
+  "lon": 107.083112,
+  "lat": 10.33964,
+  "face": -77,
+  "width": 4.8,
+  "storeys": 1,
+  "ground": "shutter",
+  "balcony": false,
+  "paint": "#d8dad6",
+  "trim": "#466e4c",
+  "roof": "metal",
+  "awning": {
+   "color": "#5a5e62"
+  },
+  "sign": null,
+  "photo": "548189357835154",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW 1-storey small house with closed sage-green shutter & orange stall canopy"
+ },
+ {
+  "lon": 107.083154,
+  "lat": 10.339631,
+  "face": -78,
+  "width": 4.7,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#dcdad2",
+  "trim": "#4e545c",
+  "roof": "metal",
+  "awning": {
+   "color": "#6a727a"
+  },
+  "sign": {
+   "text": "ĐẶC SẢN BIỂN VŨNG TÀU",
+   "bg": "#d8b444",
+   "fg": "#243c70",
+   "where": "full width"
+  },
+  "photo": "1656166298651271",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #92 Đặc Sản Biển Vũng Tàu; 1-storey open shop with yellow/blue sign"
+ },
+ {
+  "lon": 107.083205,
+  "lat": 10.339643,
+  "face": -73,
+  "width": 4.2,
+  "storeys": 1,
+  "ground": "glazed",
+  "balcony": false,
+  "paint": "#383c42",
+  "trim": "#e8b434",
+  "roof": "flat",
+  "awning": null,
+  "sign": {
+   "text": "A. TUONG Optical",
+   "bg": "#383c42",
+   "fg": "#f2f2ee",
+   "where": "full width"
+  },
+  "photo": "8719480384794583",
+  "date": "2024-11-09",
+  "sure": 0.95,
+  "note": "SW #92 A. Tuong Optical; charcoal/black glazed optical shop with yellow glasses logo; alt seq clear"
+ },
+ {
+  "lon": 107.083242,
+  "lat": 10.339633,
+  "face": -73,
+  "width": 4.2,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e8ec",
+  "trim": "#245aa4",
+  "roof": "flat",
+  "awning": {
+   "color": "#2a5ea8"
+  },
+  "sign": {
+   "text": "mobifone",
+   "bg": "#245ea8",
+   "fg": "#f2f2ee",
+   "where": "full width"
+  },
+  "photo": "8719480384794583",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW corner mobile/lottery shop left of A. Tuong Optical at alley to Chùa Liên Trì; alt seq clear"
+ },
+ {
+  "lon": 107.083392,
+  "lat": 10.339585,
+  "face": -81,
+  "width": 4.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#d8bc3a",
+  "trim": "#9e2420",
+  "roof": "flat",
+  "awning": {
+   "color": "#585652"
+  },
+  "sign": {
+   "text": "BÁNH CANH SÒ",
+   "bg": "#d8be3c",
+   "fg": "#a82020",
+   "where": "full width"
+  },
+  "photo": "1068391078344931",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #94-96 Đặc Sản Vũng Tàu - Bánh Canh Sò / Bún Riêu NW bay; yellow fascia; alt seq clear"
+ },
+ {
+  "lon": 107.08343,
+  "lat": 10.339579,
+  "face": -81,
+  "width": 4.3,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#d8bc3a",
+  "trim": "#9e2420",
+  "roof": "flat",
+  "awning": {
+   "color": "#585652"
+  },
+  "sign": {
+   "text": "BÁNH CANH SÒ",
+   "bg": "#d8be3c",
+   "fg": "#a82020",
+   "where": "full width"
+  },
+  "photo": "909385517495359",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #94-96 Đặc Sản Vũng Tàu - Bánh Canh Sò SE bay"
+ },
+ {
+  "lon": 107.083478,
+  "lat": 10.339518,
+  "face": -84,
+  "width": 4.4,
+  "storeys": 2,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#b8bcc0",
+  "trim": "#5a6066",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "1081577953462174",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #96/98 stone-clad perimeter wall draped with green ivy in front of yellow villa"
+ },
+ {
+  "lon": 107.083519,
+  "lat": 10.339514,
+  "face": -84,
+  "width": 4.4,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#b4bcc4",
+  "trim": "#58626c",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "535351909391376",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #100 grey metal gate & stone wall under dense tree canopy"
+ },
+ {
+  "lon": 107.083559,
+  "lat": 10.33951,
+  "face": -84,
+  "width": 4.4,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#d8dcd4",
+  "trim": "#467052",
+  "roof": "metal",
+  "awning": {
+   "color": "#467054"
+  },
+  "sign": null,
+  "photo": "535351909391376",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #100 SE bay; 1-storey small mint/white open garage/workshop with green metal roof"
+ },
+ {
+  "lon": 107.083611,
+  "lat": 10.339545,
+  "face": -84,
+  "width": 5.8,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#dce2dc",
+  "trim": "#446e54",
+  "roof": "metal",
+  "awning": null,
+  "sign": null,
+  "photo": "1212165279869337",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW 1-storey mint/white open room beside Chùa Linh Sơn Cổ Tự yellow wall"
+ },
+ {
+  "lon": 107.083679,
+  "lat": 10.339535,
+  "face": -78,
+  "width": 8.9,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#d4bc52",
+  "trim": "#9e3c2c",
+  "roof": "metal",
+  "awning": null,
+  "sign": null,
+  "photo": "1161726185512611",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #102 ochre-yellow temple gate & side hall of Chùa Linh Sơn Cổ Tự; alt seq clear of van"
+ },
+ {
+  "lon": 107.083774,
+  "lat": 10.33941,
+  "face": -91,
+  "width": 4.1,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#d4bc52",
+  "trim": "#b8362a",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "7424256761032761",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW ochre-yellow perimeter wall and right gate pillar of Chùa Linh Sơn Cổ Tự"
+ },
+ {
+  "lon": 107.083833,
+  "lat": 10.339463,
+  "face": -84,
+  "width": 6.3,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#d4bc52",
+  "trim": "#b8362a",
+  "roof": "hip",
+  "awning": null,
+  "sign": {
+   "text": "LINH SƠN CỔ TỰ",
+   "bg": "#245a78",
+   "fg": "#f2dc48",
+   "where": "over door"
+  },
+  "photo": "3778792585670439",
+  "date": "2024-11-09",
+  "sure": 0.95,
+  "note": "SW #104 Chùa Linh Sơn Cổ Tự main ceremonial triple gate (yellow walls, curved tile roof)"
+ },
+ {
+  "lon": 107.083849,
+  "lat": 10.339498,
+  "face": -78,
+  "width": 8.2,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#d4bc52",
+  "trim": "#b8362a",
+  "roof": "hip",
+  "awning": null,
+  "sign": {
+   "text": "LINH SƠN CỔ TỰ",
+   "bg": "#245a78",
+   "fg": "#f2dc48",
+   "where": "over door"
+  },
+  "photo": "1594249704522793",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #104 Chùa Linh Sơn Cổ Tự SE wing of ceremonial gate & perimeter wall"
+ },
+ {
+  "lon": 107.083959,
+  "lat": 10.339388,
+  "face": -90,
+  "width": 6.2,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#d4bc52",
+  "trim": "#4a7860",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "975026687988871",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #106 yellow temple perimeter wall with ornate green-roofed shrine pavilion inside; alt seq clear"
+ },
+ {
+  "lon": 107.084015,
+  "lat": 10.339388,
+  "face": -90,
+  "width": 6.2,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#d4bc52",
+  "trim": "#4a7860",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "944406177531591",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #106 continuation of yellow temple perimeter wall in front of shrine pavilion"
+ },
+ {
+  "lon": 107.084035,
+  "lat": 10.339446,
+  "face": -93,
+  "width": 6.0,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#d4bc52",
+  "trim": "#4a7860",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "975026687988871",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #108 yellow temple perimeter wall SE section; alt seq clear of carved-wood truck"
+ },
+ {
+  "lon": 107.084124,
+  "lat": 10.339332,
+  "face": -90,
+  "width": 3.8,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e4e0",
+  "trim": "#4e6c88",
+  "roof": "hip",
+  "awning": {
+   "color": "#5c7a98"
+  },
+  "sign": null,
+  "photo": "1268765090833016",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #110 1-storey white house with red-tile roof & blue-white striped awning"
+ },
+ {
+  "lon": 107.084162,
+  "lat": 10.339327,
+  "face": -91,
+  "width": 4.7,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#b8bcc2",
+  "trim": "#68727c",
+  "roof": "metal",
+  "awning": null,
+  "sign": null,
+  "photo": "917132113726865",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #110B grey metal gate/fence bay between #110 white tile-roof house and #112 yellow wall; confirmed by 2nd photo 917132113726865"
+ },
+ {
+  "lon": 107.084247,
+  "lat": 10.339292,
+  "face": -91,
+  "width": 6.2,
+  "storeys": 1,
+  "ground": "fence",
+  "balcony": false,
+  "paint": "#dcd09e",
+  "trim": "#c4962c",
+  "roof": "metal",
+  "awning": null,
+  "sign": null,
+  "photo": "1516313185712001",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #112 cream/yellow perimeter wall with yellow metal gate"
+ },
+ {
+  "lon": 107.084514,
+  "lat": 10.339123,
+  "face": -13,
+  "width": 4.7,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e8e4d8",
+  "trim": "#b8362c",
+  "roof": "metal",
+  "awning": {
+   "color": "#6a6c70"
+  },
+  "sign": {
+   "text": "CƠM TẤM BÌNH DÂN",
+   "bg": "#eceae4",
+   "fg": "#b82824",
+   "where": "over door"
+  },
+  "photo": "1135797078059505",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW #114 Cơm Tấm Bình Dân; 1-storey open eatery with red/white sign"
+ },
+ {
+  "lon": 107.08455,
+  "lat": 10.339061,
+  "face": -19,
+  "width": 10.8,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e8ea",
+  "trim": "#325892",
+  "roof": "flat",
+  "awning": {
+   "color": "#4c5c70"
+  },
+  "sign": {
+   "text": "CƠM TẤM THÀNH TÂM",
+   "bg": "#eceee8",
+   "fg": "#245294",
+   "where": "full width"
+  },
+  "photo": "7998821933552933",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #116 wide 10.8m Cơm Tấm Thành Tâm (Đông Thạnh); 2-storey white building, open"
+ },
+ {
+  "lon": 107.084676,
+  "lat": 10.338875,
+  "face": -22,
+  "width": 4.4,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e2c83a",
+  "trim": "#264e8c",
+  "roof": "metal",
+  "awning": {
+   "color": "#384664"
+  },
+  "sign": {
+   "text": "BÁNH CANH CÀNG CÚM",
+   "bg": "#284c8e",
+   "fg": "#f0d442",
+   "where": "full width"
+  },
+  "photo": "578976124488784",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #118 Bún Càng Cúm / Bánh Canh Bề Bề - Càng Cúm - Mực NW bay; blue/yellow fascia"
+ },
+ {
+  "lon": 107.084692,
+  "lat": 10.338838,
+  "face": -22,
+  "width": 4.4,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e2c83a",
+  "trim": "#264e8c",
+  "roof": "metal",
+  "awning": {
+   "color": "#384664"
+  },
+  "sign": {
+   "text": "BÁNH CANH CÀNG CÚM",
+   "bg": "#284c8e",
+   "fg": "#f0d442",
+   "where": "full width"
+  },
+  "photo": "578976124488784",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #120 Bún Càng Cúm / Bánh Canh SE bay next to wooden-slat restaurant"
+ },
+ {
+  "lon": 107.084702,
+  "lat": 10.338731,
+  "face": -12,
+  "width": 6.0,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6d242",
+  "trim": "#34322e",
+  "roof": "flat",
+  "awning": {
+   "color": "#58524c"
+  },
+  "sign": {
+   "text": "DAVI BAKERY",
+   "bg": "#e4ce3a",
+   "fg": "#2e4c78",
+   "where": "full width"
+  },
+  "photo": "1016102280318759",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW Davi Bakery Chi Nhánh 8 (Bông Lan Trứng Muối); yellow fascia, open"
+ },
+ {
+  "lon": 107.084777,
+  "lat": 10.338698,
+  "face": -31,
+  "width": 4.4,
+  "storeys": 5,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#eaeae6",
+  "trim": "#2a5e98",
+  "roof": "flat",
+  "awning": {
+   "color": "#4a5e78"
+  },
+  "sign": {
+   "text": "THUẬN HÒA Hotel",
+   "bg": "#2864a4",
+   "fg": "#e8d648",
+   "where": "full width"
+  },
+  "photo": "8168370653267822",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW #122 Thuận Hòa Hotel; 5-storey white hotel with balconies & blue fascia sign"
+ },
+ {
+  "lon": 107.084797,
+  "lat": 10.33866,
+  "face": -30,
+  "width": 5.0,
+  "storeys": 4,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#eae8e2",
+  "trim": "#b8362a",
+  "roof": "flat",
+  "awning": {
+   "color": "#4c545c"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT - HỦ TIẾU MỰC Quỳnh",
+   "bg": "#e8d250",
+   "fg": "#b82422",
+   "where": "full width"
+  },
+  "photo": "8168370653267822",
+  "date": "2024-11-09",
+  "sure": 0.9,
+  "note": "SW Bánh Khọt - Hủ Tiếu Mực Quỳnh; yellow/red sign under 4-storey white building"
+ },
+ {
+  "lon": 107.084821,
+  "lat": 10.338622,
+  "face": -32,
+  "width": 4.9,
+  "storeys": 4,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#eae8e2",
+  "trim": "#b8362a",
+  "roof": "flat",
+  "awning": {
+   "color": "#4c545c"
+  },
+  "sign": {
+   "text": "BÁNH KHỌT - HỦ TIẾU MỰC Quỳnh",
+   "bg": "#e8d250",
+   "fg": "#b82422",
+   "where": "full width"
+  },
+  "photo": "8168370653267822",
+  "date": "2024-11-09",
+  "sure": 0.85,
+  "note": "SW SE bay of Bánh Khọt - Hủ Tiếu Mực Quỳnh at corner"
+ },
+ {
+  "lon": 107.085783,
+  "lat": 10.336849,
+  "face": -44,
+  "width": 4.1,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e6e4",
+  "trim": "#9e242a",
+  "roof": "metal",
+  "awning": {
+   "color": "#3a784c"
+  },
+  "sign": {
+   "text": "TẠP HÓA KHÔNG TÊN",
+   "bg": "#a8242a",
+   "fg": "#f2f2ee",
+   "where": "full width"
+  },
+  "photo": "1367403100901846",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #130/130A Tạp Hóa Không Tên (Bia Việt) & Tạp Hóa Trái Cây 130A; open corner grocery"
+ },
+ {
+  "lon": 107.085757,
+  "lat": 10.336876,
+  "face": -44,
+  "width": 4.1,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e6e4",
+  "trim": "#2c6e46",
+  "roof": "metal",
+  "awning": {
+   "color": "#2c7848"
+  },
+  "sign": {
+   "text": "CƠM TẤM BÚN THỊT NƯỚNG",
+   "bg": "#e8eaec",
+   "fg": "#24588c",
+   "where": "full width"
+  },
+  "photo": "441896922002185",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #134 corner Cơm Tấm Bún Thịt Nướng; green-white striped awning, open"
+ },
+ {
+  "lon": 107.085849,
+  "lat": 10.336806,
+  "face": -31,
+  "width": 5.2,
+  "storeys": 2,
+  "ground": "fence",
+  "balcony": true,
+  "paint": "#e6e2d6",
+  "trim": "#b85038",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "538447289001934",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #132 2-storey white/cream villa with terracotta-red hip roof & tall white metal fence"
+ },
+ {
+  "lon": 107.085872,
+  "lat": 10.336768,
+  "face": -31,
+  "width": 4.4,
+  "storeys": 2,
+  "ground": "fence",
+  "balcony": true,
+  "paint": "#e6e2d6",
+  "trim": "#b85038",
+  "roof": "hip",
+  "awning": null,
+  "sign": null,
+  "photo": "1695112458015897",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #134 2-storey white/cream villa with terracotta-red hip roof & white fence at Hẻm 134"
+ },
+ {
+  "lon": 107.085922,
+  "lat": 10.336685,
+  "face": -31,
+  "width": 5.8,
+  "storeys": 1,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e4e4e0",
+  "trim": "#a82228",
+  "roof": "metal",
+  "awning": {
+   "color": "#6a727a"
+  },
+  "sign": {
+   "text": "TÁO ĐEN 72",
+   "bg": "#a81e24",
+   "fg": "#f2f2ee",
+   "where": "full width"
+  },
+  "photo": "1240385347238971",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW Táo Đen 72 (Mua Bán Cầm Đồ); red fascia corner shop beside Cửa Hàng"
+ },
+ {
+  "lon": 107.085957,
+  "lat": 10.336647,
+  "face": -44,
+  "width": 6.3,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e6e2d4",
+  "trim": "#58626e",
+  "roof": "flat",
+  "awning": {
+   "color": "#586878"
+  },
+  "sign": {
+   "text": "CỬA HÀNG",
+   "bg": "#4a5c72",
+   "fg": "#e8e8e4",
+   "where": "over door"
+  },
+  "photo": "3940914492899477",
+  "date": "2024-11-10",
+  "sure": 0.85,
+  "note": "SW #136/138D 3-storey cream/white house with open grocery ground floor"
+ },
+ {
+  "lon": 107.086069,
+  "lat": 10.336506,
+  "face": -36,
+  "width": 5.1,
+  "storeys": 2,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#e6e4dc",
+  "trim": "#b8242a",
+  "roof": "flat",
+  "awning": {
+   "color": "#286e3c"
+  },
+  "sign": {
+   "text": "ĐẠI LÝ VÉ SỐ THỊNH PHÁT",
+   "bg": "#b82228",
+   "fg": "#f4dc48",
+   "where": "full width"
+  },
+  "photo": "593415366691073",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #140 Đại Lý Vé Số Thịnh Phát; red/yellow/green lottery agency"
+ },
+ {
+  "lon": 107.086052,
+  "lat": 10.336442,
+  "face": -34,
+  "width": 4.2,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": false,
+  "paint": "#eaece8",
+  "trim": "#245ea8",
+  "roof": "flat",
+  "awning": {
+   "color": "#326eb8"
+  },
+  "sign": {
+   "text": "NHÀ THUỐC LONG CHÂU",
+   "bg": "#245ca8",
+   "fg": "#f4f4f2",
+   "where": "full width"
+  },
+  "photo": "565486702736724",
+  "date": "2024-11-10",
+  "sure": 0.95,
+  "note": "SW #142 Nhà Thuốc FPT Long Châu; bright blue full-width pharmacy fascia"
+ },
+ {
+  "lon": 107.086074,
+  "lat": 10.33641,
+  "face": -34,
+  "width": 4.2,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e6d2b6",
+  "trim": "#584a40",
+  "roof": "flat",
+  "awning": {
+   "color": "#e4e4e0"
+  },
+  "sign": {
+   "text": "MẸ HỒNG - LƯU MART",
+   "bg": "#e8e6e2",
+   "fg": "#34383e",
+   "where": "over door"
+  },
+  "photo": "565486702736724",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #142B Mẹ Hồng - Lưu Mart NW bay; 3-storey beige/cream house with white awning"
+ },
+ {
+  "lon": 107.086101,
+  "lat": 10.336374,
+  "face": -37,
+  "width": 5.5,
+  "storeys": 3,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e6d2b6",
+  "trim": "#584a40",
+  "roof": "flat",
+  "awning": {
+   "color": "#e4e4e0"
+  },
+  "sign": {
+   "text": "MẸ HỒNG - LƯU MART",
+   "bg": "#e8e6e2",
+   "fg": "#34383e",
+   "where": "over door"
+  },
+  "photo": "565486702736724",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #142B Mẹ Hồng - Lưu Mart SE bay next to orange corner building"
+ },
+ {
+  "lon": 107.086102,
+  "lat": 10.33632,
+  "face": -39,
+  "width": 4.1,
+  "storeys": 2,
+  "ground": "glazed",
+  "balcony": true,
+  "paint": "#d06838",
+  "trim": "#ecebe8",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "9546339675382509",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #144 NW bay of 2-storey terracotta-orange & white curved corner building (partial 'L.S' roof letters)"
+ },
+ {
+  "lon": 107.086125,
+  "lat": 10.336292,
+  "face": -39,
+  "width": 4.1,
+  "storeys": 2,
+  "ground": "glazed",
+  "balcony": true,
+  "paint": "#d06838",
+  "trim": "#ecebe8",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "9546339675382509",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #144 middle bay of 2-storey terracotta-orange & white curved corner building"
+ },
+ {
+  "lon": 107.086149,
+  "lat": 10.336264,
+  "face": -39,
+  "width": 4.1,
+  "storeys": 2,
+  "ground": "glazed",
+  "balcony": true,
+  "paint": "#d06838",
+  "trim": "#ecebe8",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "1251043619540145",
+  "date": "2024-11-10",
+  "sure": 0.9,
+  "note": "SW #144 SE Võ Thị Sáu corner bay of 2-storey terracotta-orange & white curved building"
+ },
+ {
+  "lon": 107.086816,
+  "lat": 10.335335,
+  "face": -60,
+  "width": 4.8,
+  "storeys": 5,
+  "ground": "open",
+  "balcony": true,
+  "paint": "#e4be70",
+  "trim": "#5a5c62",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "1248080733596899",
+  "date": "2025-05-18",
+  "sure": 0.75,
+  "note": "SW #154A 5-storey yellow-ochre hotel beside Thùy Mộc Hotel; twilight iPhone 2025-05-18; sign 'PHƯỢNG TR..G' partly blocked by road sign"
+ },
+ {
+  "lon": 107.07778244989271,
+  "lat": 10.341529545824516,
+  "face": 308,
+  "width": 4.06,
+  "storeys": 3,
+  "ground": "glazed",
+  "balcony": false,
+  "paint": "#eee9de",
+  "trim": "#424442",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "934022171912607",
+  "date": "2024-11-10",
+  "sure": 0.74,
+  "note": "chain familymart, see logos.json 72"
+ },
+ {
+  "lon": 107.07774409898187,
+  "lat": 10.341510101832258,
+  "face": 217.7,
+  "width": 8.6,
+  "storeys": 3,
+  "ground": "glazed",
+  "balcony": false,
+  "paint": "#eee9de",
+  "trim": "#424442",
+  "roof": "flat",
+  "awning": null,
+  "sign": null,
+  "photo": "934022171912607",
+  "date": "2024-11-10",
+  "sure": 0.74,
+  "note": "chain familymart, see logos.json 72"
+ }
+]

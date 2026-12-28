@@ -1,0 +1,16 @@
+name: Trang bị lỗi hoặc chậm
+description: Không tải được, giật, hiện sai
+title: "[Lỗi] "
+labels: [loi]
+body:
+  - type: textarea
+    id: loi
+    attributes:
+      label: Chuyện gì xảy ra?
+    validations: { required: true }
+  - type: input
+    id: may
+    attributes:
+      label: Máy và trình duyệt
+      placeholder: "Ví dụ: iPhone 12, Safari"
+    validations: { required: true }

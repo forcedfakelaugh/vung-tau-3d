@@ -1,0 +1,6 @@
+// node shots.mjs <port> <list.json> <outdir> [quality]: list [{k,x,z,a(rad compass),p?}] -> k.jpg
+import fs from 'fs';import { createRequire } from 'module';
+const { chromium } = createRequire((process.env.VUNGTAU_DATA || process.cwd()) + '/')('playwright-core');const [,,port,list,out,q='full',time='10',wait='1700']=process.argv;
+const J=JSON.parse(fs.readFileSync(list)),b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu']});
+try{const p=await b.newPage({viewport:{width:640,height:480}});p.on('pageerror',e=>console.log('PAGE ERROR',e.message));await p.goto(`http://localhost:${port}/?ride=1&time=${time}&quality=${q}`);await p.waitForSelector('#load.done',{state:'attached',timeout:60000});await p.addStyleTag({content:'body > :not(canvas){opacity:0!important}'});await p.keyboard.press('t').catch(()=>{});
+let last=null;for(const j of J){const far=!last||Math.hypot(last.x-j.x,last.z-j.z)>60;last=j;const at=()=>p.evaluate(j=>{__ride.warp(j.x,j.z);__ride.face(-j.a,j.p??.02)},j);await at();await p.waitForTimeout(far?+wait+900:+wait-900);await at();await p.waitForTimeout(120);await p.screenshot({path:out+'/'+j.k+'.jpg',type:'jpeg',quality:85})}}finally{await b.close()}

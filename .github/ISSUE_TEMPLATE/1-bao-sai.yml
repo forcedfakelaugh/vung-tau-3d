@@ -1,0 +1,30 @@
+name: Báo sai hoặc thiếu
+description: Tên đường, tên quán, địa danh sai, thiếu, đã đóng hoặc đặt nhầm chỗ
+title: "[Sai] "
+labels: [sai-ten]
+body:
+  - type: input
+    id: cho
+    attributes:
+      label: Ở đâu?
+      description: Trong trang bấm "Tìm phố" rồi "Gửi chỗ này" và dán liên kết. Hoặc ghi tên đường, gần quán nào.
+    validations: { required: true }
+  - type: dropdown
+    id: loai
+    attributes:
+      label: Sai gì?
+      options: [Tên đường, Tên quán hoặc biển hiệu, Quán đã đóng hoặc đã đổi, Đặt nhầm chỗ, Thiếu địa danh hoặc cửa hàng, Khác]
+    validations: { required: true }
+  - type: textarea
+    id: dung
+    attributes:
+      label: Đúng thì phải thế nào?
+    validations: { required: true }
+  - type: input
+    id: luc
+    attributes:
+      label: Bạn thấy tận nơi khoảng khi nào?
+      placeholder: "Ví dụ: tháng 12/2026"
+  - type: markdown
+    attributes:
+      value: Issue là công khai. Xin đừng ghi số điện thoại hay địa chỉ nhà riêng.

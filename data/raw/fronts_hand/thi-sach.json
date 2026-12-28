@@ -1,0 +1,58 @@
+[
+  {
+    "lon": 107.095286646,
+    "lat": 10.350173079,
+    "face": 76.7,
+    "width": 12.0,
+    "storeys": 1,
+    "ground": "open",
+    "balcony": false,
+    "paint": null,
+    "trim": null,
+    "roof": "metal",
+    "awning": {
+      "color": "#47637e"
+    },
+    "sign": null,
+    "photo": "945163097565740",
+    "date": "2025-01-05",
+    "sure": 0.57,
+    "note": "Mốc bảng Hẻm 82 Thi Sách và đường Bùi Công Minh cạnh khối nhà cong phía đối diện. Quán dưới hàng cây sau hẻm, mái tôn liền, không thấy rõ màu tường hay tên. Chỉ tính phần có bàn ghế."
+  },
+  {
+    "lon": 107.095466533,
+    "lat": 10.350216036,
+    "face": 76.7,
+    "width": 7.3,
+    "storeys": 2,
+    "ground": "fence",
+    "balcony": true,
+    "paint": "#f5f4ec",
+    "trim": "#3e768e",
+    "roof": null,
+    "awning": null,
+    "sign": null,
+    "photo": "975635067789563",
+    "date": "2025-01-05",
+    "sure": 0.74,
+    "note": "Mốc bảng Hẻm 82 Thi Sách và đường Bùi Công Minh cạnh khối nhà cong phía đối diện. Nhà mái ngói đỏ, tường rào trắng có hoa giấy và cổng viền xanh."
+  },
+  {
+    "lon": 107.095534105,
+    "lat": 10.350230958,
+    "face": 76.7,
+    "width": 7.71,
+    "storeys": 2,
+    "ground": "fence",
+    "balcony": true,
+    "paint": "#faf9f3",
+    "trim": "#ab715a",
+    "roof": "flat",
+    "awning": null,
+    "sign": null,
+    "photo": "548632341497655",
+    "date": "2025-01-05",
+    "sure": 0.73,
+    "note": "Mốc bảng Hẻm 82 Thi Sách và đường Bùi Công Minh cạnh khối nhà cong phía đối diện. Nhà trắng lan can kính, cổng thanh ngang, tường ốp gạch nâu. Bảng cho thuê không phải tên nhà."
+  }
+]

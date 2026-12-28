@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c22205ec-4931-427e-b3cb-234252f6deea", "key": "49860,-51271",
+    "photos": ["580651151082390", "1285045576007175"],
+    "seen": "Nhà gạch một tầng mái ngói đỏ, có sân bê tông giữa cửa và hàng cây. Ước lùi mép mái khoảng 4 m.",
+    "height": 3.5, "ring": [4993,-5127.7,4981.4,-5121.6,4976.9,-5130.3,4988.5,-5136.4]
+  },
+  {
+    "id": "32927032-9621-4c7c-bfde-bf8dbc1e1084", "key": "60977,-58992",
+    "photos": ["1215349852886187", "1245615066657386"],
+    "seen": "Mái dài khuất sau tường bê tông có khe, trước tường có lối đất, bụi và hai lớp thân cây. Giữ mép sau, lùi mép trước khoảng 7 m.",
+    "ring": [6070.2,-5882.9,6066.9,-5888.7,6121.7,-5921.5,6124.8,-5916.2]
+  },
+  {
+    "id": "80972cdb-c344-4ebf-bfde-819dd9fc42b1", "key": "23402,-32697",
+    "photos": ["436851512552169", "1085685226255164"],
+    "seen": "Rào tôn cũ, cây bụi và trời trống giữa hai mái tôn thấp. Không có tầng trên. Rào che kín chân nên giữ khối thấp.",
+    "height": 3.2
+  },
+  {
+    "id": "b237f75f-00e3-4f91-94fd-0782d9e5df16", "key": "19833,-28821",
+    "photos": ["369431866192576", "1125108825838180", "1224348068794129"],
+    "seen": "Sau hẻm là mái che thấp nối nhà trắng một tầng viền xanh, không thấy tầng trên.",
+    "height": 4.1
+  },
+  {
+    "id": "81f12a09-2777-4dcc-85d3-f9fe1c74d19a", "key": "19938,-28942",
+    "photos": ["1211779489903565", "8592001640835329"],
+    "seen": "Cạnh miệng hẻm là dãy tôn một tầng.",
+    "height": 3.6
+  }
+]

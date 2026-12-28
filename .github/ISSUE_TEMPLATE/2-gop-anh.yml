@@ -1,0 +1,28 @@
+name: Góp ảnh phố
+description: Ảnh bạn tự chụp, để dựng đúng hơn
+title: "[Ảnh] "
+labels: [gop-anh]
+body:
+  - type: input
+    id: cho
+    attributes:
+      label: Đường nào, đoạn nào?
+    validations: { required: true }
+  - type: input
+    id: ngay
+    attributes:
+      label: Chụp khoảng khi nào?
+    validations: { required: true }
+  - type: textarea
+    id: anh
+    attributes:
+      label: Kéo ảnh vào đây
+      description: Tránh rõ mặt người và biển số xe. Issue là công khai; tắt vị trí của ảnh nếu chụp gần nhà bạn.
+    validations: { required: true }
+  - type: checkboxes
+    id: quyen
+    attributes:
+      label: Quyền dùng ảnh
+      options:
+        - label: Tôi tự chụp ảnh này và đồng ý cho dự án dùng để tham khảo.
+          required: true
