@@ -2,7 +2,7 @@
 // Kính sọc xanh, góc lượn và chóp trắng. Ước bán kính góc, chiều sâu nhà.
 import { drawStrip } from '../tranphufront.js';
 import { logoBoard } from '../logo.js';
-export const logos=['familymart-full-w.webp'];
+export const logos=['familymart-full-c'];
 export default kit=>drawStrip(kit,(T,i,r,house)=>{
   const {box,pane,panel,at,quad}=T, white='#f7f6ef';
   if(i===0){

@@ -25,3 +25,12 @@ test('every board shows something (some real ones could not be read), and has a 
     assert.ok(b.b[1] > b.b[0] && b.b[3] > b.b[2] && b.b[3] < 60, JSON.stringify(b));
   }
 });
+test('every logo a landmark asks for is a file, named without .webp', () => {
+  const dir = new URL('../src/sites/', import.meta.url); let n = 0;
+  for (const id of fs.readdirSync(dir)) {
+    const f = new URL(`${id}/build.js`, dir); if (!fs.existsSync(f)) continue;
+    for (const [, list] of fs.readFileSync(f, 'utf8').matchAll(/export const logos\s*=\s*\[([^\]]*)\]/g))
+      for (const [, l] of list.matchAll(/['"]([^'"]+)['"]/g)) { n++; assert.ok(fs.existsSync(new URL(`../public/logo/${l}.webp`, import.meta.url)), `${id}: ${l}`); }
+  }
+  assert.ok(n > 10);
+});

@@ -1,0 +1,5 @@
+# Ô bản đồ: khỏi hỏi lại máy chủ trong 30 phút, để chạy qua chạy lại không tốn mạng. Bản mới lên thì chậm nhất 30 phút là thấy.
+/data/t/*
+  Cache-Control: public, max-age=1800
+/data/p/*
+  Cache-Control: public, max-age=1800
