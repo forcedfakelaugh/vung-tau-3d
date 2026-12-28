@@ -21,6 +21,7 @@ Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commi
 - 28/12/2026: tường rào, cổng xếp do máy đoán lọt ra lòng đường (chủ dự án thấy ở góc Kim Minh): `clearRoads` trong `scripts/open_yards.mjs` gỡ 137 đoạn nằm trong hoặc cách mép đường dưới 0,6 m; tường chép từ ảnh giữ nguyên.
 - 28/12/2026: không ai mặc áo mưa hay áo khoác (chủ dự án nói): người lái chính mặc áo thun, tay trần, bỏ găng da; xe trên đường và người đi bộ mặc áo ngắn tay, khẩu trang vẫn giữ (`src/vehicles-bikes.js`, `src/people-looks.js`, `src/bike.js`).
 - 28/12/2026: góc nhìn từ sau xe (`src/ride.js`): kéo chuột thì máy quay vòng quanh xe, kéo phải nhìn sang phải, kéo xuống nhìn từ cao hơn; thả tay 1,6 giây mới về sau xe. Góc nhìn từ mắt giữ như cũ. Chưa thử trên điện thoại thật.
+- 28/12/2026: quảng trường trước nhà thờ dựng lại theo ảnh 360° ngày 9/11/2024: hai đảo lát caro men theo dốc, viền đá đen thấp, đảo nam ngắn lại (cách sân nhà thờ khoảng 20 m), cây trong bồn tròn; vị trí cây và phía nam đảo bắc còn ước lượng. Diamond Star: 30 cửa sổ hông từng lơ lửng giữa đường, đã về đúng tường. Trưng Vương: gỡ 8 đoạn tường đoán ở ngã tư Trương Công Định.
 
 ## Phạm Hồng Thái: còn lại sau vòng một
 Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.

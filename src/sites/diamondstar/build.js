@@ -27,7 +27,7 @@ export default kit => {
     }
     at(s*14,0,-3.5,s*Math.PI/2,()=>{
       for(let j=0;j<5;j++) for(const y of [5.5,9.6,13.65]) {
-        const x=-s*(2+j*4.8);
+        const x=s*(2+j*4.8);
         pane(x-1.15,x+1.15,y,2.28,.04);
       }
     });
