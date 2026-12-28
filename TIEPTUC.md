@@ -13,6 +13,7 @@ Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commi
 - 28/12/2026: nguyên nhân thật của lỗi "tải lại trang" (bắt được trong Chrome có chặn quảng cáo): Cloudflare chèn `static.cloudflareinsights.com` vào vungtau.app, bị chặn thì trang tưởng thiếu chương trình. Nay `index.html` chỉ tính tệp của chính trang; `liveerr.mjs` chặn mọi địa chỉ ngoài khi kiểm.
 - 28/12/2026: lỗi phụ cùng chỗ, khi vừa đưa bản mới: tệp chưa có từng được trả `index.html` 200 và lưu cache 4 giờ. Nay có `public/404.html` nên trả 404 thật; trang tự tải lại tối đa 3 lần, bỏ qua cache (`again` trong `index.html`).
 - 28/12/2026: hẻm 107 Trần Phú (`src/sites/hem107`) và người chụp hình cố định ở đó, ở Cổng Trời, ở bãi cỏ Nghinh Phong. Thêm chỗ chụp hình mới: khai `people` trong `plan.js` của địa danh (xem `src/sites/README.md`). Hẻm 107 mức Nhẹ thêm khoảng 10 lệnh vẽ và tới 9 % tam giác tại chỗ, quá mức cho phép mỗi lần nhưng còn dưới trần (89/200, 207/700 nghìn). Đoán: chiều cao, chiều sâu trong hẻm và mặt sau hai nhà. Chủ dự án nói còn vài chỗ chụp hình nữa, chưa kể tên.
+- 28/12/2026: xe chạy xuyên được hàng cỏ ở con lươn (`src/streets-median.js`); thân cây, cột đèn, rào sắt, vòng xoay vẫn chặn.
 
 ## Phạm Hồng Thái: còn lại sau vòng một
 Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.

@@ -139,6 +139,7 @@ Việc không thuộc riêng một tuyến, giữ nguyên từ kế hoạch cũ.
 - [x] Nút Ga, Phanh, trái, phải trên điện thoại (`2c93609`)
 - [x] Mức Nhẹ khi đi xe: tối đa 200 lệnh vẽ, 700 nghìn tam giác, 250 MB bộ nhớ. Đo ở trung tâm: 172 lệnh, 638 nghìn, 213 MB (`15403c9`); khu đông nhà vẫn vượt: 866 nghìn, 272 MB
 - [x] Tìm theo tên đường, hẻm, quán; gửi liên kết mở đúng chỗ
+- [x] Xe chạy xuyên được hàng cỏ ở con lươn; cây, cột, rào sắt vẫn chặn
 
 ## Rủi ro
 | Rủi ro | Cách giảm |

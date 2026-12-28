@@ -5,6 +5,7 @@ import { hash } from './roads.js';
 
 // What grows (or stands) on the strips between the halves of the big streets: clipped hedges, shrubs with round bushes, a low steel fence.
 // Worked out in the worker from the same field as the kerbs, so nothing reaches over them; a few triangles per metre, one mesh per tile.
+// `rings` stop the scooter: the steel fence and the roundabouts. It rides through the hedges.
 const STEP = 3, KIND = { 1: [.6, [.12, .23, .035]], 2: [.42, [.04, .095, .024]], 3: [.52, [.17, .27, .045]], 7: [.5, [.2, .29, .04]] };      // height, colour (linear)
 export function medians(roads, height, tile, ids, trees) {
   const pos = [], nor = [], uv = [], col = [], rings = [], { streets, probe, point } = roads;
@@ -65,14 +66,13 @@ export function medians(roads, height, tile, ids, trees) {
       for (let s = 1.5; s < st.len; s += STEP) {
         const [px, pz] = point(st, s); if (px < tile.x - 30 || pz < tile.z - 30 || px > tile.x + tile.size + 30 || pz > tile.z + tile.size + 30) { last = null; continue; }
         const q = strip(id, s, side), a = last; last = q; if (!a || !q || a.med !== q.med || !inside(a.x, a.z) || Math.abs(a.h - q.h) > 1.2) continue;
-        const h = Math.min(a.h, q.h); if (a.poles) { if (h < 1.8) poles(a, q); continue; } if (a.med === 5) { if (h < 1.8) { fence(a, q); ring(a, q, 0, .1); } continue; }
-        if (a.med === 6) { if (h < .9) continue; const w = Math.min(.34, h * .25), e = h - .3 - w; for (const off of [-e, e]) hedge(a, q, off, w, KIND[1]); hedge(a, q, 0, e - w + .04, KIND[7]); ring(a, q, 0, h - .3); continue; }
+        const h = Math.min(a.h, q.h); if (a.poles) { if (h < 1.8) poles(a, q); continue; } if (a.med === 5) { if (h < 1.8) { fence(a, q); ring(a, q, .1); } continue; }
+        if (a.med === 6) { if (h < .9) continue; const w = Math.min(.34, h * .25), e = h - .3 - w; for (const off of [-e, e]) hedge(a, q, off, w, KIND[1]); hedge(a, q, 0, e - w + .04, KIND[7]); continue; }
         const kind = a.low ? [a.low, KIND[a.med][1]] : KIND[a.med]; if (!kind || h < (row.lowShrubs ? .42 : .62)) continue;
         const wide = h > 2.3, w = wide ? .55 : h - (row.lowShrubs ? .27 : .44);
         for (const off of wide ? [-(h - 1), h - 1] : [0]) {
           if (row.lowShrubs) hedge(a, q, off, w, row.avenue ? clipped : lime, true);
           else hedge(a, q, off, w, kind);
-          ring(a, q, off, w);
         }
         if (a.low) {                                       // white and yellow lilies stand just above the leaves
           for (let i = 0; i < 4; i++) { const k = hash(a.x + i, a.z), t = (i + k) / 4, o = (hash(a.z, a.x + i) - .5) * 1.5 * w, r = .05 + .05 * k, x = a.x + (q.x - a.x) * t + a.nx * o, z = a.z + (q.z - a.z) * t + a.nz * o, y = a.y + a.low + .02 + .12 * k, c = k > .72 ? [.85, .55, .03] : k < .14 ? [.7, .05, .05] : [.86, .86, .8];
@@ -84,7 +84,7 @@ export function medians(roads, height, tile, ids, trees) {
       }
     }
   }
-  function ring(a, b, off, w) { const p = (q, e) => [q.x + q.nx * (off + e * w), q.z + q.nz * (off + e * w)]; rings.push([...p(a, -1), ...p(b, -1), ...p(b, 1), ...p(a, 1)]); }
+  function ring(a, b, w) { const p = (q, e) => [q.x + q.nx * e * w, q.z + q.nz * e * w]; rings.push([...p(a, -1), ...p(b, -1), ...p(b, 1), ...p(a, 1)]); }
   blossoms(trees, inside, height, quad, hash);
   drawIslands({ inside, height, quad, bush, rings });
   return pos.length ? { pos: new Float32Array(pos), nor: Int8Array.from(nor, v => Math.max(Math.min(v * 127, 127), -127)), uv: new Float32Array(uv), col: new Float32Array(col), rings } : null;
