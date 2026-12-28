@@ -10,7 +10,8 @@ Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commi
 - Mốc nhỏ cạnh nhau: đặt `by` để dựng chung (`src/sites/together.js`). Sau khi gộp phải chụp lại ảnh, vì bài kiểm tra chung không thấy mốc bị mất.
 - Các worktree `../vung-tau-3d-pht*` và `../vung-tau-3d-trencao` đã gộp hết.
 - 28/12/2026: ô bản đồ lưu cache 30 phút (`public/_headers`), link chia sẻ có ảnh (`public/chia-se.jpg`), biển FamilyMart ở góc Thắng Nhì hết lỗi tên logo.
-- 28/12/2026: lỗi "tải lại trang" sau khi đưa bản mới: tệp chưa có từng được trả `index.html` 200 và lưu cache 4 giờ. Nay có `public/404.html` nên trả 404 thật; trang tự tải lại tối đa 3 lần, bỏ qua cache (`again` trong `index.html`).
+- 28/12/2026: nguyên nhân thật của lỗi "tải lại trang" (bắt được trong Chrome có chặn quảng cáo): Cloudflare chèn `static.cloudflareinsights.com` vào vungtau.app, bị chặn thì trang tưởng thiếu chương trình. Nay `index.html` chỉ tính tệp của chính trang; `liveerr.mjs` chặn mọi địa chỉ ngoài khi kiểm.
+- 28/12/2026: lỗi phụ cùng chỗ, khi vừa đưa bản mới: tệp chưa có từng được trả `index.html` 200 và lưu cache 4 giờ. Nay có `public/404.html` nên trả 404 thật; trang tự tải lại tối đa 3 lần, bỏ qua cache (`again` trong `index.html`).
 
 ## Phạm Hồng Thái: còn lại sau vòng một
 Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.

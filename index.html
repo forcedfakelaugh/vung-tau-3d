@@ -37,8 +37,9 @@ addEventListener('error', function (e) {
   var t = e.target;
   // The program stopped before the first picture: say why at once.
   if (t === window && /WebGL context/.test(e.message) && !document.querySelector('#load button')) { clearInterval(late); return stuck('Trình duyệt không mở được đồ họa 3D (WebGL). Hãy bật tăng tốc phần cứng hoặc khởi động lại trình duyệt.'); }
-  if (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK') return;
-  again('Không tải được trang.', t.src || t.href);
+  // Only the page's own files: Cloudflare adds a counting script from another address, which ad blockers stop, and the page does very well without it.
+  var url = t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' ? t.href : ''; if (url.indexOf(location.origin + '/') !== 0) return;
+  again('Không tải được trang.', url);
 }, true);
 </script>
 <style>
