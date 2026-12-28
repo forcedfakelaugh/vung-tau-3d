@@ -55,7 +55,7 @@ const svg = `<svg viewBox="${u(X[0])} ${u(Z[0])} ${u(X[1] - X[0])} ${u(Z[1] - Z[
 <path class="hill" d="${shape(30, 40000, 10)}"/>
 <path class="hill" d="${shape(110, 20000, 10)}"/>
 ${groups.map(g => `<path class="way" d="${draw(g.map(p => thin(p, 7)), false)}"/>`).join('\n')}
-${words.map(([t, x, z]) => `<text x="${u(x)}" y="${u(z)}">${t}</text>`).join('')}
+${words.map(([t, x, z]) => `<text${t.startsWith('Bãi') ? ' class="sea"' : ''} x="${u(x)}" y="${u(z)}">${t}</text>`).join('')}
 </svg>`;
 const page = fs.readFileSync(at('index.html'), 'utf8'), made = page.replace(/<!-- load_map -->[^]*?<!-- \/load_map -->/, () => `<!-- load_map -->${svg}<!-- /load_map -->`);
 if (!made.includes(svg)) throw new Error('index.html: thiếu chỗ đặt bản đồ lúc tải (load_map)');
