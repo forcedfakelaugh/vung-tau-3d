@@ -19,7 +19,7 @@ export function makeRide({ city, height, rough = () => false, land, collider: { 
   const { x0, z0, nx, nz, step } = city.grid;
   const p = { x: 0, y: 0, z: 0 }, held = new Set(), vel = new THREE.Vector2();
   let on = false, paused = false, waiting = null, yaw = 0, pitch = 0, fall = 0, orbit;
-  let heading = 0, speed = 0, lean = 0, bar = 0, behind = false;
+  let heading = 0, speed = 0, lean = 0, bar = 0, behind = false, rest = 0, reach = 4.2;   // rest: seconds the view stays where it was dragged; reach: how far back the camera is
   const bike = makeBike(); scene.add(bike.group);
 
   const built = makeSolids(solids);
@@ -97,7 +97,7 @@ export function makeRide({ city, height, rough = () => false, land, collider: { 
     p.x = spot.x; p.y = spot.y; p.z = spot.z;
     heading = spot.angle; yaw = spot.yaw ?? heading;
     pitch = spot.pitch ?? (spot.want ? -.12 : behind ? -.08 : -.2);
-    fall = speed = lean = bar = 0;
+    fall = speed = lean = bar = rest = 0;
     vel.set(0, 0);
   }
 
@@ -106,8 +106,12 @@ export function makeRide({ city, height, rough = () => false, land, collider: { 
     held.clear(); fingers.clear();
   }
 
-  // The scene follows the finger, as on a map: drag right to see what is on the left.
-  function look(dx, dy, k) { yaw += dx * k; pitch = THREE.MathUtils.clamp(pitch + dy * k, -1.45, 1.45); }
+  // Through the rider's eyes the scene follows the finger, as on a map: drag right to see what is on the left.
+  // From behind the camera circles the scooter: drag right to look right, drag down to look from higher up.
+  function look(dx, dy, k) {
+    if (behind) { yaw -= dx * k; pitch = THREE.MathUtils.clamp(pitch - dy * k, -1.35, .4); rest = 1.6; return; }
+    yaw += dx * k; pitch = THREE.MathUtils.clamp(pitch + dy * k, -1.45, 1.45);
+  }
 
   function enter(at, spot, main = false) {
     spot ??= findSpot(at, false, false, main);
@@ -117,7 +121,7 @@ export function makeRide({ city, height, rough = () => false, land, collider: { 
     }
     spawn(spot); bike.show(true, behind); held.clear(); update(0);
   }
-  function flipView() { if (on) { behind = !behind; bike.show(true, behind); yaw = heading; pitch = behind ? -.08 : -.2; } }
+  function flipView() { if (on) { behind = !behind; rest = 0; bike.show(true, behind); yaw = heading; pitch = behind ? -.08 : -.2; } }
   function exit() {
     if (!on) return;
     bike.show(false); bike.lamp.intensity = 0; on = false; held.clear(); fingers.clear();
@@ -191,7 +195,8 @@ export function makeRide({ city, height, rough = () => false, land, collider: { 
     const turn = -s * THREE.MathUtils.clamp(speed / 3, -1, 1) * 1.7 / (1 + Math.abs(speed) / 9) * dt;
     heading += turn; if (!behind) yaw += turn;                             // from behind, the view swings round a moment later
     const looking = [...fingers.values()].some(f => !f.drives);
-    if (!looking) yaw += Math.atan2(Math.sin(heading - yaw), Math.cos(heading - yaw)) * (1 - Math.exp(-dt * Math.min(Math.abs(speed) / 4, 1) * (behind ? 3 : 1.5)));
+    if (!looking) rest = Math.max(rest - dt, 0);
+    if (!looking && !rest) yaw += Math.atan2(Math.sin(heading - yaw), Math.cos(heading - yaw)) * (1 - Math.exp(-dt * Math.min(Math.abs(speed) / 4, 1) * (behind ? 3 : 1.5)));
     lean += (-s * Math.min(Math.abs(speed) / 14, 1) * .38 - lean) * (1 - Math.exp(-dt * 6));
     bar += (-s * .5 / (1 + Math.abs(speed) / 7) - bar) * (1 - Math.exp(-dt * 9));
     vel.set(-Math.sin(heading) * speed, -Math.cos(heading) * speed);
@@ -224,12 +229,14 @@ export function makeRide({ city, height, rough = () => false, land, collider: { 
       camera.rotation.set(pitch, face, still ? 0 : lean * .5, 'YXZ');
       return;
     }
-    const sin = Math.sin(face), cos = Math.cos(face);
-    let away = built.wall(p.x, p.y + 1.5, p.z, sin, cos, 4.6)?.distance ?? 4.6;
-    for (let a = .5; a < away; a += .25) if (indoors(p.x + sin * (a + .3), p.z + cos * (a + .3))) away = a;
-    away = Math.max(away - .4, .8);
-    const x = p.x + sin * away, z = p.z + cos * away;
-    camera.position.set(x, Math.max(p.y + 1.75 - Math.sin(pitch) * away, height(x, z) + .3), z);
+    // on a ball round a point just above the rider, pulled in at once by walls and ground and let out again gently
+    const sin = Math.sin(face), cos = Math.cos(face), flat = Math.cos(pitch), rise = -Math.sin(pitch), top = p.y + 1.75;
+    let away = 4.2; const wall = built.wall(p.x, p.y + 1.5, p.z, sin, cos, away * flat + .4); if (wall) away = Math.min(away, (wall.distance - .4) / flat);
+    for (let a = .5; a < away * flat + .4; a += .1) if (indoors(p.x + sin * a, p.z + cos * a)) { away = Math.min(away, (a - .4) / flat); break; }
+    if (rise < 0) for (let a = .8; a < away; a += .1) if (top + rise * a < height(p.x + sin * flat * a, p.z + cos * flat * a) + .3) { away = a; break; }
+    away = Math.max(away, .8); reach = away < reach ? away : reach + (away - reach) * (1 - Math.exp(-dt * 5));
+    const x = p.x + sin * flat * reach, z = p.z + cos * flat * reach;
+    camera.position.set(x, Math.max(top + rise * reach, height(x, z) + .3), z);
     camera.rotation.set(pitch - .04, face, 0, 'YXZ');
   }
 

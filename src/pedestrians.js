@@ -10,7 +10,7 @@ import { makeProps } from './people-props.js';
 const { sin, cos, hypot, min, max, abs, floor, PI, atan2, exp } = Math, TAU = PI * 2;
 // hour, how many are out, and how many bathe
 const DAY = [[0, .07, 0], [4, .1, 0], [5, .75, .5], [6, 1, 1], [8, .9, 1], [10, .6, .7], [12, .3, .25], [14, .36, .3], [16, .9, 1], [17.5, 1, 1], [19, 1, .06], [21, .85, 0], [22.5, .35, 0], [24, .07, 0]];
-const BODIES = ['tee', 'shirt', 'dobo', 'dress', 'aodai', 'jacket', 'trunks', 'swim', 'bikini'], FAR = { tee: 'tee', shirt: 'shirt', jacket: 'shirt', dobo: 'dobo', aodai: 'dobo', dress: 'dress', swim: 'dress', trunks: 'trunks', bikini: 'bikini' };
+const BODIES = ['tee', 'shirt', 'dobo', 'dress', 'aodai', 'trunks', 'swim', 'bikini'], FAR = { tee: 'tee', shirt: 'shirt', dobo: 'dobo', aodai: 'dobo', dress: 'dress', swim: 'dress', trunks: 'trunks', bikini: 'bikini' };
 
 // People on foot. Everybody within reach of the camera is a small record moved here; bodies are posed on the graphics card.
 // A generator: the bodies are built one after another.

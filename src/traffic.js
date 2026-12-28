@@ -69,7 +69,7 @@ export function* makeTraffic(ctx, { skip, signals }) {
       const r = Math.random(), seed = serial * 7.77;
       let v;
       if (car) { const k = e.beach && r < .07 ? 'cart' : e.beach && e.rank > 3 && r < .085 ? 'cyclo' : r < .19 ? 'taxi' : r < .24 ? 'taxi7' : r < .4 ? 'sedan' : r < .62 ? 'suv' : r < .74 ? 'mpv' : r < .82 ? 'hatch' : r < .93 ? 'van' : r < .97 ? 'truck' : e.rank > 3 ? 'bus' : 'truck'; v = dressCar(k, seed, false); }
-      else v = dressBike(seed, false, .02);
+      else v = dressBike(seed, false);
       const [L, W] = SIZE[v.kind], slow = v.kind === 'cyclo' ? 2.4 : v.kind === 'cart' ? 6 : 0;
       Object.assign(v, { id: serial++, L: L / 2, W: W / 2, lane: l, next: null, turn: 0, s: s - i * (2.2 + Math.random() * 2), lat: 0, want: 0, pref: 0, taste: Math.random(), side: 0, vlat: 0, a: 0, stuck: 0, brake: 0, wheel: Math.random() * 6, age: first ? 1 : 0, lean: 0, yaw: 0, by: null, skip: null, gone: 0, pass: 0, hold: 0, steer: 0, link: false, len: 0, u: 0,
         x: 0, y: 0, z: 0, hx: 0, hz: -1, slope: 0, rank: e.rank, wide: v.kind === 'bus', shore: slow > 0, radius: v.car ? v.kind === 'bus' ? .46 : .32 : .255, p: new Float32Array(9),

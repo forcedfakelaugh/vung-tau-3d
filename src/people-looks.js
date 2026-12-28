@@ -1,5 +1,5 @@
 // Who somebody is: wardrobe, colours, prints, build. Clothing was matched in general to press photographs of the city:
-// loose T-shirts and shorts, dark trousers, matching patterned sets, sun jackets with masks, rented blue sets on the beach.
+// loose T-shirts and shorts, dark trousers, matching patterned sets, light shirts and masks against the sun, never a jacket, rented blue sets on the beach.
 import { OPT, TOOL } from './people-body.js';
 
 export const hash = (n, k = 0) => { const v = Math.sin(n * 12.9898 + k * 78.233 + 1.7) * 43758.5453; return v - Math.floor(v); };
@@ -9,7 +9,7 @@ export const tool = n => 2 ** TOOL[n];
 const SKIN = list('d9a883 cf9b75 c48e68 b98260 a87251 e2b793 96633f'), HAIR = list('17120f 1c1512 241812 120e0d 33211a 4a2e20'), GREY = list('8d8984 a8a49e 6a6662 c2beb8');
 const PLAIN = list('ece9e2 ece9e2 1e2024 1e2024 2a3550 7d8a94 b8443c d9cbb0 4f7a5c e0a13a 5d8fb5 c98a9c 6b4a3a 35616b 8f3340 e7d9d2 44505c');
 const SHIRTS = list('eef0f0 eef0f0 dfe8f0 b9d0e4 c9d4dc 2c3a55 e9dfd0 7fa3bd 3a3f46'), PANTS = list('22262e 2b303a 3a3a3c 4a4338 1d2a44 5b5245'), DENIM = list('2f4763 47668a 1f2c40 6d8aa6'), SHORTS = list('22262e 4a5058 6a6048 8c7a5a 2a3a58 1e1e20 97938a');
-const BRIGHT = list('b23a6b 7a3f8f 2f7f8c c4543f 3b5fa3 4f8a57 d08a9e 8a2f3d 1f5a5e c9a04a 5a4a8a'), SOFT = list('f2e8dc f0d5dc fbe9b8 e2ecf4 ffffff f4c9b0 d8ead8'), AODAI = list('f1f0ec f1f0ec c23a3f 6c86c8 d7859c e0b84c 7a4c9c 2f8f8a'), JACKET = list('d58aa2 8fa9c4 7c8f7c b7a6c9 5a6472 c7b8a2 44689a e2dcd2'), BAGS = list('1f2126 7a4a2c b23a3a e0d6c4 2f4f7f c98a4a d4582f f0c23c'), CAPS = list('1d1f24 ece8e0 a8322e 2c3f66 d9772b');
+const BRIGHT = list('b23a6b 7a3f8f 2f7f8c c4543f 3b5fa3 4f8a57 d08a9e 8a2f3d 1f5a5e c9a04a 5a4a8a'), SOFT = list('f2e8dc f0d5dc fbe9b8 e2ecf4 ffffff f4c9b0 d8ead8'), AODAI = list('f1f0ec f1f0ec c23a3f 6c86c8 d7859c e0b84c 7a4c9c 2f8f8a'), PASTEL = list('d58aa2 8fa9c4 7c8f7c b7a6c9 5a6472 c7b8a2 44689a e2dcd2'), BAGS = list('1f2126 7a4a2c b23a3a e0d6c4 2f4f7f c98a4a d4582f f0c23c'), CAPS = list('1d1f24 ece8e0 a8322e 2c3f66 d9772b');
 const TRUNK = list('16181c 1b2238 23303f 7a2020 1f4a5a 2b2b30'), SUIT = list('1a1c22 27345c 8f2f4a 2b6a78 5a3f7a'), BIKINI = list('1a1c22 27345c a8322e f0ede6 e0b030 2b7a80 d8705a'), RING = list('f0c828 e85a8a 3a9ad8 f07830 52b86a');
 
 // kinds: man, woman, boy, girl, grandpa, grandma, pupil, seller, office, jogger, bather
@@ -44,18 +44,17 @@ export function dress(p, kind, seed) {
   } else if (fem) {
     if (small) { body = q < .45 ? 'dress' : 'tee'; top = pick(body === 'dress' ? BRIGHT : PLAIN, r(10)); a = body === 'dress' ? [3, 4, 0][r(15) * 3 | 0] : r(15) < .5 ? 7 : 1; hair('tail', 'bob'); }
     else if (q < .2) { body = 'dress'; top = r(17) < .5 ? pick(PLAIN, r(10)) : pick(BRIGHT, r(10)); a = [0, 3, 6, 4, 1][r(15) * 5 | 0]; hair('long', 'bob', 'tail'); if (r(16) < .5) opt += bit('tote'); }
-    else if (q < .37) { body = 'jacket'; top = pick(JACKET, r(10)); bot = r(17) < .6 ? pick(DENIM, r(12)) : pick(PANTS, r(12)); b = r(17) < .6 ? 8 : 0; a = r(15) < .3 ? 4 : 0; hair('tail', 'long'); if (r(16) < .65) opt += bit('mask'); if (r(18) < .35) opt += bit('nonla'); }
+    else if (q < .37) { body = 'shirt'; top = pick(PASTEL, r(10)); bot = r(17) < .6 ? pick(DENIM, r(12)) : pick(PANTS, r(12)); b = r(17) < .6 ? 8 : 0; a = r(15) < .3 ? 5 : 0; hair('tail', 'bob'); if (r(16) < .65) opt += bit('mask'); if (r(18) < .35) opt += bit('nonla'); }
     else if (q < .55) { body = 'dobo'; top = bot = pick(BRIGHT, r(10)); a = b = [3, 6, 4, 2][r(15) * 4 | 0]; hair('tail', 'bun'); if (r(16) < .35) opt += bit('sack'); }
     else if (q < .585) { body = 'aodai'; top = pick(AODAI, r(10)); a = r(15) < .4 ? 6 : 0; hair('long', 'bun'); if (r(16) < .35) opt += bit('nonla'); }
     else if (q < .74) { body = 'shirt'; top = pick(SHIRTS, r(10)); bot = r(17) < .5 ? pick(DENIM, r(12)) : pick(PANTS, r(12)); b = r(17) < .5 ? 8 : 0; a = r(15) < .3 ? 5 : 0; hair('tail', 'bob'); }
     else { a = [0, 0, 7, 1][r(15) * 4 | 0]; hair('tail', 'bob'); if (r(16) < .35) opt += bit('tote'); }
   } else {
-    if (q < .26 && !small) { body = 'shirt'; top = pick(SHIRTS, r(10)); bot = r(17) < .5 ? pick(DENIM, r(12)) : pick(PANTS, r(12)); b = r(17) < .5 ? 8 : 0; a = [0, 0, 2, 5][r(15) * 4 | 0]; if (r(18) < .2) opt += bit('glasses'); }
-    else if (q < .33 && !small) { body = 'jacket'; top = pick(PANTS, r(10)); bot = pick(DENIM, r(12)); b = 8; }
+    if (q < .33 && !small) { body = 'shirt'; top = pick(SHIRTS, r(10)); bot = r(17) < .5 ? pick(DENIM, r(12)) : pick(PANTS, r(12)); b = r(17) < .5 ? 8 : 0; a = [0, 0, 2, 5][r(15) * 4 | 0]; if (r(18) < .2) opt += bit('glasses'); }
     else { a = [0, 0, 7, 7, 1, 2][r(15) * 6 | 0]; if (r(16) < .12) opt += bit('pack'); }
     hair('short'); if (r(19) < .18) { opt += bit('cap'); acc = pick(CAPS, r(13)); }
   }
-  if (body !== 'dobo' && body !== 'aodai' && body !== 'jacket' && kind !== 'bather' && small && r(20) < .15) { opt += bit('cap'); acc = pick(CAPS, r(13)); }
+  if (body !== 'dobo' && body !== 'aodai' && kind !== 'bather' && small && r(20) < .15) { opt += bit('cap'); acc = pick(CAPS, r(13)); }
   p.body = body; p.opt = opt; p.c0 = top; p.c1 = pr; p.c2 = bot; p.c3 = acc; p.print = a + b * 16 + face * 256; p.tool = 0;
   return p;
 }

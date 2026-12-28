@@ -148,13 +148,13 @@ const SK = S.skin, HAIR = { c: '#171310', r: .6, m: 0 }, cloth = (k, r = .88) =>
 const lerp3 = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f), add3 = (a, b) => a.map((v, i) => v + b[i]);
 const folds = (a, f = 34) => (x, y, z) => a * (Math.sin(x * f + y * f * 1.7 + 3 * Math.sin(z * 19)) * Math.sin(y * f * 1.3 - z * f * .8) );
 
-// J: joints { hip, neck, head, elbow, wrist, knee, ankle } for the right side, mirrored; o: { jacket, mask, helmet, nonla, hair, skirt, shorts, scale }
+// J: joints { hip, neck, head, elbow, wrist, knee, ankle } for the right side, mirrored; o: { mask, helmet, nonla, hair, skirt, shorts, scale }
 export function person(k, J, o = {}) {
   const z = o.scale ?? 1, h = (k.near ? .028 : .062) * (o.fine ?? 1), M = p => [-p[0], p[1], p[2]], sides = [J, J.left ?? { elbow: M(J.elbow), wrist: M(J.wrist), knee: M(J.knee), ankle: M(J.ankle) }], R = v => v * z;
-  const hip = J.hip, neck = J.neck, head = J.head, up = lerp3(hip, neck, .84), pad = o.jacket ? .012 : .004, sh = s => add3(up, [s * R(.165), 0, 0]), sg = i => i ? -1 : 1;
-  const fat = o.fat ?? 1, sleeve = o.jacket ? 1 : .42, belly = lerp3(hip, neck, .33);
+  const hip = J.hip, neck = J.neck, head = J.head, up = lerp3(hip, neck, .84), pad = .004, sh = s => add3(up, [s * R(.165), 0, 0]), sg = i => i ? -1 : 1;
+  const fat = o.fat ?? 1, belly = lerp3(hip, neck, .33);
   if (o.top !== false) net(k, soft([cone(add3(hip, [0, R(.03), 0]), lerp3(hip, neck, .7), R(.125 * fat + pad), R(.135 + pad), [.82, 1, 1.12]), blob(add3(up, [0, -R(.02), 0]), [R(.19), R(.09), R(.105)]), blob(belly, [R(.15 * fat), R(.13), R(.115 * fat)]), cone(lerp3(up, neck, .4), lerp3(up, neck, .85), R(.07), R(.055)),
-    ...sides.flatMap((a, i) => { const S0 = sh(sg(i)); if (o.arms === false) return [blob(S0, [R(.075), R(.075), R(.075)])]; return sleeve === 1 ? [cone(S0, a.elbow, R(.066 + pad), R(.052 + pad)), cone(a.elbow, a.wrist, R(.052 + pad), R(.036 + pad))] : [cone(S0, lerp3(S0, a.elbow, .72), R(.066), R(.062))]; })], R(.055), { bump: k.near ? folds(.0019 * z, 27) : null }), h, cloth(1));
+    ...sides.flatMap((a, i) => { const S0 = sh(sg(i)); if (o.arms === false) return [blob(S0, [R(.075), R(.075), R(.075)])]; return [cone(S0, lerp3(S0, a.elbow, .72), R(.066), R(.062))]; })], R(.055), { bump: k.near ? folds(.0019 * z, 27) : null }), h, cloth(1));
   const bare = o.shorts ? .55 : .93;                     // trousers or shorts
   if (o.legs !== false) net(k, soft([blob(hip, [R(.165 * fat), R(.1), R(.14)]), ...sides.flatMap((a, i) => { const H0 = add3(hip, [sg(i) * R(.085), -R(.01), -R(.02)]); return [cone(H0, a.knee, R(.085), R(.062)), ...o.shorts ? [] : [cone(a.knee, lerp3(a.knee, a.ankle, bare), R(.062), R(.052))]]; }),
     ...o.skirt ? [cone(add3(hip, [0, -.02, -.1]), lerp3(sides[0].knee, sides[1].knee, .5), R(.12), R(.13), [.75, 1, 1]), cone(lerp3(sides[0].knee, sides[1].knee, .5), lerp3(sides[0].ankle, sides[1].ankle, .5), R(.13), R(.1), [.7, 1, 1])] : []], R(.04), { bump: k.near ? folds(.002 * z, 22) : null }), h, o.skirt ? cloth(1) : cloth(2));
@@ -163,14 +163,14 @@ export function person(k, J, o = {}) {
   const H = (x, y, w) => [head[0] + R(x), head[1] + R(y), head[2] + R(w)];
   if (o.top !== false) net(k, soft([blob(H(0, .02, .012), [R(.076), R(.092), R(.092)]), blob(H(0, -.035, -.022), [R(.058), R(.07), R(.068)]), blob(H(0, -.01, -.092), [R(.013), R(.02), R(.016)]), ...[1, -1].map(s => blob(H(s * .077, -.008, .012), [R(.012), R(.026), R(.017)])), cone(neck, H(0, -.05, .015), R(.05), R(.045))], R(.025)), h * (k.near ? .56 : .72), skin);
   for (const [i, a] of sides.entries()) {
-    const S0 = sh(sg(i)), glove = o.jacket ? cloth(1) : skin;
-    if (!o.jacket && o.arms !== false) net(k, soft([cone(lerp3(S0, a.elbow, .6), a.elbow, R(.045), R(.04)), cone(a.elbow, a.wrist, R(.042), R(.028))], R(.02)), h, skin);
+    const S0 = sh(sg(i));
+    if (o.arms !== false) net(k, soft([cone(lerp3(S0, a.elbow, .6), a.elbow, R(.045), R(.04)), cone(a.elbow, a.wrist, R(.042), R(.028))], R(.02)), h, skin);
     if (o.shorts) net(k, soft([cone(lerp3(hip, a.knee, .6), a.knee, R(.06), R(.052)), cone(a.knee, a.ankle, R(.054), R(.035))], R(.02)), h, skin);
     // hand closed round a grip, or resting
     if (o.arms !== false) {
     const w = a.wrist, d = o.grip ? [sg(i) * .012, -.006, -.05] : [0, -.03, -.05], p = add3(w, d.map(v => v * z));
-    k.sweep([[...w, R(.024), R(.022)], [...lerp3(w, p, .7), R(.036), R(.02)], [...p, R(.038), R(.02)]], glove, { ring: 8, steps: 2 });
-    if (k.near) for (let f = 0; f < 4; f++) { const x = p[0] + sg(i) * (f - 1.5) * R(.019); k.sweep([[x, p[1] + .004, p[2] - .008, .0095, .0095], [x, p[1] - .004, p[2] - R(.032), .009, .009], [x, p[1] - R(.034), p[2] - R(.024), .008, .008]], glove, { ring: 6, steps: 2 }); }
+    k.sweep([[...w, R(.024), R(.022)], [...lerp3(w, p, .7), R(.036), R(.02)], [...p, R(.038), R(.02)]], skin, { ring: 8, steps: 2 });
+    if (k.near) for (let f = 0; f < 4; f++) { const x = p[0] + sg(i) * (f - 1.5) * R(.019); k.sweep([[x, p[1] + .004, p[2] - .008, .0095, .0095], [x, p[1] - .004, p[2] - R(.032), .009, .009], [x, p[1] - R(.034), p[2] - R(.024), .008, .008]], skin, { ring: 6, steps: 2 }); }
     }
     if (o.legs === false) continue;
     // foot: sandal or shoe
@@ -191,7 +191,6 @@ export function person(k, J, o = {}) {
   if (o.nonla) k.geo(cone3(R(.215), R(.15)), { c: '#e2d3a2', r: .85, m: 0 }, at4(H(0, .115, .01)));
   if (o.mask) net(k, soft([blob(H(0, -.048, -.035), [R(.066), R(.062), R(.07)]), blob(H(0, -.03, -.08), [R(.026), R(.036), R(.026)])], R(.02)), h * .72, { c: o.mask, r: .9, m: 0 });
   if (o.shades && k.near) for (const s of [1, -1]) k.ball(R(.024), H(s * .032, .008, -.082), S.gloss, [1.15, .8, .4]);
-  if (o.jacket && !o.nohood) k.sweep([[...H(-.07, -.1, .05), R(.02), R(.03)], [...H(0, -.09, .1), R(.035), R(.05)], [...H(.07, -.1, .05), R(.02), R(.03)]], cloth(1), { ring: 9, steps: 3, side: [0, 0, 1] });
   return k;
 }
 import { ConeGeometry, Matrix4 } from 'three';
@@ -201,14 +200,9 @@ const DRIVE = { hip: [0, .87, .14], neck: [0, 1.37, .02], head: [0, 1.52, -.02],
 const BACK = { hip: [0, .91, .5], neck: [0, 1.42, .43], head: [0, 1.57, .39], elbow: [.25, 1.12, .38], wrist: [.17, 1, .22], knee: [.25, .83, .1], ankle: [.21, .42, .2] };
 const RIDERS = {
   tee: k => person(k, DRIVE, { helmet: 1, grip: 1, sandal: 1, fat: 1.08 }),
-  sun: k => person(k, DRIVE, { helmet: 1, grip: 1, jacket: 1, mask: '#d9c6cf', shades: 1, long: 1, scale: .96, tone: '#c99a74' }),
+  lady: k => person(k, DRIVE, { helmet: 1, grip: 1, mask: '#d9c6cf', shades: 1, long: 1, scale: .96, tone: '#c99a74' }),
   shorts: k => person(k, DRIVE, { helmet: 1, grip: 1, shorts: 1, sandal: 1, shades: 1 }),
-  poncho: k => {                                         // raincoat over rider and handlebar
-    person(k, DRIVE, { helmet: 1, grip: 1, jacket: 1, nohood: 1 });
-    const pleat = (x, y, z) => .011 * Math.min(Math.max(1.3 - y, 0) * 2.2, 1) * Math.sin(Math.atan2(x, z) * 13 + y * 5);
-    return net(k, soft([cone([0, 1.36, .03], [0, 1.0, .0], .13, .25, [.8, 1, .95]), cone([.12, 1.32, 0], [.29, 1.03, -.36], .085, .075), cone([-.12, 1.32, 0], [-.29, 1.03, -.36], .085, .075), cone([0, 1.05, -.1], [0, .97, -.36], .2, .1, [.6, 1, 1]), cone([0, .98, .1], [0, .66, .22], .26, .33, [.85, 1, .8]), cone([.1, .98, -.15], [.17, .68, -.32], .17, .12), cone([-.1, .98, -.15], [-.17, .68, -.32], .17, .12)], .16, { bump: pleat, cut: (x, y) => .55 + .02 * Math.sin(x * 21) - y }), k.near ? .032 : .07, { c: '#ffffff', k: 1, r: .4, m: 0 });
-  },
-  pillion: k => person(k, BACK, { helmet: 1, long: 1, jacket: 1, mask: '#a9bfcc', scale: .95, tone: '#c99a74' }),
+  pillion: k => person(k, BACK, { helmet: 1, long: 1, mask: '#a9bfcc', scale: .95, tone: '#c99a74' }),
   mate: k => person(k, BACK, { helmet: 1, fat: 1.05 }),
   child: k => person(k, { hip: [0, .84, -.16], neck: [0, 1.13, -.2], head: [0, 1.235, -.22], elbow: [.15, .98, -.27], wrist: [.12, 1.03, -.36], knee: [.09, .8, -.33], ankle: [.08, .56, -.31] }, { helmet: 1, scale: .68, shorts: 1, sandal: 1, fine: .8 }),
   box: k => {                                            // delivery box on the rack

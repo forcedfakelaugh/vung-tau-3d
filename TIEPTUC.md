@@ -19,6 +19,8 @@ Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commi
 - 28/12/2026: xe đẩy bị cấm ở vỉa hè (chủ dự án nói), nên tủ kính, xe đẩy chỉ đứng sát cửa quán ăn, tỉ lệ 24 % đếm từ khoảng 58 mặt tiền (`CART` trong `src/pavement-sample.js`; trước là 62 %). Bỏ hẳn xe bánh mì, bánh khọt, cà phê, dừa trên vỉa hè, quảng trường và đường dạo biển (`src/people-places.js`); trên bãi cát còn giữ.
 - 28/12/2026: cổng Hòn Bà dựng lại theo ảnh: mái thẳng, tên thật, câu đối, phượng chầu mặt trời; bỏ lồng đèn và nhà trắng phía sau (`src/honba.js`). Đoán: dấu của vài chữ trong câu đối, chữ cuối "THÀNH", kích thước.
 - 28/12/2026: tường rào, cổng xếp do máy đoán lọt ra lòng đường (chủ dự án thấy ở góc Kim Minh): `clearRoads` trong `scripts/open_yards.mjs` gỡ 137 đoạn nằm trong hoặc cách mép đường dưới 0,6 m; tường chép từ ảnh giữ nguyên.
+- 28/12/2026: không ai mặc áo mưa hay áo khoác (chủ dự án nói): người lái chính mặc áo thun, tay trần, bỏ găng da; xe trên đường và người đi bộ mặc áo ngắn tay, khẩu trang vẫn giữ (`src/vehicles-bikes.js`, `src/people-looks.js`, `src/bike.js`).
+- 28/12/2026: góc nhìn từ sau xe (`src/ride.js`): kéo chuột thì máy quay vòng quanh xe, kéo phải nhìn sang phải, kéo xuống nhìn từ cao hơn; thả tay 1,6 giây mới về sau xe. Góc nhìn từ mắt giữ như cũ. Chưa thử trên điện thoại thật.
 
 ## Phạm Hồng Thái: còn lại sau vòng một
 Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.

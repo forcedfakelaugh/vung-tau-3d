@@ -309,9 +309,6 @@ function gown(b, { hem = .42, flare = .2, mat = MAT.top }) { // the skirt of a d
   const T = f => [[hem, flare, flare * .92, flare * .92], [hem + .03, flare * .985, flare * .9, flare * .9], [lerp(hem, .84, .5), lerp(flare, .18, .5) + .008, lerp(flare, .13, .5) + .008, lerp(flare, .14, .5) + .008], [.84, .182, .118, .135], [.93, .168, .112, .122], [1.03, .149 - f * .003, .107, .098]];
   b.loft({ man: T(0), fem: T(1), seg: 30, rows: 14, mat, bones: skirt(.68, .9), fold: (t, v, y) => .016 * sin(t * 9 + sin(t * 2)) * smooth(.9, hem, y) + .004 * noise(t * 2, y * 8), ao: p => lerp(.82, 1, smooth(hem, hem + .1, p[1])) });
 }
-function hood(b) {                                       // the sun jacket's hood, pushed back
-  b.loft({ man: [[1.355, .1, .03, .09], [1.375, .105, .03, .105], [1.40, .095, .04, .1], [1.425, .078, .045, .08], [1.43, .068, .045, .066]], cz: -.012, seg: 18, rows: 6, mat: MAT.top, bones: () => [B.chest], ao: () => .9 });
-}
 function mask(b) {
   b.sheet({ wrap: false, nu: b.q.fine ? 14 : 5, nv: b.q.fine ? 7 : 2, mat: MAT.white, opt: OPT.mask, bones: onHead, out: p => [p[0], 0, p[2]], ao: (p, u, v) => .88 + .12 * sin(v * 9),
     at: (u, v, f) => { const t = (u * 2 - 1) * 1.28, y = lerp(.012 + .03 * smooth(.7, 1.28, abs(t)), .096 - .012 * smooth(.2, 1.2, abs(t)), v), p = skull(t, y, f), l = hypot(p[0], p[2]); return [p[0] * (1 + .005 / l), CHIN + y, p[2] * (1 + .005 / l) + .004 * cos(t) + .004 * gauss(t, .5)]; } });
@@ -344,7 +341,7 @@ function scarf(b) {                                      // the red scarf of pri
 // ------------------------------------------------------------ the wardrobe
 export const KINDS = {
   tee(b) { shirt(b, { hem: .79, wide: .004 }); arms(b, { sleeve: .185, cuff: .062, loose: .004 }); trousers(b, { hem: .49, cuff: .088, under: true }); bareLegs(b, .5); shoes(b, 'sandal'); pack(b); tote(b); sack(b); },
-  shirt(b) { shirt(b, { tucked: true, collar: true, placket: true, wide: .003 }); arms(b, { sleeve: .2, cuff: .058, loose: .006 }); trousers(b, {}); shoes(b, 'shoe'); b.loft({ man: [[.965, .165, .112, .111], [.968, .168, .115, .113], [.994, .167, .113, .111], [.997, .16, .108, .106]], fem: [[.965, .156, .107, .104], [.968, .159, .11, .106], [.994, .157, .108, .104], [.997, .15, .102, .1]], seg: 24, rows: 3, mat: MAT.dark, bones: trunk }); pack(b); scarf(b); glasses(b); },
+  shirt(b) { shirt(b, { tucked: true, collar: true, placket: true, wide: .003 }); arms(b, { sleeve: .2, cuff: .058, loose: .006 }); trousers(b, {}); shoes(b, 'shoe'); b.loft({ man: [[.965, .165, .112, .111], [.968, .168, .115, .113], [.994, .167, .113, .111], [.997, .16, .108, .106]], fem: [[.965, .156, .107, .104], [.968, .159, .11, .106], [.994, .157, .108, .104], [.997, .15, .102, .1]], seg: 24, rows: 3, mat: MAT.dark, bones: trunk }); pack(b); scarf(b); glasses(b); mask(b); },
   dobo(b) { shirt(b, { hem: .74, wide: .013, folds: 1.5, collar: false }); arms(b, { sleeve: .25, cuff: .069, loose: .008 }); trousers(b, { hem: .1, cuff: .084, wide: .022, under: true }); bareLegs(b, .05); shoes(b, 'sandal'); sack(b); },
   dress(b) { shirt(b, { tucked: true, folds: .6 }); gown(b, {}); arms(b, { sleeve: .12, cuff: .06, loose: .004 }); bareLegs(b, .78); shoes(b, 'sandal'); tote(b); glasses(b); },
   aodai(b) {
@@ -355,7 +352,6 @@ export const KINDS = {
       bones: p => { const k = smooth(.72, .93, p[1]); return [B.hip, f > 0 ? B.front : B.back, k]; },
       at: (u, v) => { const y = lerp(.99, .2, v), t = (u - .5) * PI * .98, w = lerp(.158, .19, smooth(0, .3, v)) + v * .015, d = (f > 0 ? .118 : .125) + .03 * smooth(0, .2, v) + .03 * v + .012 * sin(u * 14) * v; return [sin(t) * w, y, f * (cos(t) ** .7 || 0) * d]; } });
   },
-  jacket(b) { shirt(b, { hem: .77, wide: .014, folds: 1.7 }); arms(b, { sleeve: .5, cuff: .04, loose: .001 }); hood(b); trousers(b, { cuff: .058, wide: -.004, under: true }); shoes(b, 'shoe'); mask(b); pack(b); tote(b); },
   trunks(b) {
     b.loft({ man: TEE_M.map(([y, ...r]) => [y, ...r.map((v, i) => v * [.955, .93, .95][i] * (y < 1.03 ? .84 : 1))]).slice(1), seg: 24, rows: 18, mat: MAT.skin, bones: trunk, ao: p => lerp(1, .75, smooth(.14, .19, abs(p[0]))) * (1 - .12 * gauss(p[0], .008) * smooth(1.32, 1.2, p[1])) });
     arms(b, {}); trousers(b, { hem: .54, cuff: .094 }); bareLegs(b, .54); shoes(b, 'bare');
@@ -372,7 +368,7 @@ export const KINDS = {
     arms(b, {}); bareLegs(b, .8); shoes(b, 'bare');
   },
 };
-const HAIR = { tee: ['short', 'bob', 'tail'], shirt: ['short', 'bob', 'tail'], dobo: ['short', 'bun', 'tail'], dress: ['long', 'bob', 'tail'], aodai: ['long', 'bun'], jacket: ['short', 'tail', 'long'], trunks: ['short'], swim: ['tail', 'bun', 'bob'], bikini: ['long', 'tail', 'bun', 'bob'] };
+const HAIR = { tee: ['short', 'bob', 'tail'], shirt: ['short', 'bob', 'tail'], dobo: ['short', 'bun', 'tail'], dress: ['long', 'bob', 'tail'], aodai: ['long', 'bun'], trunks: ['short'], swim: ['tail', 'bun', 'bob'], bikini: ['long', 'tail', 'bun', 'bob'] };
 export function makeBody(kind, level) {
   const b = new Body(LEVELS[level]);
   KINDS[kind](b); head(b); HAIR[kind].forEach(h => hair(b, h)); nonla(b); cap(b); phone(b);

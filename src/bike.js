@@ -6,7 +6,7 @@ import { bike, wheel, fender, person } from './vehicles-bikes.js';
 // The player's scooter and rider. Forward is -z, origin on the ground under the rider's head.
 // `front` turns with the handlebar. The rider's head and chest are only drawn from outside, but always cast their shadow.
 const PIVOT = -.66, SHIFT = -.22, GRIP = [.335, 1.0, -.63], WRIST = [.004, .03, .088], UPPER = .3, FORE = .27;
-const RED = '#a3231c', JACKET = '#33475a', LEATHER = '#4a2f20', V = () => new THREE.Vector3();
+const RED = '#a3231c', SHIRT = '#33475a', V = () => new THREE.Vector3();
 
 // Kit geometry carries its own colour, roughness and metalness; `grain` lays a CC0 normal map over it from three sides.
 function skin(env, grain, scale = 8, depth = 1) {
@@ -36,30 +36,21 @@ function mirror(k, a = 0, b = 0) {
 }
 const tintAll = (g, paint) => { const c = new THREE.Color(), a = g.attributes; for (let i = 0; i < a.position.count; i++) if (a.aMat.getX(i) === 1) { c.set(paint); a.color.setXYZ(i, c.r, c.g, c.b); } return g; };
 
-// Right hand in a riding glove, closed round the grip. Grip axis is x; index finger on the inner side.
-function glove(k) {
+// Right hand, bare, closed round the grip. Grip axis is x; index finger on the inner side.
+function hand(k) {
   const [gx, gy, gz] = GRIP, at = (x, y, z) => [gx + x, gy + y, gz + z], W = at(...WRIST), parts = [], F = [[-.034, .0112, 0], [-.012, .0118, .003], [.0105, .0114, .001], [.031, .0102, -.005]];
   for (const [x, r, d] of F) {
     const mcp = at(x * .95, .037 + d * .5, .006 - d), pip = at(x, .021, -.034 - d), dip = at(x, -.012, -.037 - d * .6), tip = at(x * .98, -.031, -.012);
     parts.push(cone(mcp, pip, r * 1.2, r * 1.08), cone(pip, dip, r * 1.08, r), cone(dip, tip, r, r * .92), blob([mcp[0], mcp[1] + .004, mcp[2]], [r * 1.12, r * .95, r * 1.25]));
   }
-  const hand = [...F.map(([x], i) => cone(at(x * .62, .03, .064), at(x * .92, .032, .012), .0185, .0165)), cone(at(-.004, .026, .058), W, .027, .0275, [.86, 1.12, 1])];
+  const back = [...F.map(([x], i) => cone(at(x * .62, .03, .064), at(x * .92, .032, .012), .0185, .0165)), cone(at(-.004, .026, .058), W, .027, .0275, [.86, 1.12, 1]), cone(W, at(WRIST[0] + .013, WRIST[1] - .014, WRIST[2] + .058), .0265, .0262)];
   const thumb = [cone(at(-.026, .018, .062), at(-.05, .006, .03), .0165, .0135), cone(at(-.05, .006, .03), at(-.054, -.012, -.002), .0135, .0118), cone(at(-.054, -.012, -.002), at(-.045, -.026, -.02), .0115, .0105)];
-  const fingers = soft(parts, .0045), palm = soft(hand, .02), th = soft(thumb, .008), all = soft([{ d: fingers.f, lo: fingers.lo, hi: fingers.hi }, { d: palm.f, lo: palm.lo, hi: palm.hi }, { d: th.f, lo: th.lo, hi: th.hi }], .013);
+  const fingers = soft(parts, .0045), palm = soft(back, .02), th = soft(thumb, .008), all = soft([{ d: fingers.f, lo: fingers.lo, hi: fingers.hi }, { d: palm.f, lo: palm.lo, hi: palm.hi }, { d: th.f, lo: th.lo, hi: th.hi }], .013);
   const crease = (x, y, z) => { const X = x - gx, Y = y - gy, Z = z - gz; let b = 0;
-    if (Y > .02) { for (const c of [.03, .0385, .047]) b += .0007 * Math.exp(-(((Z - c - X * .12) / .0016) ** 2)) * (Math.abs(X) < .03 ? 1 : 0); for (const [f] of F) b += .0009 * Math.exp(-(((X - f * (Z > 0 ? .8 : 1)) / .0014) ** 2)) * (Z > .012 && Z < .056 ? 0 : 0); }   // stitched seams over the back
     b += .0012 * Math.exp(-(((Z + .016) / .0028) ** 2)) * (Y > 0 ? 1 : 0) + .0012 * Math.exp(-(((Y - .004) / .0026) ** 2)) * (Z < -.03 ? 1 : 0);      // folds at the finger joints
     return b + .00035 * Math.sin(X * 310 + Z * 170) * Math.sin(Z * 260 - Y * 200);
   };
-  const c0 = { c: LEATHER, r: .56, m: 0 }, c1 = { c: '#33201a', r: .62, m: 0 }, c2 = { c: '#7a5a3c', r: .7, m: 0 };
-  net(k, { ...all, f: (x, y, z) => all.f(x, y, z) + crease(x, y, z) }, .0034, (x, y, z) => {
-    const X = x - gx, Y = y - gy, Z = z - gz; if (Y > .022 && Math.abs(X) < .034) for (const c of [.03, .0385, .047]) if (Math.abs(Z - c - X * .12) < .0017) return c2;
-    return Y < -.004 || Z < -.044 ? c1 : c0;
-  });
-  // knitted cuff with ribs, strap and button
-  const end = at(WRIST[0] + .012, WRIST[1] - .012, WRIST[2] + .05), rib = cone(W, end, .0315, .0335, [.88, 1.08, 1]);
-  net(k, { f: (x, y, z) => Math.max(rib.d(x, y, z) + .0013 * Math.cos(Math.atan2(y - W[1] + (z - W[2]) * .24, x - W[0]) * 34), W[2] - .012 - z, z - end[2] - .006), lo: rib.lo, hi: rib.hi }, .0034, { c: '#2b211c', r: .95, m: 0 });
-  k.sweep([[W[0] - .031, W[1] + .006, W[2] + .002, .008, .002], [W[0], W[1] + .0335, W[2] - .003, .008, .002], [W[0] + .034, W[1] + .004, W[2] + .002, .008, .002]], c1, { ring: 8, steps: 5, side: [0, 0, 1] }); k.ball(.0052, [W[0] + .01, W[1] + .034, W[2] - .002], { c: '#b08d4c', r: .3, m: .9 }, [1, .5, 1]);
+  net(k, { ...all, f: (x, y, z) => all.f(x, y, z) + crease(x, y, z) }, .0034, S.skin);
 }
 
 function cockpit(k) {                                    // bars, switches, levers, mirrors: the right half, mirrored, then the middle
@@ -97,27 +88,26 @@ const sleeveFolds = (L, w) => (x, y, z) => .0032 * Math.sin(y * 88 + Math.sin(Ma
 export function makeBike() {
   detail.k = [1, 1.3, 1.9][BORN.n];
   const g = new THREE.Group(), front = new THREE.Group(), body = new THREE.Group(); g.name = 'player'; g.userData.on = false;
-  const env = streetEnv(), hard = skin(env), leather = skin(env, 'leather_n.webp', 11, 1.5), cloth = skin(env, 'fabric_n.webp', 16, .9), mats = [hard, leather, cloth];
+  const env = streetEnv(), hard = skin(env), cloth = skin(env, 'fabric_n.webp', 16, .9), mats = [hard, cloth];
   const mesh = (k, m, to) => { const o = new THREE.Mesh(k.isBufferGeometry ? k : k.build(), m); o.castShadow = o.receiveShadow = true; to.add(o); return o; };
   const kit = f => { const k = new Kit(1); f(k); return k; }, held = new THREE.Group(); front.position.z = PIVOT; held.position.z = -PIVOT; front.add(held);
-  mesh(kit(cockpit), hard, held); mesh(kit(k => { glove(k); mirror(k); }), leather, held);
+  mesh(kit(cockpit), hard, held); mesh(kit(k => { hand(k); mirror(k); }), hard, held);
   const frame = mesh(tintAll(bike('city', 1, 'frame'), RED), hard, g); frame.position.z = SHIFT;
 
   const J = { hip: [0, .87, .14], neck: [0, 1.37, .02], head: [0, 1.52, -.02], elbow: [.27, 1.12, -.1], wrist: [.3, 1, -.3], knee: [.17, .8, -.3], ankle: [.15, .46, -.22] };
-  const dress = k => { const q = k.build(), a = q.attributes, c = new THREE.Color(); for (let i = 0; i < a.position.count; i++) { const s = a.aMat.getX(i); if (s) { c.set(s === 1 ? JACKET : s === 2 ? '#2a3648' : '#e9e6df'); a.color.setXYZ(i, c.r, c.g, c.b); } } return q; };
+  const dress = k => { const q = k.build(), a = q.attributes, c = new THREE.Color(); for (let i = 0; i < a.position.count; i++) { const s = a.aMat.getX(i); if (s) { c.set(s === 1 ? SHIRT : s === 2 ? '#2a3648' : '#e9e6df'); a.color.setXYZ(i, c.r, c.g, c.b); } } return q; };
   const legs = mesh(dress(kit(k => person(k, J, { top: false, arms: false, fine: .7, shoe: { c: '#e4e1da', r: .7, m: 0 } }))), cloth, g); legs.position.z = SHIFT;
   // an instanced mesh whose count is 0 for the eye and 1 for the shadow maps
-  const chest = new THREE.InstancedMesh(dress(kit(k => person(k, J, { legs: false, arms: false, jacket: 1, helmet: 1, fine: .7 }))), cloth, 1); chest.setMatrixAt(0, new THREE.Matrix4()); chest.castShadow = chest.receiveShadow = true; chest.frustumCulled = false; chest.position.z = SHIFT; body.add(chest);
+  const chest = new THREE.InstancedMesh(dress(kit(k => person(k, J, { legs: false, arms: false, helmet: 1, fine: .7 }))), cloth, 1); chest.setMatrixAt(0, new THREE.Matrix4()); chest.castShadow = chest.receiveShadow = true; chest.frustumCulled = false; chest.position.z = SHIFT; body.add(chest);
   let seen = 0; chest.count = 0; chest.onBeforeShadow = () => { chest.count = 1; }; chest.onAfterShadow = () => { chest.count = seen; };
 
-  // sleeves: y runs from shoulder to elbow and from elbow to wrist
-  const jacket = { c: JACKET, r: .86, m: 0 }, upper = kit(k => net(k, soft([cone([0, 0, 0], [0, UPPER, 0], .066, .053)], .01, { bump: sleeveFolds(UPPER, .27) }), .009, jacket)).build();
-  const fore = kit(k => {
-    net(k, soft([cone([0, 0, 0], [0, FORE - .045, 0], .053, .039)], .01, { bump: sleeveFolds(FORE, .03), cut: (x, y) => y - FORE + .035 }), .0062, jacket);
-    net(k, { f: (x, y, z) => Math.max(Math.hypot(x, z) - .0405 + .0012 * Math.cos(Math.atan2(z, x) * 30), Math.abs(y - FORE + .024) - .019), lo: [-.05, FORE - .06, -.05], hi: [.05, FORE + .01, .05] }, .0042, { c: '#26323f', r: .95, m: 0 });
-    net(k, soft([cone([0, FORE - .05, 0], [0, FORE + .012, 0], .029, .0265)], .01), .007, { c: '#c4906a', r: .6, m: 0 });
+  // arms: y runs from shoulder to elbow and from elbow to wrist; a short sleeve covers the upper half
+  const upper = kit(k => {
+    net(k, soft([cone([0, 0, 0], [0, UPPER * .62, 0], .066, .06)], .01, { bump: sleeveFolds(UPPER, .12), cut: (x, y) => y - UPPER * .62 }), .009, { c: SHIRT, r: .88, m: 0 });
+    net(k, soft([cone([0, UPPER * .45, 0], [0, UPPER, 0], .047, .04)], .01), .009, S.skin);
   }).build();
-  const arms = [-1, 1].map(() => [mesh(upper, cloth, g), mesh(fore, cloth, g)]);
+  const fore = kit(k => net(k, soft([cone([0, 0, 0], [0, FORE * .3, 0], .04, .0415), cone([0, FORE * .3, 0], [0, FORE, 0], .0415, .0262)], .02), .0075, S.skin)).build();
+  const arms = [-1, 1].map(() => [mesh(upper, hard, g), mesh(fore, hard, g)]);
 
   detail.k = 1;
   // mirror glass shows a street of its own; screen; number plate

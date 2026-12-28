@@ -37,7 +37,7 @@ export function* makeRoutes({ net: { lanes, at }, material, sim, share, clock, s
     yield;
     const g = make(), n = N[k], m = new THREE.InstancedMesh(g, mat, n), D = new Float32Array(n * EXTRA), A = new Float32Array(n * 4);
     for (let i = 0; i < n; i++) { if (i % 200 === 199) yield;
-      const u = place(i + k * 777), h = rnd(i * 3.3 + k * 51), v = kind === 'bike' ? dressBike(i * 9.7, false, 0) : dressCar(kind === 'sedan' && h < .5 ? 'taxi' : kind, i * 7.1, false);
+      const u = place(i + k * 777), h = rnd(i * 3.3 + k * 51), v = kind === 'bike' ? dressBike(i * 9.7, false) : dressCar(kind === 'sedan' && h < .5 ? 'taxi' : kind, i * 7.1, false);
       D.set(v.far, i * EXTRA); const lat = kind === 'bike' ? .4 + h * .55 : h < .5 ? .25 : .55, turn = rnd(i * 1.9 + k * 7);
       D[i * EXTRA + 9] = lat; D[i * EXTRA + 10] = turn; A.set([u.from, u.len, rnd(i * 5.1 + k) * u.len, (kind === 'bike' ? 7 : 7.5) + rnd(i * 2.3) * 3], i * 4); m.setMatrixAt(i, one);
       all.push([...A.subarray(i * 4, i * 4 + 4), lat, turn, kind === 'bike' ? 0 : 1]);
