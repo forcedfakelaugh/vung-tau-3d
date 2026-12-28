@@ -363,8 +363,16 @@ export const KINDS = {
   swim(b) {                                              // one-piece with short sleeves and a small skirt
     shirt(b, { tucked: true, wide: -.004, folds: .3 }); arms(b, { sleeve: .13, cuff: .05 }); gown(b, { hem: .69, flare: .2 }); trousers(b, { hem: .6, cuff: .073 }); bareLegs(b, .6); shoes(b, 'bare');
   },
+  bikini(b) {                                            // a plain two-piece: wide band with straps, full briefs; grown women only
+    const off = [.005, .013, .02][b.q.level], grow = (T, k) => T.map(([y, ...r]) => [y, ...r.map(v => v + k)]), under = p => lerp(1, .75, smooth(.13, .18, abs(p[0])) * smooth(1.02, 1.1, p[1]));
+    b.loft({ man: [[.765, .045, .04, .045], [.785, .12, .066, .1], [.84, .161, .084, .121], [.92, .163, .099, .117], [1.0, .142, .095, .093], [1.06, .134, .096, .09], [1.16, .143, .111, .093], [1.235, .152, .12, .097], [1.31, .158, .095, .098], [1.363, .151, .071, .086], [1.387, .115, .057, .074], [1.402, .07, .05, .063], [1.408, .058, .05, .056]], seg: 24, rows: 22, mat: MAT.skin, bones: trunk, ao: under });
+    b.loft({ man: grow([[.765, .045, .04, .045], [.785, .12, .066, .1], [.84, .161, .084, .121], [.905, .164, .098, .118], [.945, .157, .0985, .111]], off), seg: 24, rows: 8, mat: MAT.bottom, bones: trunk, ao: () => .95 });
+    b.loft({ man: grow([[1.165, .1435, .111, .093], [1.2, .148, .117, .095], [1.235, .152, .12, .097], [1.275, .156, .109, .098], [1.3, .1575, .099, .098]], off), seg: 24, rows: 6, mat: MAT.top, bones: trunk, ao: under });
+    if (b.q.level < 2) for (const s of [-1, 1]) strap(b, [[s * .075, 1.28, .112], [s * .085, 1.35, .087], [s * .088, 1.396, -.002], [s * .085, 1.35, -.094], [s * .08, 1.28, -.108]], .008, 0, MAT.top);
+    arms(b, {}); bareLegs(b, .8); shoes(b, 'bare');
+  },
 };
-const HAIR = { tee: ['short', 'bob', 'tail'], shirt: ['short', 'bob', 'tail'], dobo: ['short', 'bun', 'tail'], dress: ['long', 'bob', 'tail'], aodai: ['long', 'bun'], jacket: ['short', 'tail', 'long'], trunks: ['short'], swim: ['tail', 'bun', 'bob'] };
+const HAIR = { tee: ['short', 'bob', 'tail'], shirt: ['short', 'bob', 'tail'], dobo: ['short', 'bun', 'tail'], dress: ['long', 'bob', 'tail'], aodai: ['long', 'bun'], jacket: ['short', 'tail', 'long'], trunks: ['short'], swim: ['tail', 'bun', 'bob'], bikini: ['long', 'tail', 'bun', 'bob'] };
 export function makeBody(kind, level) {
   const b = new Body(LEVELS[level]);
   KINDS[kind](b); head(b); HAIR[kind].forEach(h => hair(b, h)); nonla(b); cap(b); phone(b);

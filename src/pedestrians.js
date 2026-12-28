@@ -10,7 +10,7 @@ import { makeProps } from './people-props.js';
 const { sin, cos, hypot, min, max, abs, floor, PI, atan2, exp } = Math, TAU = PI * 2;
 // hour, how many are out, and how many bathe
 const DAY = [[0, .07, 0], [4, .1, 0], [5, .75, .5], [6, 1, 1], [8, .9, 1], [10, .6, .7], [12, .3, .25], [14, .36, .3], [16, .9, 1], [17.5, 1, 1], [19, 1, .06], [21, .85, 0], [22.5, .35, 0], [24, .07, 0]];
-const BODIES = ['tee', 'shirt', 'dobo', 'dress', 'aodai', 'jacket', 'trunks', 'swim'], FAR = { tee: 'tee', shirt: 'shirt', jacket: 'shirt', dobo: 'dobo', aodai: 'dobo', dress: 'dress', swim: 'dress', trunks: 'trunks' };
+const BODIES = ['tee', 'shirt', 'dobo', 'dress', 'aodai', 'jacket', 'trunks', 'swim', 'bikini'], FAR = { tee: 'tee', shirt: 'shirt', jacket: 'shirt', dobo: 'dobo', aodai: 'dobo', dress: 'dress', swim: 'dress', trunks: 'trunks', bikini: 'bikini' };
 
 // People on foot. Everybody within reach of the camera is a small record moved here; bodies are posed on the graphics card.
 // A generator: the bodies are built one after another.
@@ -24,7 +24,7 @@ export function* makePedestrians(ctx) {
   const sets = [[], [], []].map(() => ({})), all = [];
   const batch = (level, name, n, cast) => { const b = makeBatch(name === 'tools' ? makeTools(level) : makeBody(name, level), level ? looks.far : looks.near, looks.depth, n, cast); b.mesh.name = 'people'; b.casts = b.mesh.castShadow; b.mesh.castShadow &&= Q.n < 2; group.add(b.mesh); all.push(b); sets[level][name] = b; };
   for (const n of BODIES) { batch(0, n, 18, true); yield; batch(1, n, small ? 40 : 90, true); yield; }
-  for (const n of ['tee', 'shirt', 'dobo', 'dress', 'trunks']) { batch(2, n, small ? 110 : 320, false); yield; }
+  for (const n of ['tee', 'shirt', 'dobo', 'dress', 'trunks', 'bikini']) { batch(2, n, small ? 110 : 320, false); yield; }
   batch(0, 'tools', 14, true); batch(1, 'tools', 90, true); yield;
 
   const people = Array.from({ length: MAX }, () => ({ on: false, x: 0, y: 0, z: 0, turn: 0, size: 1, row: 0, row0: 0, mix: 0, seen: 0, clip: null, was: null, phase: 0, phase0: 0, opt: 0, tool: 0, c0: 0, c1: 0, c2: 0, c3: 0, skin: 0, hair: 0, print: 0, head: 1, girth: 0, fem: 0, seed: 0, body: 'tee', child: false, kind: '',
