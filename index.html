@@ -21,16 +21,23 @@ function stuck(text) {
   d.textContent = text; b.textContent = 'Tải lại trang'; b.onclick = function () { location.reload(); }; d.appendChild(b); l.replaceChildren(d); l.classList.remove('done');
 }
 function tried(v) { try { return v === undefined ? sessionStorage.getItem('tried') : v ? sessionStorage.setItem('tried', v) : sessionStorage.removeItem('tried'); } catch (e) { return 1; } }
+// Up to three times by itself, waiting longer each time, then a word. What came wrong is fetched past the browser's cache first: a plain reload would be given the same wrong answer again.
+var going = false;
+function again(text, url) {
+  if (going) return; going = true; var n = +tried() || 0; tried(n + 1); if (n >= 3 || +tried() !== n + 1) return stuck(text);      // no storage: no count, so no reload
+  var go = function () { location.reload(); };
+  setTimeout(function () { if (!url || !window.fetch) return go(); var late = setTimeout(go, 8000), done = function () { clearTimeout(late); go(); }; fetch(url, { cache: 'reload' }).then(function (r) { return r.text(); }).then(done, done); }, 2000 * Math.pow(2, n));
+}
 // Only time in view counts: a page in the background is not drawn at all.
 var waited = 0, late = setInterval(function () { if (document.hidden || ++waited < 30) return; clearInterval(late); if (!document.querySelector('#load button')) stuck('Tải lâu hơn thường lệ. Hãy đợi thêm hoặc tải lại trang.'); }, 1000);
 function shownOnce() { clearInterval(late); tried(''); }
-// The program or its style sheet is missing, as for a moment after a new version: once more by itself, then a word.
+// The program or its style sheet is missing, as for a moment after a new version.
 addEventListener('error', function (e) {
   var t = e.target;
   // The program stopped before the first picture: say why at once.
   if (t === window && /WebGL context/.test(e.message) && !document.querySelector('#load button')) { clearInterval(late); return stuck('Trình duyệt không mở được đồ họa 3D (WebGL). Hãy bật tăng tốc phần cứng hoặc khởi động lại trình duyệt.'); }
   if (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK') return;
-  if (tried()) return stuck('Không tải được trang.'); tried(1); setTimeout(function () { location.reload(); }, 2000);
+  again('Không tải được trang.', t.src || t.href);
 }, true);
 </script>
 <style>

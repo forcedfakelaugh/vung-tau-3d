@@ -1,5 +1,5 @@
 // Files that arrive wrong or not at all are asked for again, so that the page never waits for ever without a word.
-// Cloudflare answers 200 with index.html for a file it does not have (yet), which happens for a moment after a new version goes up: such an answer counts as wrong.
+// A file that is not there (yet), as for a moment after a new version goes up, is a 404 thanks to public/404.html. Without that page Cloudflare answers 200 with index.html, kept for hours: such an answer counts as wrong too.
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
 // how: 'text', 'json', 'blob', 'arrayBuffer'. stall: give up on a try after so many ms without a single byte; a slow line that still moves is left alone. Names ending in z are unpacked.

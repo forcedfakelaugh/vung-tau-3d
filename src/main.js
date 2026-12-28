@@ -66,7 +66,7 @@ const flood = new THREE.SpotLight('#ffe2b0', 0, 160, .3, .7, 1.6);
 scene.add(flood, flood.target);
 
 const rest = () => new Promise(r => setTimeout(r));
-const world = makeWorld({ renderer, camera, small }), fail = e => { stuck('Không tải được dữ liệu thành phố.'); throw e; };
+const world = makeWorld({ renderer, camera, small }), fail = e => { again('Không tải được dữ liệu thành phố.'); throw e; };
 const city = await world.open().catch(fail), M = city.marks;
 const { data, h, decks, front } = await world.wait.field.catch(fail); city.seafront = front;      // as completed by parkLayout.js in the worker, ground included
 const land = makeHeight(city.grid, h), roads = openRoads(data), walk = makeWalk({ roads, land, front, decks }), collider = makeCollider();

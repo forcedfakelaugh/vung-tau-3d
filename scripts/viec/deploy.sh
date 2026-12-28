@@ -6,7 +6,7 @@ cd "$(dirname "$0")/../.." || exit 1; HERE=$PWD/scripts/viec; DATA=${VUNGTAU_DAT
 set -o pipefail
 npx vite build --outDir "$OUT" --emptyOutDir 2>&1 | tail -1 || { echo "Build lỗi, không đưa lên"; exit 1; }
 npx --no-install wrangler pages deploy "$OUT" --project-name vungtau --branch main --commit-hash $SHA --commit-message "$1" 2>&1 | tail -1 || { echo "Đưa lên bị lỗi"; exit 1; }
-# A file that is not there yet is answered 200 with index.html, so the type is what counts.
+# A file that is not there yet is answered with a web page (404.html), so the type is what counts.
 scripts_there() { local f; for f in "$OUT"/assets/*; do case $(curl -s -o /dev/null -w "%{content_type}" -A $UA "https://vungtau.pages.dev/assets/$(basename "$f")") in ""|text/html*) return 1;; esac; done; }
 W=$(ls "$OUT"/assets | grep "^index.*js"); ok=0
 for i in 1 2 3 4 5 6 7; do sleep 8; L=$(curl -s -A $UA https://vungtau.pages.dev | grep -o "index-[A-Za-z0-9_-]*\.js" | head -1); a=$(curl -s --compressed -A $UA https://vungtau.pages.dev/data/world.json | shasum); b=$(shasum < "$OUT"/data/world.json); [ "$L" = "$W" ] && [ "$a" = "$b" ] && scripts_there && ok=1 && break; done
