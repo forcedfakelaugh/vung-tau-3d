@@ -59,7 +59,7 @@ Nhấn M, chọn Bản đồ hoặc chạm bản đồ nhỏ khi lái xe. Kéo �
 
 ## Âm thanh
 
-Nút loa hoặc phím `N` để bật, tắt; trình duyệt nhớ lựa chọn. Trình duyệt chỉ cho phát tiếng sau lần bấm đầu tiên. Sóng là bản thu thật `public/sound/song-bien.mp3` (60 giây lặp liền, chỉ tải khi ở gần biển), lấy từ [Freesound 573179](https://freesound.org/s/573179/) của TRP, giấy phép CC0; to nhỏ theo khoảng cách và hướng tới bờ. Các tiếng khác do `src/sound.js` tạo ngay trên máy: tiếng xe điện của người chơi, gió và lốp theo tốc độ, tiếng máy của tối đa 5 xe gần nhất (3 trên máy cảm ứng), còi thỉnh thoảng từ 6 giờ đến 21 giờ 30, chuông nhà thờ Công giáo trong khoảng 420 m vào 4:30 đến 5:30, 11:45 đến 12:15 và 17:00 đến 18:15 theo giờ trên thanh trượt. Vị trí nhà thờ lấy từ OpenStreetMap; giờ chuông là ước lượng.
+Nút loa hoặc phím `N` để bật, tắt; trình duyệt nhớ lựa chọn. Trình duyệt chỉ cho phát tiếng sau lần bấm đầu tiên. Sóng là bản thu thật `public/sound/song-bien.mp3` (60 giây lặp liền, chỉ tải khi ở gần biển), lấy từ [Freesound 573179](https://freesound.org/s/573179/) của TRP, giấy phép CC0; to nhỏ theo khoảng cách và hướng tới bờ. Các tiếng khác do `src/sound.js` tạo ngay trên máy: tiếng xe điện của người chơi, gió và lốp theo tốc độ, tiếng máy rất nhẹ của tối đa 5 xe đang chạy trong 40 m (3 trên máy cảm ứng), không có lớp ồn nền nào chạy liên tục, còi thỉnh thoảng từ 6 giờ đến 21 giờ 30, chuông nhà thờ Công giáo trong khoảng 420 m vào 4:30 đến 5:30, 11:45 đến 12:15 và 17:00 đến 18:15 theo giờ trên thanh trượt. Vị trí nhà thờ lấy từ OpenStreetMap; giờ chuông là ước lượng.
 
 ## Kiểm tra công viên Bãi Sau
 

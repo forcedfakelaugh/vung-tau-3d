@@ -1,5 +1,6 @@
 // The sound of the town. The surf is a recording (public/sound, see docs/KYTHUAT.md); the rest is made on the spot from noise and tones: wind and tyres, the player's
 // electric scooter, the engines and horns of what drives by, and the bells of the Catholic churches at the hours of prayer.
+// No layer of noise runs all the time: standing still away from the sea is silent, and only what moves close by is heard.
 // Nothing exists before the first click or key: browsers allow no sound earlier.
 const BELLS = [[-618, -1000], [-1907, -4940], [-2596, -5247], [6364, -8430], [4062, -7146], [2447, -6408], [2834, -6719], [-359, -3400], [1245, -2512], [7362, -9212], [2843, -5932], [3155, -6385], [-2275, -3703]];      // from OpenStreetMap
 const PRAYER = [[4.5, 5.5], [11.75, 12.25], [17, 18.25]], REACH = [5, 12, 25, 45, 75, 120, 180, 260, 360], KEY = 'vungtau.sound', LOOP = 60;
@@ -37,11 +38,10 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
     // the player's own: motor, tyres, wind
     const [m1, m2] = [tone('sine', 55), tone('sine', 110)], motor = make('Gain', { gain: 0 }), half = make('Gain', { gain: .3 }); chain(m1, motor); chain(m2, half, motor); chain(motor, make('BiquadFilter', { type: 'lowpass', frequency: 260 }), town);      // a low hum only: a real one's whine, held for minutes, hurts the ear
     const tf = make('BiquadFilter', { type: 'lowpass', frequency: 300 }), tg = make('Gain', { gain: 0 }), wf = make('BiquadFilter', { type: 'bandpass', frequency: 500, Q: .5 }), wg = make('Gain', { gain: 0 }); chain(hiss(), tf, tg, town); chain(hiss(), wf, wg, town);
-    const rf = make('Gain', { gain: 0 }); chain(hiss(), make('BiquadFilter', { type: 'lowpass', frequency: 260 }), rf, town);
-    bike = { m1, m2, motor, tf, tg, wf, wg, far: rf };
+    bike = { m1, m2, motor, tf, tg, wf, wg };
     voices = Array.from({ length: small ? 3 : 5 }, () => {      // one vehicle each: strokes through the ring of an exhaust pipe, and breath
-      const o = tone('sawtooth', 20), low = make('BiquadFilter', { type: 'bandpass', frequency: 170, Q: 1.1 }), high = make('BiquadFilter', { type: 'bandpass', frequency: 640, Q: 1.4 }), hg = make('Gain', { gain: .5 }), breath = make('Gain', { gain: 0 }), beat = make('Gain', { gain: .5 }), body = make('Gain', { gain: 1 }), road = make('Gain', { gain: 0 }), g = make('Gain', { gain: 0 }), p = pan();
-      chain(o, low, body); chain(o, high, hg, body); chain(hiss(), make('BiquadFilter', { type: 'bandpass', frequency: 1100, Q: .6 }), breath, body); chain(o, beat); beat.connect(breath.gain); chain(hiss(), make('BiquadFilter', { type: 'lowpass', frequency: 900 }), road, g); chain(body, make('BiquadFilter', { type: 'lowpass', frequency: 2400 }), g, p, town);
+      const o = tone('sawtooth', 20), low = make('BiquadFilter', { type: 'bandpass', frequency: 170, Q: 1.1 }), high = make('BiquadFilter', { type: 'bandpass', frequency: 640, Q: 1.4 }), hg = make('Gain', { gain: .2 }), breath = make('Gain', { gain: 0 }), beat = make('Gain', { gain: .5 }), body = make('Gain', { gain: 1 }), road = make('Gain', { gain: 0 }), g = make('Gain', { gain: 0 }), p = pan();
+      chain(o, low, body); chain(o, high, hg, body); chain(hiss(), make('BiquadFilter', { type: 'bandpass', frequency: 1100, Q: .6 }), breath, body); chain(o, beat); beat.connect(breath.gain); chain(hiss(), make('BiquadFilter', { type: 'lowpass', frequency: 900 }), road, g); chain(body, make('BiquadFilter', { type: 'lowpass', frequency: 1100 }), g, p, town);
       return { o, low, high, body, road, g, p, v: null, d: 0 };
     });
     bell = 3; honk = 8;
@@ -71,23 +71,23 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
   function update(now, paused = false) {
     if (!ac || ac.state !== 'running' || now - last < 90) return; const dt = min((now - last) / 1000, .5), t = ac.currentTime; last = now;
     to(out.gain, on ? .9 : 0, .2); if (!on) return;
-    const { x, y, z } = camera.position, e = camera.matrixWorld.elements, ground = max(land(x, z), 0), alt = max(y - ground, 0), low = 1 / (1 + (alt / 45) ** 1.5); right.x = e[0]; right.z = e[2];
+    const { x, y, z } = camera.position, e = camera.matrixWorld.elements, ground = max(land(x, z), 0), alt = max(y - ground, 0); right.x = e[0]; right.z = e[2];
     const s = shoreFrom(land, x, y, z); to(waves.surf.gain, s.loud * 1.1, .5); to(waves.air.frequency, 700 + 8000 * exp(-s.near / 90), .5); lay(waves.side, side(s.x, s.z) * ease(s.near, 4, 40) * .7, .4);
     if (s.loud && !waves.asked) fetchSurf();
     to(town.gain, paused ? 0 : 1, .15); if (paused) return;
     const v = ride.on ? Math.abs(ride.speed) : 0, pull = clamp((v - speed) / max(dt, .01) / 4, -.4, 1); speed = v;
     const hum = 55 + 55 * min(v / 14, 1); to(bike.m1.frequency, hum, .15); to(bike.m2.frequency, hum * 2, .15); to(bike.motor.gain, v > .15 ? .006 + .009 * max(pull, 0) + .003 * min(v / 12, 1) : 0, .12);
-    to(bike.tf.frequency, 180 + v * 30); to(bike.tg.gain, .035 * min(v / 14, 1)); to(bike.wf.frequency, 350 + v * 28); to(bike.wg.gain, ride.on ? .08 * min(v / 20, 1.2) ** 2 : .05 * ease(alt, 30, 300));
+    to(bike.tf.frequency, 180 + v * 30); to(bike.tg.gain, .018 * min(v / 14, 1)); to(bike.wf.frequency, 350 + v * 28); to(bike.wg.gain, ride.on ? .04 * min(v / 20, 1.2) ** 2 : 0);
 
-    const all = still || !traffic()?.group.visible ? [] : traffic().stats.list, near = []; to(bike.far.gain, min(all.length / 60, 1) * .08 * low, .8);
-    for (const c of all) { const d = hypot(c.x - x, c.y - y, c.z - z); if (d < 75) near.push([d, c]); } near.sort((a, b) => a[0] - b[0]); near.length = min(near.length, voices.length);
+    const all = still || !traffic()?.group.visible ? [] : traffic().stats.list, near = [];
+    for (const c of all) { const d = hypot(c.x - x, c.y - y, c.z - z); if (d < 40 && Math.abs(c.v) > .5) near.push([d, c]); } near.sort((a, b) => a[0] - b[0]); near.length = min(near.length, voices.length);
     for (const o of voices) if (o.v && !near.some(q => q[1] === o.v)) { o.v = null; to(o.g.gain, 0, .12); o.free = t + .4; }
     for (const [d, c] of near) {
       let o = voices.find(o => o.v === c); const fresh = !o; if (fresh) { o = voices.find(o => !o.v && !(o.free > t)); if (!o) continue; o.v = c; o.d = d; o.trim = .93 + random() * .14; }
       const go = Math.abs(c.v), shift = 343 / (343 + clamp((d - o.d) / max(dt, .02), -30, 30)), plug = c.parts[0][0] === 'electric' || c.kind === 'cart' || c.kind === 'cyclo', heavy = c.kind === 'bus' || c.kind === 'truck'; o.d = d;
       const f = (c.car ? heavy ? 38 + go * 3 : 30 + go * 4 : strokes(go)) * o.trim * shift, k = fresh ? .01 : .1; to(o.o.frequency, f, k); to(o.low.frequency, c.car ? 110 : 175 * o.trim, k); to(o.high.frequency, c.car ? 420 : 660 * o.trim, k);
       to(o.body.gain, plug ? 0 : c.car ? heavy ? .8 : .3 : .55 + .45 * min(go / 8, 1), k); to(o.road.gain, (c.car ? .5 : .16) * min(go / 12, 1), k);
-      to(o.g.gain, .6 * ease(-d, -75, -45) / (1 + (d / 6) ** 1.35), .12); lay(o.p, side(c.x - x, c.z - z) * ease(d, 1, 8) * .85, fresh ? .01 : .12);
+      to(o.g.gain, .1 * ease(go, .5, 4) * ease(-d, -40, -15) / (1 + (d / 6) ** 1.35), .2); lay(o.p, side(c.x - x, c.z - z) * ease(d, 1, 8) * .85, fresh ? .01 : .12);
     }
     const h = hour();
     if ((honk -= dt) < 0) { honk = 14 + random() * 32; const c = near.map(q => q).filter(([d, c]) => d > 9 && c.v > 2 && c.kind !== 'cyclo')[0]; if (c && h > 6 && h < 21.5) beep(c[1], c[0], c[1].x - x, c[1].z - z); }
