@@ -44,7 +44,6 @@ export function* makePedestrians(ctx) {
     if (place === 'sand' || place === 'wade') return r < .5 ? 'bather' : r < .66 ? 'woman' : r < .82 ? 'man' : r < .92 ? 'girl' : 'boy';
     if (fit && r < (place === 'road' ? .07 : .2)) return 'jogger';
     if (school && place === 'road' && r > .8) return 'pupil';
-    if (place === 'road' && r < .16 && hour > 5 && hour < 20) return 'seller';
     return r < .3 ? 'office' : r < .58 ? 'woman' : r < .78 ? 'man' : r < .83 ? 'grandma' : r < .88 ? 'grandpa' : r < .94 ? 'girl' : 'boy';
   }
 
@@ -52,7 +51,6 @@ export function* makePedestrians(ctx) {
   function enter(p, L, i, dir, lat, kind) {
     dress(p, kind, Math.random() * 1e5); p.line = L; walkers++; p.i = i; p.dir = dir; p.lat = lat; p.gait = 'walk'; p.speed = (p.child ? .95 : 1.02) + Math.random() * .3; p.tool = 0;
     if (kind === 'jogger') { p.gait = 'jog'; p.speed = 2.1 + Math.random() * .6; } else if (kind === 'grandma' || kind === 'grandpa') p.speed = .72 + Math.random() * .15;
-    else if (kind === 'seller' && Math.random() < .55) { p.gait = 'carry'; p.tool = tool('pole'); p.speed = 1; if (!(p.opt >> OPT.nonla & 1)) p.opt += 2 ** OPT.nonla; }
     else if (L.kind === 'wade') { p.gait = 'wade'; p.speed = .5; } else if (L.kind === 'sand') p.speed *= .8;
     else if (!p.child && L.kind !== 'road' && Math.random() < .05) { p.gait = 'stroll'; p.tool = tool('pram'); p.speed = .8; p.opt &= ~(2 ** OPT.sack | 2 ** OPT.tote); }
     if (p.opt >> OPT.sack & 1) p.gait = 'bag';
@@ -101,7 +99,7 @@ export function* makePedestrians(ctx) {
     const a = atan2(dx, dz); let e = a - p.turn; e = atan2(sin(e), cos(e)); p.turn += clamp(e, -3.4 * dt, 3.4 * dt) + e * (1 - exp(-dt * 2.5)) * .5;
     v *= clamp(1.25 - abs(e) * .8, .12, 1); p.pace += (v - p.pace) * (1 - exp(-dt * 5));
     p.x += sin(p.turn) * p.pace * dt; p.z += cos(p.turn) * p.pace * dt;
-    const moving = p.pace > .18; if (!moving && p.clip.stride && p.gait !== 'wade' && p.gait !== 'carry' && p.gait !== 'stroll') play(p, 'stand'); else if (moving && !p.clip.stride) play(p, p.gait);
+    const moving = p.pace > .18; if (!moving && p.clip.stride && p.gait !== 'wade' && p.gait !== 'stroll') play(p, 'stand'); else if (moving && !p.clip.stride) play(p, p.gait);
     p.phase += p.clip.stride ? p.pace * dt / (p.clip.stride * p.size) : dt * .3;          // feet keep pace with the ground
     if ((tick + p.id) % (p.d < 50 ? 6 : 30) === 0) p.floor = L.kind === 'sand' || L.kind === 'wade' ? ctx.land(p.x, p.z) : L.kind === 'road' ? ctx.height(p.x, p.z) : places.levelAt(L, clamp(floor(p.i), 0, L.n - 1));
     p.y += clamp(p.floor - p.y, -1.6 * dt, 1.6 * dt);

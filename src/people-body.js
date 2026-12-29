@@ -18,7 +18,7 @@ export const JOINT = {
 };
 export const MAT = { skin: 0, top: 1, bottom: 2, hair: 3, shoe: 4, leaf: 5, white: 6, accent: 7, dark: 8, face: 9, sole: 10, wood: 11, fruit: 12, metal: 13 };
 export const OPT = { short: 1, bob: 2, long: 3, tail: 4, bun: 5, nonla: 6, cap: 7, pack: 8, tote: 9, scarf: 10, mask: 11, phone: 12, glasses: 13, sack: 14 };
-export const TOOL = { broom: 1, rod: 2, racquet: 3, pole: 4, pram: 5, ring: 6, glass: 7, tray: 8, fan: 9, balloon: 10 };
+export const TOOL = { broom: 1, rod: 2, racquet: 3, pram: 5, ring: 6, glass: 7, tray: 8, fan: 9, balloon: 10 };
 
 const hash = n => abs(sin(n * 127.1 + 11.7) * 43758.5453) % 1;
 function noise(x, y) {                                   // smooth value noise, -1..1
@@ -386,15 +386,6 @@ export function makeTools(level) {
   b.solid(G(rod(.012, .009, .4), 0, 0, .14), R, M.dark, T.racquet);
   b.solid(G(new THREE.TorusGeometry(.105, .006, 4, 18).scale(.85, 1.1, 1).rotateX(PI / 2).rotateZ(PI / 2), 0, 0, .45), R, M.accent, T.racquet);
   if (fine) for (let i = -3; i <= 3; i++) { b.solid(G(new THREE.BoxGeometry(.001, .0015, .2), 0, i * .024, .45), R, M.white, T.racquet); b.solid(G(new THREE.BoxGeometry(.001, .16, .0015), 0, 0, .45 + i * .03), R, M.white, T.racquet); }
-  // carrying pole on the right shoulder with two baskets of fruit
-  const C = B.chest, px = -.12, py = 1.42;
-  b.sheet({ nu: 5, nv: 10, mat: M.wood, opt: T.pole, bones: () => [C], at: (u, v) => { const t = u * 2 * PI, z = (v - .5) * 1.7; return [px + sin(t) * .022, py + cos(t) * .012 - .1 * (z / .85) ** 2, z]; } });
-  for (const s of [-1, 1]) {
-    const z = s * .8;
-    for (let k = 0; k < 3; k++) { const t = k * 2.1 + .4, r = .23; b.tube({ a: [px, py - .09, z], d: [sin(t) * r / .72, -.95, cos(t) * r / .72], man: [[0, .003, .003], [.74, .003, .003]], seg: 4, rows: 1, mat: M.wood, opt: T.pole, bones: () => [C] }); }
-    b.sheet({ nu: fine ? 18 : 9, nv: 4, mat: M.leaf, opt: T.pole, bones: () => [C], ao: (p, u, v) => .6 + .35 * v, uv: (p, u, v) => [u, v * .1], at: (u, v) => { const t = u * 2 * PI, r = [.02, .18, .23, .245, .235][round(v * 4)]; return [px + sin(t) * r, .57 + [0, 0, .05, .13, .13][round(v * 4)], z + cos(t) * r]; } });
-    for (let i = 0; i < (fine ? 22 : 9); i++) { const t = i * 2.4, r = .2 * Math.sqrt((i + .5) / (fine ? 22 : 9)); b.ball({ c: [px + sin(t) * r, .69 + .07 * (1 - r / .2) + .01 * hash(i), z + cos(t) * r], r: [.045, .042, .045], seg: fine ? 7 : 12, rows: fine ? 5 : 8, mat: M.fruit, opt: T.pole, bones: () => [C], uv: () => [s * .5 + .5, hash(i * 3 + s)] }); }
-  }
   // pram: hood, basket, frame and wheels, pushed at arm's length
   const H = B.hip, z0 = .62, wheel = (x, z, r) => { b.solid(new THREE.TorusGeometry(r, .014, 5, 14).rotateY(PI / 2).translate(x, r + .012, z), H, M.dark, T.pram); b.solid(new THREE.CylinderGeometry(r * .3, r * .3, .02, 6).rotateZ(PI / 2).translate(x, r + .012, z), H, M.metal, T.pram); };
   for (const x of [-.22, .22]) {

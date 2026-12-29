@@ -40,7 +40,7 @@ Mỗi lúc mở tối đa ba tuyến, mỗi tuyến một người làm. Lỗi n
 | 12 | Võ Thị Sáu | xong vòng hai | xong vòng hai | xong vòng hai | 9/12 | bờ hồ Bàu Trũng, dãy quán mái bạt s 235, tên tháp hồng |
 | 13 | Hoàng Hoa Thám | xong vòng hai | xong vòng hai | xong vòng hai | 11/16 | chân tháp hồng điểm 7, nhà trắng điểm 4, dãy khách sạn điểm 15; logo DAVI, LUG, I-COOL |
 | 14 | Phan Chu Trinh | xong vòng hai | xong vòng hai | xong vòng hai | 8/15 | s 0 đến 1262 chỉ có ảnh đêm nên màu ban ngày là đoán; năm quán bar chưa đọc rõ chữ |
-| 15 | Hạ Long | xong vòng hai | xong vòng hai | xong vòng hai | 9/19 | 29/12/2026 sửa điểm 5 đến 11, 13, 14, chưa chấm lại; còn điểm 6 vách đá chưa liền, 14 phi lao còn thưa, 15 và 17 chưa làm |
+| 15 | Hạ Long | xong vòng hai | xong vòng hai | xong vòng hai | 9/19 | 29/12/2026 sửa điểm 5 đến 11, 13, 14, chưa chấm lại; còn điểm 6 vách đá chưa liền, 14 phi lao còn thưa, 15 thiếu bãi cỏ và đèn gang bên trái |
 | 16 | Trần Phú | xong vòng hai | xong vòng hai | xong vòng hai | 24/41 | 29/12/2026 sửa điểm 11, 13, 16, 18, 20, 25, 27, 28, 31, 33, 36, 39, chưa chấm lại; còn dãy nhà điểm 13, 27 đơn giản hơn ảnh, 6 và 7 chưa làm |
 | 17 | 30 Tháng 4 | xong vòng hai | xong vòng hai | xong vòng hai | 27/65 | tán cây me lá còn to và sẫm hơn ảnh; Mắt Kính ở điểm 41 lệch vài mét; Cherry Pijama che Ly Ly (46); nhà xám điểm 26, 59 |
 | 18 | Nam Kỳ Khởi Nghĩa | chờ ảnh | chờ ảnh | đoán | chưa có ảnh | chờ ảnh |

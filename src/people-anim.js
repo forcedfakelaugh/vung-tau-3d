@@ -85,12 +85,11 @@ const stance = (t, w = 1) => ({ at: [.018 * wave(t) * w, -.012, 0], hip: [.02, 0
 // low plastic stool: hips 0.36 m up, knees higher than the hips
 const stool = (t, lean = .2) => ({ at: [0, -.545, -.05], hip: [-.12 + lean, 0, 0], spine: [.14 + .01 * wave(t), 0, 0], chest: [.1, 0, 0], head: [-.12, .2 * wave(t, 1, .1), 0], l: { foot: [.17, .08, .3], yaw: .25, pole: [.35, .5, 1] }, r: { foot: [-.17, .08, .24], yaw: -.25, pole: [-.35, .5, 1] }, la: { to: [.17, .5, .28], dir: [-.1, -.35, 1], palm: [0, -1, -.3] }, ra: { to: [-.17, .52, .25], dir: [.1, -.35, 1], palm: [0, -1, -.3] } });
 
-export const STRIDE = { walk: 1.2, stroll: 1.0, jog: 1.75, carry: 1.05, bag: 1.2, wade: .9 };
+export const STRIDE = { walk: 1.2, stroll: 1.0, jog: 1.75, bag: 1.2, wade: .9 };
 const CLIPS = {
   walk: [32, gait(STRIDE.walk, .61, 1)],
   bag: [32, gait(STRIDE.bag, .61, 1, (p, t, a) => { p.ra = { sw: .02 + .1 * a, ab: .16, fl: .1 }; })],
   stroll: [32, gait(STRIDE.stroll, .64, .85, (p, t) => { p.at[2] = -.02; p.spine[0] = .08; for (const [k, s] of [['la', 1], ['ra', -1]]) p[k] = { to: [s * .17, 1.02, .31], pole: [s * .7, -.6, -.5], dir: [-s * .2, -.15, 1], palm: [0, -1, 0] }; })],
-  carry: [32, gait(STRIDE.carry, .63, .9, (p, t, a) => { p.at[1] -= .012 + .012 * wave(t, 2); p.chest[2] -= .05; p.ra = { to: [-.14, 1.4 + p.at[1], .2], pole: [-1, -.6, .1], dir: [.2, .75, .5], palm: [.6, -.2, -.3] }; p.la.sw *= 1.2; })],
   wade: [32, gait(STRIDE.wade, .64, .8, (p, t, a) => { p.la = { sw: .1 - .2 * a, ab: .55, fl: .6 }; p.ra = { sw: .1 + .2 * a, ab: .55, fl: .6 }; })],
   jog: [28, gait(STRIDE.jog, .36, 1, (p, t, a) => { p.at[1] = -.035 + .03 * cos((t - .18) * TAU * 2 + PI); p.spine[0] = .12; p.la = { sw: -.15 - .6 * a, ab: .16, fl: 1.6 }; p.ra = { sw: -.15 + .6 * a, ab: .16, fl: 1.6 }; for (const f of [p.l, p.r]) if (f.pitch < -.2 || f.foot[1] > .11) f.foot[1] += .13 * max(0, -f.foot[2] + .1); })],
   stand: [48, t => stance(t)],
