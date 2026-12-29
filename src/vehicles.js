@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Q, changed, halved, keyed } from './quality.js';
 import { streetEnv } from './vehicles-kit.js';
-import { BIKES, RIDER_NAMES, bike, rider, farBike } from './vehicles-bikes.js';
+import { BIKES, RIDER_NAMES, bike, stand, rider, farBike } from './vehicles-bikes.js';
 import { BODIES, atlas, car, cart, cyclo } from './vehicles-cars.js';
 
 // Shared material and instanced batches for every vehicle. A record is a matrix (16 floats) and 13 more:
@@ -98,6 +98,7 @@ export function buildFleet(ctx, material, group) {
   };
   put('far', () => farBike(), [0, 0, 260]); put('farParked', () => farBike(true), [0, 0, 700]);
   for (const n of BIKES) put(n, q => bike(n, q), [70, 220, 0]);
+  put('stand', stand, [160, 0, 0]);
   for (const n of RIDER_NAMES) put(n, q => rider(n, q), [30, 90, 0]);
   for (const n of CARS) put(n, n === 'cart' ? cart : n === 'cyclo' ? cyclo : q => car(n, q), n === 'cart' || n === 'cyclo' ? [4, 10, 0] : [16, 50, n.startsWith('taxi') ? 0 : 420]);
   return fleet;

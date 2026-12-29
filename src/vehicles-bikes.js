@@ -122,11 +122,14 @@ export function bike(kind, q, part) {
   k.pipe([[-.1, .79, .52], [-.125, .815, .7], [-.06, .825, .86], [.06, .825, .86], [.125, .815, .7], [.1, .79, .52]], .011, retro || under ? S.chrome : S.alloy, 8, 3);
   k.sweep([[0, .64, .78, .06, .012, 3], [0, .5, .895, .07, .01, 3], [0, .34, .95, .06, .008, 3]], S.black, { ring: 8, steps: 2 });
   k.box(.2, .15, .008, [0, .5, .905], S.black, .003, -.22); k.quad(.19, .14, [0, .501, .912], S.plate, -.22);
-  if (k.near) { k.box(.05, .03, .012, [0, .4, .945], S.tail, .004, -.2); k.pipe(whole ? [[-.1, .3, .1], [-.16, .1, .16], [-.2, .02, .2]] : [[-.1, .3, .1], [-.15, .215, .2], [-.155, .2, .34]], .009, S.black, 6, 1); }
+  if (k.near) { k.box(.05, .03, .012, [0, .4, .945], S.tail, .004, -.2); if (!whole) k.pipe([[-.1, .3, .1], [-.15, .215, .2], [-.155, .2, .34]], .009, S.black, 6, 1); }
   if (elec) for (let j = 0; j < (k.near ? 5 : 1); j++) k.sweep([[-.13, .8 + j * .045, -.52, .004, .004], [-.13, .8 + j * .045, -.76, .004, .004], [.13, .8 + j * .045, -.76, .004, .004], [.13, .8 + j * .045, -.52, .004, .004]], S.black, { ring: 4, steps: 1, cap: 0 });
   if (elec) { if (k.near) for (let i = 0; i < 9; i++) k.pipe([[-.13 + i * .0325, .8, -.76], [-.13 + i * .0325, .99, -.77]], .003, S.black, 3, 1); k.box(.26, .006, .24, [0, .8, -.64], S.black, 0); }
   return k.build();
 }
+
+// The side stand is a model of its own: only a parked bike has it down.
+export const stand = q => { const k = new Kit(q); k.pipe([[-.1, .3, .1], [-.16, .1, .16], [-.2, .02, .2]], .009, S.black, 6, 1); return k.build(); };
 
 // Bike and rider in a few boxes, for the distance: paint, shirt, helmet.
 export function farBike(empty, dot) {

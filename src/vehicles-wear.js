@@ -26,6 +26,7 @@ export function dressBike(seed, parked) {
     v.parts[0][0] = h < .45 ? 'city' : h < .69 ? 'sport' : 'underbone';
     // Vision, SH, Air Blade, Wave, Exciter proportions (width, height, length).
     v.scale = h < .32 ? [.96, .97, .97] : h < .45 ? [1, 1.09, 1.02] : h < .69 ? [1, 1, 1] : h < .91 ? [.94, .98, .98] : [1, 1.04, 1.03];
+    v.parts.push(['stand', v.parts[0][1]]);
   }
   let shirt = paint, hat = paint;
   if (!parked) {
