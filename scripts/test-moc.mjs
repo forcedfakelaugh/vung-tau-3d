@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
+import { plainWalls } from '../src/sites/plainwalls.js';
 
 // Places people steer by: petrol stations, school walls, a health station, temple gates. Limits [triangles full, light] and words that a local looks for.
 const SITES = {
@@ -41,13 +42,13 @@ const SITES = {
   vtsosc: [9000, 3500, []], vtsdoi: [9000, 5000, ['UP', 'SHOWROOM']], vtslietsi: [9000, 5000, ['CÁ ĐUỐI', 'Cơm niêu', 'BÃI GIỮ XE']],
 };
 const pen = new Proxy({}, { get: (t, k) => k in t ? t[k] : /^create/.test(k) ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 50 }) : () => {}, set: (t, k, v) => (t[k] = v, true) });
-async function made(plan, build, small) {
+async function made(plan, build, small, id) {
   const words = new Set(), kinds = new Set(); let tris = 0, px = 0, py = 8, row = 0, seed = 7; const size = 2048;
   const paint = (w, h, draw) => { if (px + w + 8 > size) { px = 0; py += row + 8; row = 0; } assert.ok(w <= size && py + h <= size, 'picture sheet is full'); px += w + 8; row = Math.max(row, h); pen.fillText = t => words.add(t); draw(pen, w, h); return [0, 0, 1, 1]; };
   const kit = { THREE, small, site: plan, roads: [], land: () => 0, random: () => (seed = seed * 16807 % 2147483647) / 2147483647, paint, post() {}, wall() {}, lamp() {},
     sign: (s, o = {}) => paint(o.w ?? 512, o.h ?? 128, () => [s].flat().forEach(t => words.add(t))),
     mesh(g, color, o = {}) { const m = new THREE.Mesh(g); m.userData = { color, kind: 'matt', ...o }; return m; } };
-  const root = await build(kit); root.updateMatrixWorld(true);
+  const root = plainWalls(kit, id, await build(kit)); root.updateMatrixWorld(true);
   root.traverse(o => { if (!o.isMesh || small && o.userData.fine) return; const p = o.geometry.attributes.position; for (const v of p.array) assert.ok(Number.isFinite(v), 'broken corner'); tris += (o.geometry.index ?? p).count / 3; kinds.add(o.userData.kind); });
   return { tris, words, kinds };
 }
@@ -58,7 +59,7 @@ function deepest(x, z) { let d = Infinity; for (const [, w, l] of world.roads) f
 for (const [id, [full, light, read]] of Object.entries(SITES)) test(id, async () => {
   const plan = (await import(`../src/sites/${id}/plan.js`)).default, build = (await import(`../src/sites/${id}/build.js`)).default;
   for (const small of [false, true]) {
-    const m = await made(plan, build, small), most = small ? light : full;
+    const m = await made(plan, build, small, id), most = small ? light : full;
     if (process.env.SHOW) console.log(id, small ? 'light' : 'full', m.tris); assert.ok(m.tris <= most, `${m.tris} triangles, ${most} allowed`); assert.ok(m.kinds.size <= 3);
     for (const w of read) assert.ok([...m.words].some(t => t.includes(w)), `no word ${w}`);
     for (const w of m.words) assert.ok(!/\d{7}|[*]|\p{Extended_Pictographic}/u.test(w), `phone number or glyph: ${w}`);
@@ -72,7 +73,7 @@ for (const id of ['mermaid', 'captreo', 'nhathobenda', 'thichca']) test(id, asyn
   const plan = (await import(`../src/sites/${id}/plan.js`)).default;
   const build = (await import(`../src/sites/${id}/build.js`)).default;
   for (const small of [true, false]) {
-    const { tris, words } = await made(plan, build, small);
+    const { tris, words } = await made(plan, build, small, id);
     const budget = { mermaid: 3000, captreo: 13200, nhathobenda: 6500, thichca: 25100 };
     assert.ok(tris > 0 && (!small || tris <= budget[id]), id + ' ' + tris);
     if (id === 'nhathobenda') assert.ok(words.has('GIÁO XỨ') && words.has('BẾN ĐÁ'));

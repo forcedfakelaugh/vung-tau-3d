@@ -19,3 +19,4 @@ node scripts/far_looks.mjs
 node scripts/pack.mjs
 node scripts/search_index.mjs  # names for the search, from the signs as they now stand
 node scripts/load_map.mjs      # the still map shown while the city loads
+node scripts/plain_walls.mjs   # blank sides of landmarks that a rider sees

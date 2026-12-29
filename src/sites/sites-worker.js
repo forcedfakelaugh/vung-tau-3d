@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { makeHeight } from '../height.js';
 import { SITES } from './index.js';
 import { together, kinOf } from './together.js';
+import { plainWalls } from './plainwalls.js';
 import { load as bring } from '../fetch.js';
 
 const found = import.meta.glob('./*/build.js', { eager: true }), CHUNK = 80, WHITE = [.5, 0, .5, 0], KINDS = ['matt', 'gloss', 'cut'];
@@ -43,7 +44,7 @@ async function make({ id, roads, size, traffic }) {
   };
   const group = kinOf(site, SITES).length > 1, builds = group && Object.fromEntries(kinOf(site, SITES).map(q => [q.id, found[`./${q.id}/build.js`].default]));
   let root;
-  for (const fit of group ? [1, .8, .64, .5, .4] : [1]) try { root = group ? await together(kit, site, SITES, builds, fit) : await found[`./${id}/build.js`].default(kit); break; } catch (e) {
+  for (const fit of group ? [1, .8, .64, .5, .4] : [1]) try { root = group ? await together(kit, site, SITES, builds, fit) : plainWalls(kit, id, await found[`./${id}/build.js`].default(kit)); break; } catch (e) {
     if (e.message !== 'picture sheet is full' || !group || fit === .4) throw e;                    // once more with smaller pictures
     px = 0; py = 8; row = 0; posts.length = boxes.length = lamps.length = 0; g.clearRect(0, 0, size, size); g.fillStyle = '#fff'; g.fillRect(0, 0, size, 8 * k);
   }
