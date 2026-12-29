@@ -272,10 +272,10 @@ renderer.domElement.addEventListener('pointermove', e => {
   }, 140);
 });
 for (const t of ['pointerleave', 'pointerdown', 'wheel']) renderer.domElement.addEventListener(t, () => { clearTimeout(nameTimer); name.hidden = true; }, { passive: true });
-function startRide(at) { if (soar && at && !ride.on) { const spot = ride.findSpot(at); if (spot) return comeDown(spot); } rideUI(true); ride.enter(at ?? [controls.target.x, controls.target.z], undefined, !at); }
+function startRide(at) { const to = at ?? [controls.target.x, controls.target.z]; if (soar && !ride.on) { const spot = ride.findSpot(to, false, false, !at); if (spot) return comeDown(spot); } rideUI(true); ride.enter(to, undefined, !at); }
 // From high up one points at no street in particular: begin on the sea front everybody knows.
 const rideFromHere = () => camera.position.y - land(controls.target.x, controls.target.z) > 420 ? startSiteRide('quangtrung') : startRide();
-$('ride').onclick = e => { e.currentTarget.blur(); ride.on ? ride.exit() : rideFromHere(); };
+$('ride').onclick = e => { e.currentTarget.blur(); if (ride.on) return ride.exit(); soar = true; rideFromHere(); soar = false; };      // flies down from where one is
 {                                                         // driving with the thumbs
   const touch = () => document.body.classList.add('thumbs'); if (matchMedia('(pointer: coarse)').matches) touch(); addEventListener('pointerdown', e => { if (e.pointerType === 'touch') touch(); }, true);
   for (const b of $('pad').querySelectorAll('button')) {
@@ -307,7 +307,7 @@ function visitCoast(id) {
   const driving = id.startsWith('ride:');
   const place = id === 'cape' ? cape : siteById.get(id.replace(/^ride:/, ''));
   if (!place) return;
-  if (driving) return startSiteRide(id.slice(5));
+  if (driving) { soar = true; startSiteRide(id.slice(5)); soar = false; return; }
   if (ride.on) ride.exit();
   flyTo(view(place, true));
 }
