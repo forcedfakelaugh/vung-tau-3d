@@ -18,8 +18,8 @@ export function shoreFrom(land, x, y, z) {
 export const praying = hour => PRAYER.some(([a, b]) => hour >= a && hour <= b);
 // How loud an engine is from `d` metres away, running at `v` metres a second, and how fast its recording, made at idle, is played.
 export const engine = (d, v) => ({ loud: (.4 + .6 * min(v / 6, 1)) * ease(-d, -24, -14) / (1 + (d / 4) ** 2), rate: 1 + .75 * min(v / 9, 1) + .02 * max(v - 9, 0) });
-// public/sound/xe.mp3: engines that run into themselves after six seconds (two scooters, a car), then the horns of a scooter and of a car, one second each.
-const ENGINE = { bike: [1, 8.5], car: [16] }, HORN = [23, 24.5];
+// public/sound/xe.mp3: engines that run into themselves after six seconds (a small Honda, a car), then the horns of a scooter and of a car, one second each.
+const ENGINE = { bike: 1, car: 8.5 }, HORN = [15.5, 17];
 
 export function makeSound({ land, camera, ride, hour, traffic, still, small, button, Context = globalThis.AudioContext ?? globalThis.webkitAudioContext }) {
   let on = true, ac = null, out, town, bike, voices, waves, clips, last = 0, honk = 0, bell = 0, speed = 0; try { on = localStorage.getItem(KEY) !== 'off'; } catch { /* storage unavailable */ }
@@ -82,8 +82,8 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
       voices = voices.filter(o => near.some(q => q[1] === o.c) || (to(o.g.gain, 0, .12), o.s.stop(t + .8), false));
       for (const [d, c] of near) {
         let o = voices.find(o => o.c === c); const heavy = c.kind === 'bus' || c.kind === 'truck', dx = c.x - x, dz = c.z - z, e = engine(d, Math.abs(c.v)), loud = e.loud * (heavy ? 1 : c.car ? .6 : .8);
-        const rate = (heavy ? .72 : 1) * e.rate * (.94 + c.id % 7 * .02) * 343 / (343 + (o ? clamp((d - o.d) / max(dt, .02), -30, 30) : 0));
-        if (!o) { const l = ENGINE[c.car ? 'car' : 'bike']; o = play(l[c.id % l.length], 0, rate, dx, dz, loud); o.c = c; voices.push(o); }
+        const rate = (heavy ? .72 : 1) * e.rate * (.88 + c.id % 9 * .03) * 343 / (343 + (o ? clamp((d - o.d) / max(dt, .02), -30, 30) : 0));
+        if (!o) { o = play(ENGINE[c.car ? 'car' : 'bike'], 0, rate, dx, dz, loud); o.c = c; voices.push(o); }
         else { to(o.g.gain, loud); to(o.s.playbackRate, rate); lay(o.p, side(dx, dz) * ease(d, 1, 8) * .8, .12); } o.d = d;
       }
     }
