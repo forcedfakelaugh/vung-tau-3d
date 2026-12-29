@@ -4,13 +4,13 @@ import * as THREE from 'three';
 // into the bend, the back of the shirt fills with wind. Rest pose in metres, forward is -z, right side given, left mirrored.
 export const JOINTS = { hip: [0, .87, .14], neck: [0, 1.37, .02], head: [0, 1.5, -.02], elbow: [.27, 1.12, -.1], wrist: [.3, 1, -.3], knee: [.17, .8, -.3], ankle: [.15, .46, -.22] };
 const V = (...a) => new THREE.Vector3(...a), { clamp, smoothstep: smooth, lerp } = THREE.MathUtils;
-const NAMES = ['hips', 'trunk', 'head', 'shirt', 'thigh', 'shin', 'foot', 'armR', 'armL'], SHOULDER = [.146, 1.276, .039], TIP = .15;   // TIP: height of the ankle when the toes stand on the road
+const NAMES = ['hips', 'trunk', 'head', 'shirt', 'thigh', 'shin', 'foot', 'armR', 'armL', 'upperL', 'foreL', 'upperR', 'foreR'], SHOULDER = [.146, 1.276, .039], TIP = .15;   // TIP: height of the ankle when the toes stand on the road
 
 export function makePose(group, shift) {
   const J = Object.fromEntries(Object.entries(JOINTS).map(([k, [x, y, z]]) => [k, V(x, y, z + shift)])), left = v => V(-v.x, v.y, v.z);
-  const rest = { hips: J.hip, trunk: J.hip, head: J.neck, shirt: V(0, 1.05, .2 + shift), thigh: V(-.085, J.hip.y - .01, J.hip.z - .02), shin: left(J.knee), foot: left(J.ankle), armR: V(SHOULDER[0], SHOULDER[1], SHOULDER[2] + shift), armL: V(-SHOULDER[0], SHOULDER[1], SHOULDER[2] + shift) };
+  const rest = { hips: J.hip, trunk: J.hip, head: J.neck, shirt: V(0, 1.05, .2 + shift), thigh: V(-.085, J.hip.y - .01, J.hip.z - .02), shin: left(J.knee), foot: left(J.ankle), armR: V(SHOULDER[0], SHOULDER[1], SHOULDER[2] + shift), armL: V(-SHOULDER[0], SHOULDER[1], SHOULDER[2] + shift), upperL: V(), foreL: V(), upperR: V(), foreR: V() };
   const B = {}; for (const n of NAMES) { B[n] = new THREE.Bone(); B[n].position.copy(rest[n]); }
-  const at = { hips: group, trunk: B.hips, head: B.trunk, shirt: B.trunk, thigh: group, shin: group, foot: group, armR: group, armL: group };      // the leg is laid by hand, joint by joint
+  const at = { hips: group, trunk: B.hips, head: B.trunk, shirt: B.trunk, thigh: group, shin: group, foot: group, armR: group, armL: group, upperL: group, foreL: group, upperR: group, foreR: group };      // the leg is laid by hand, joint by joint
   for (const n of NAMES) { at[n].add(B[n]); if (at[n] !== group) B[n].position.sub(rest[n === 'trunk' ? 'hips' : 'trunk']); }
   const home = Object.fromEntries(NAMES.map(n => [n, B[n].position.clone()]));
   const skeleton = new THREE.Skeleton(NAMES.map(n => B[n]), NAMES.map(n => new THREE.Matrix4().setPosition(rest[n]).invert()));
@@ -19,11 +19,18 @@ export function makePose(group, shift) {
   const legDir = rest.shin.clone().sub(rest.thigh), long = legDir.length(), shinDir = rest.foot.clone().sub(rest.shin), low = shinDir.length(); legDir.normalize(); shinDir.normalize();
   const armDir = [J.elbow.clone().sub(rest.armR).normalize(), left(J.elbow).sub(rest.armL).normalize()];
   const fold = legDir.clone().add(shinDir).normalize();
-  function weigh(geo, part) {
+  const Y = V(0, 1, 0), bound = {}, turn = new THREE.Quaternion();
+  // lays a bare arm bone from a to b, turned from where it was bound by the shortest way, and stretched if need be
+  function lay(n, a, b) { const o = B[n], h = bound[n]; if (!h) return; d.subVectors(b, a); o.position.copy(a); o.scale.set(1, d.length() / h.l, 1); o.quaternion.copy(h.q).premultiply(turn.setFromUnitVectors(h.d, d.normalize())); }
+  function bind(n, a, b) { const D = b.clone().sub(a), l = D.length(); D.normalize(); bound[n] = { l, d: D, q: new THREE.Quaternion().setFromUnitVectors(Y, D) }; skeleton.boneInverses[NAMES.indexOf(n)].compose(a, bound[n].q, V(1, 1, 1)).invert(); }
+  // joints: [shoulder, elbow, wrist], only for a bare arm, in the pose it was modelled in
+  function weigh(geo, part, joints) {
+    const side = part === 'armL' ? 'L' : 'R', half = joints && joints[1].clone().sub(joints[0]).normalize().add(joints[2].clone().sub(joints[1]).normalize()).normalize(); if (joints) { bind('upper' + side, joints[0], joints[1]); bind('fore' + side, joints[1], joints[2]); }
     const P = geo.attributes.position, idx = new Uint16Array(P.count * 4), w = new Float32Array(P.count * 4), p = V(), q = V();
     for (let i = 0; i < P.count; i++) {
       p.fromBufferAttribute(P, i); let set;
-      if (part === 'legs') {
+      if (joints) { const f = smooth(q.subVectors(p, joints[1]).dot(half), -.045, .045), n = NAMES.indexOf('upper' + side); set = [[n, 1 - f], [n + 1, f]]; }
+      else if (part === 'legs') {
         const thigh = smooth(-p.x, -.01, .05) * smooth(q.subVectors(p, rest.thigh).dot(legDir), -.04, .16), shin = smooth(-p.x, -.01, .05) * smooth(q.subVectors(p, rest.shin).dot(fold), -.045, .045) * (q.subVectors(p, rest.thigh).dot(legDir) > .2 ? 1 : 0);
         const foot = p.x < 0 ? smooth(q.subVectors(p, rest.shin).dot(shinDir), low - .05, low + .005) * shin : 0;
         set = [[0, 1 - Math.max(thigh, shin)], [4, Math.max(thigh, shin) - shin], [5, shin - foot], [6, foot]];
@@ -67,6 +74,6 @@ export function makePose(group, shift) {
   }
   // where the arm starts, in the scooter's own space
   const shoulder = (o, s) => o.set(s * SHOULDER[0], SHOULDER[1] - J.hip.y, SHOULDER[2] + shift - J.hip.z).applyMatrix4(B.trunk.matrix).applyMatrix4(B.hips.matrix);
-  const arm = (i, from, to) => { const b = i ? B.armR : B.armL; b.position.copy(from); b.quaternion.setFromUnitVectors(armDir[i ? 0 : 1], d.subVectors(to, from).normalize()); };   // i: 0 left, 1 right
+  const arm = (i, from, to, wrist) => { const n = i ? 'R' : 'L'; lay('upper' + n, from, to); lay('fore' + n, to, wrist); const b = i ? B.armR : B.armL; b.position.copy(from); b.quaternion.setFromUnitVectors(armDir[i ? 0 : 1], d.subVectors(to, from).normalize()); };   // i: 0 left, 1 right
   return { skeleton, weigh, update, shoulder, arm };
 }

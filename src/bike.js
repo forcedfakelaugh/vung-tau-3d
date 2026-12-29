@@ -97,7 +97,7 @@ export function makeBike() {
 
   const dress = k => { const q = k.build(), a = q.attributes, c = new THREE.Color(); for (let i = 0; i < a.position.count; i++) { const s = a.aMat.getX(i); if (s) { c.set(s === 1 ? SHIRT : s === 2 ? '#2a3648' : HELMET); a.color.setXYZ(i, c.r, c.g, c.b); } } return q; };
   // legs and trunk hang on one skeleton (bike-pose.js)
-  const pose = makePose(g, SHIFT), rigged = (q, part) => { const o = new THREE.SkinnedMesh(pose.weigh(q.translate(0, 0, SHIFT), part), cloth); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); o.bind(pose.skeleton, new THREE.Matrix4()); return o; };
+  const pose = makePose(g, SHIFT), rigged = (q, part, joints) => { const o = new THREE.SkinnedMesh(pose.weigh(q.translate(0, 0, SHIFT), part, joints), joints ? hard : cloth); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); o.bind(pose.skeleton, new THREE.Matrix4()); return o; };
   const legs = rigged(dress(kit(k => person(k, J, { top: false, arms: false, fine: .7, shoe: { c: '#e4e1da', r: .7, m: 0 } }))), 'legs');
   const trunk = rigged(dress(kit(k => person(k, J, { legs: false, arms: false, helmet: 'jet', face: 1, tee: 1, fine: .7 }))), 'trunk');
   // nothing of the trunk is drawn for the eye, all of it for the shadow maps
@@ -105,9 +105,8 @@ export function makeBike() {
 
   // arms: y runs from shoulder to elbow and from elbow to wrist; a short sleeve covers the upper half
   // through the rider's eyes only: seen from outside, the sleeves belong to the shirt
-  const cuff = kit(k => net(k, soft([cone([0, 0, 0], [0, UPPER * .6, 0], .046, .052)], .01, { bump: sleeveFolds(UPPER, .1), cut: (x, y) => y - UPPER * .56 }), .008, { c: SHIRT, r: .9, m: 0 })).build(), upper = kit(k => net(k, soft([cone([0, UPPER * .45, 0], [0, UPPER, 0], .037, .0305)], .01), .008, S.skin)).build();
-  const fore = kit(k => net(k, soft([cone([0, 0, 0], [0, FORE * .28, 0], .0305, .0325, [1, 1, 1]), cone([0, FORE * .28, 0], [0, FORE, 0], .0325, .0218)], .02), .007, S.skin)).build();
-  const arms = [-1, 1].map(() => [mesh(upper, hard, g), mesh(fore, hard, g), mesh(cuff, hard, g)]);
+  const cuff = kit(k => net(k, soft([cone([0, 0, 0], [0, UPPER * .6, 0], .046, .052)], .01, { bump: sleeveFolds(UPPER, .1), cut: (x, y) => y - UPPER * .56 }), .008, { c: SHIRT, r: .9, m: 0 })).build();
+  let arms = [];                                         // [skin, cuff] left and right, made below in the pose they ride in
 
   detail.k = 1;
   // mirror glass shows a street of its own; screen; number plate
@@ -125,19 +124,30 @@ export function makeBike() {
   g.add(front, lamp, lamp.target);
 
   function show(on, whole) {
-    g.userData.on = on; for (const o of [front, frame, legs, trunk, plate, ...arms.flat()]) o.visible = on; draw(seen = on && whole); for (const a of arms) a[2].visible = on && !whole;
+    g.userData.on = on; for (const o of [front, frame, legs, trunk, plate, ...arms.flat()]) o.visible = on; draw(seen = on && whole); for (const a of arms) a[1].visible = on && !whole;
   }
   const Y = V().set(0, 1, 0), wrist = V(), shoulder = V(), elbow = V(), axis = V(), pole = V(), d = V();
   const lay = (o, a, b, L) => { d.subVectors(b, a); o.scale.set(1, d.length() / L, 1); o.position.copy(a); o.quaternion.setFromUnitVectors(Y, d.normalize()); };
+  // shoulder, elbow and wrist of one arm, i: 0 left, 1 right
+  function reach(i) {
+    const s = i * 2 - 1; wrist.set(s * (GRIP[0] + WRIST[0] + .013), GRIP[1] + WRIST[1] - .014, GRIP[2] + WRIST[2] + .058 - PIVOT).applyMatrix4(front.matrix); seen ? pose.shoulder(shoulder, s) : shoulder.set(s * .3, 1.13, .06);   // through the rider's eyes the arms come in from below
+    axis.subVectors(wrist, shoulder); const D = Math.min(axis.length(), UPPER + FORE - .004), along = (D * D + UPPER * UPPER - FORE * FORE) / (2 * D), out = Math.sqrt(Math.max(UPPER * UPPER - along * along, 0)); axis.normalize();
+    pole.set(s * (seen ? .28 : .75), -1, .15).addScaledVector(axis, -pole.dot(axis)).normalize(); elbow.copy(shoulder).addScaledVector(axis, along).addScaledVector(pole, out);
+  }
   function steer(angle) {
     front.rotation.y = angle; front.updateMatrix();
-    arms.forEach(([u, f, c], i) => {
-      const s = i * 2 - 1; wrist.set(s * (GRIP[0] + WRIST[0] + .013), GRIP[1] + WRIST[1] - .014, GRIP[2] + WRIST[2] + .058 - PIVOT).applyMatrix4(front.matrix); seen ? pose.shoulder(shoulder, s) : shoulder.set(s * .3, 1.13, .06);   // through the rider's eyes the arms come in from below
-      axis.subVectors(wrist, shoulder); const D = Math.min(axis.length(), UPPER + FORE - .004), along = (D * D + UPPER * UPPER - FORE * FORE) / (2 * D), out = Math.sqrt(Math.max(UPPER * UPPER - along * along, 0)); axis.normalize();
-      pole.set(s * (seen ? .28 : .75), -1, .15).addScaledVector(axis, -pole.dot(axis)).normalize(); elbow.copy(shoulder).addScaledVector(axis, along).addScaledVector(pole, out);
-      lay(u, shoulder, elbow, UPPER); lay(c, shoulder, elbow, UPPER); pose.arm(i, shoulder, elbow); lay(f, elbow, wrist, FORE);
-    });
+    arms.forEach(([, c], i) => { reach(i); lay(c, shoulder, elbow, UPPER); pose.arm(i, shoulder, elbow, wrist); });
   }
+  // bare arm in one piece, bent round the elbow, so that no joint shows
+  seen = true; pose.update(0, 9, 0, 0, true, true); front.updateMatrix();
+  arms = [0, 1].map(i => {
+    reach(i); const A = shoulder.clone(), E = elbow.clone(), W = wrist.clone(), a = E.clone().lerp(A, .17), b = E.clone().lerp(W, .19), rows = [], at = (q, r) => rows.push([q.x, q.y, q.z, r, r]);
+    for (const [t, r] of [[.42, .0365], [.55, .0345], [.7, .0322]]) at(A.clone().lerp(E, t), r);
+    for (let n = 0; n <= 6; n++) { const t = n / 6; at(a.clone().multiplyScalar((1 - t) ** 2).addScaledVector(E, 2 * t * (1 - t)).addScaledVector(b, t * t), .0308 - .0004 * Math.sin(t * Math.PI)); }
+    for (const [t, r] of [[.32, .0308], [.46, .0298], [.62, .0275], [.8, .0242], [1, .0222]]) at(E.clone().lerp(W, t), r);
+    return [rigged(kit(k => k.sweep(rows, S.skin, { ring: 20, steps: 2, side: [0, 1, 0] })).build().translate(0, 0, -SHIFT), i ? 'armR' : 'armL', [A, E, W]), mesh(cuff, hard, g)];
+  });
+  seen = false;
   let before = 0;
   function setSpeed(kmh) {
     const dark = Math.min(lamp.intensity / 150, 1), slowing = kmh < before - .12 ? 1 : 0; before = kmh;                            // ride.js dims the lamp by the hour
