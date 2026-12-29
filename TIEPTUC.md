@@ -27,6 +27,7 @@ Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commi
 - 29/12/2026: hàng cỏ cắt của địa danh (`T.hedge` trong `src/sites/tools.js`) cao tới 1,2 m thì xe chạy xuyên được, như ở con lươn; cao hơn vẫn chặn.
 - 29/12/2026: dọn mã, hình không đổi (891 dấu vân giống hệt): bộ công cụ chép ở 11 địa danh gom về `tools.js`, `solids.js`, `seafront.js`, `boats.js` trong `src/sites`, và `src/builder.js`. Chưa làm: định dạng lại dòng dài bằng Prettier, thêm ESLint. `face` và vòng dựng nhà (`T.buildHouses`) cũng đã vào `tools.js`; `street.js` của Quang Trung tách thành `pines.js`, `median.js`, `furniture.js`.
 - 29/12/2026: con lươn Quang Trung có hai bậc bó vỉa đỏ trắng như ảnh 9/11/2024 (`src/sites/quangtrung/street.js`): bậc ngoài do `src/ground.js` vẽ, bậc trong và dải bê tông do địa danh dựng, dừng lại cùng chỗ ở ngã tư. Thân bách tán để trần tới tầng cành đầu, bỏ khối xanh bọc thân.
+- 29/12/2026: Hạ Long và Trần Phú vòng ba do Codex viết, đã so ảnh từng điểm (bụi thấp ven núi, ven kè dùng loài `bui` trong `garden` của địa danh). Mức Nhẹ ở 11 điểm: tam giác đổi tối đa 3 nghìn, lệnh vẽ thêm tối đa 3. Biển mới đã đối chiếu ảnh: Nhà thuốc tây Khỏe Đẹp, Cầm đồ Anh Đào, MobiFone. Kích thước nhà, độ lùi, tán cây là ước lượng.
 
 ## Phạm Hồng Thái: còn lại sau vòng một
 Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.
