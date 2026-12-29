@@ -1,6 +1,6 @@
-// The sound of the town. The surf, what drives by and its horns are recordings (public/sound, see docs/KYTHUAT.md); only the low hum of the player's
+// The sound of the town. The surf, the engines of the traffic and its horns are recordings (public/sound, see docs/KYTHUAT.md); only the low hum of the player's
 // electric scooter and the bells of the Catholic churches at the hours of prayer are made on the spot, from tones.
-// Nothing runs all the time, it is heard as static: a vehicle sounds once, as it goes by, and away from the sea the town is quiet between two of them.
+// No hiss is synthesized, it is heard as static. Every vehicle close by carries the sound of its own engine; further off the town is quiet.
 // Nothing exists before the first click or key: browsers allow no sound earlier.
 const BELLS = [[-618, -1000], [-1907, -4940], [-2596, -5247], [6364, -8430], [4062, -7146], [2447, -6408], [2834, -6719], [-359, -3400], [1245, -2512], [7362, -9212], [2843, -5932], [3155, -6385], [-2275, -3703]];      // from OpenStreetMap
 const PRAYER = [[4.5, 5.5], [11.75, 12.25], [17, 18.25]], REACH = [5, 12, 25, 45, 75, 120, 180, 260, 360], KEY = 'vungtau.sound', LOOP = 60;
@@ -16,13 +16,13 @@ export function shoreFrom(land, x, y, z) {
   const l = hypot(dx, dz) || 1; return { loud: sum, near, x: dx / l, z: dz / l };
 }
 export const praying = hour => PRAYER.some(([a, b]) => hour >= a && hour <= b);
-// When and how close something at (x, z) from the listener goes by, moving at (u, w) against them: seconds from now, metres.
-export function passing(x, z, u, w) { const q = u * u + w * w, t = q > .01 ? -(x * u + z * w) / q : -1; return { t, d: hypot(x + u * t, z + w * t) }; }
-// public/sound/xe.mp3: seven passes of six seconds, closest at the third, then two horns of one second, each after half a second of silence.
-const PASS = 3, CLIP = { bike: [.5, 7, 13.5], car: [20, 26.5, 33], bus: [39.5], horn: [46, 47.5] };
+// How loud an engine is from `d` metres away, running at `v` metres a second, and how fast its recording, made at idle, is played.
+export const engine = (d, v) => ({ loud: (.4 + .6 * min(v / 6, 1)) * ease(-d, -24, -14) / (1 + (d / 4) ** 2), rate: 1 + .75 * min(v / 9, 1) + .02 * max(v - 9, 0) });
+// public/sound/xe.mp3: engines that run into themselves after six seconds (two scooters, a car), then the horns of a scooter and of a car, one second each.
+const ENGINE = { bike: [1, 8.5], car: [16] }, HORN = [23, 24.5];
 
 export function makeSound({ land, camera, ride, hour, traffic, still, small, button, Context = globalThis.AudioContext ?? globalThis.webkitAudioContext }) {
-  let on = true, ac = null, out, town, bike, voices, waves, clips, me, last = 0, honk = 0, bell = 0, gap = 0, turn = 0, speed = 0; const heard = new WeakMap(); try { on = localStorage.getItem(KEY) !== 'off'; } catch { /* storage unavailable */ }
+  let on = true, ac = null, out, town, bike, voices, waves, clips, last = 0, honk = 0, bell = 0, speed = 0; try { on = localStorage.getItem(KEY) !== 'off'; } catch { /* storage unavailable */ }
   const show = () => { button.setAttribute('aria-pressed', on); button.title = `${on ? 'Tắt' : 'Bật'} âm thanh (N)`; };
   const to = (p, v, t = .15) => p.setTargetAtTime(v, ac.currentTime, t);
 
@@ -51,10 +51,11 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
       .catch(() => { setTimeout(() => { waves.asked = false; }, 30000); });
   }
   function fetchClips() { clips = 'asked'; load('xe').then(b => { clips = b; }).catch(() => { setTimeout(() => { clips = null; }, 30000); }); }
-  // `long` seconds of the vehicle recordings from `from`, on the side of (x, z)
+  // a stretch of the vehicle recordings, starting at `from`: `long` seconds of it, or a six-second round without end
   function play(from, long, rate, x, z, loud) {
-    const s = ac.createBufferSource(), g = ac.createGain(), p = ac.createStereoPanner?.() ?? ac.createGain(), o = { s, g, p, done: false }; s.buffer = clips; s.playbackRate.value = rate; if (p.pan) p.pan.value = side(x, z) * .8;
-    g.gain.value = 0; to(g.gain, loud, .06); s.connect(g); g.connect(p); p.connect(town); s.start(0, from, long); s.onended = () => { o.done = true; p.disconnect(); }; return o;
+    const s = ac.createBufferSource(), g = ac.createGain(), p = ac.createStereoPanner?.() ?? ac.createGain(); s.buffer = clips; s.playbackRate.value = rate; if (p.pan) p.pan.value = side(x, z) * .8;
+    g.gain.value = 0; to(g.gain, loud, long ? .01 : .15); s.connect(g); g.connect(p); p.connect(town); s.onended = () => p.disconnect();
+    if (long) s.start(0, from, long); else { Object.assign(s, { loop: true, loopStart: from, loopEnd: from + 6 }); s.start(0, from + random() * 5.9); } return { s, g, p };
   }
   function toll(d, x, z) {                                // one stroke of a bell
     const t = ac.currentTime + .02, p = ac.createStereoPanner?.() ?? ac.createGain(), f = ac.createBiquadFilter(), loud = .13 / (1 + (d / 90) ** 1.4); f.type = 'lowpass'; f.frequency.value = 700 + 4200 * exp(-d / 160); if (p.pan) p.pan.value = side(x, z) * .7; f.connect(p); p.connect(town);
@@ -74,25 +75,22 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
     const v = ride.on ? Math.abs(ride.speed) : 0, pull = clamp((v - speed) / max(dt, .01) / 4, -.4, 1); speed = v;
     const hum = 55 + 55 * min(v / 14, 1); to(bike.m1.frequency, hum, .15); to(bike.m2.frequency, hum * 2, .15); to(bike.motor.gain, v > .15 ? .006 + .009 * max(pull, 0) + .003 * min(v / 12, 1) : 0, .12);
 
-    // the listener's own speed over the ground, smoothed; a jump to another place counts as standing still
-    let mx = 0, mz = 0; if (me) { mx = (x - me.x) / max(dt, .02); mz = (z - me.z) / max(dt, .02); if (hypot(mx, mz) > 40) mx = mz = 0; mx = me.u += (mx - me.u) * .5; mz = me.w += (mz - me.w) * .5; } me = { x, z, u: mx, w: mz };
-    const all = still || alt > 60 || !traffic()?.group.visible ? [] : traffic().stats.list; if (all.length && !clips) fetchClips(); gap -= dt;
-    voices = voices.filter(o => !o.done); for (const o of voices) { const c = o.c, d = hypot(c.x - x, c.y - y, c.z - z); lay(o.p, side(c.x - x, c.z - z) * ease(d, 1, 8) * .8, .12); if (d > 60 || Math.abs(c.v) < 1) to(o.g.gain, 0, .3); }
-    if (clips?.duration && gap < 0 && voices.length < (small ? 1 : 2)) {
-      let best = null; for (const c of all) {
-        if (Math.abs(c.v) < 2 || c.parts[0][0] === 'electric' || c.kind === 'cart' || c.kind === 'cyclo' || heard.get(c) > t) continue;
-        const u = c.hx * c.v - mx, w = c.hz * c.v - mz, q = passing(c.x - x, c.z - z, u, w), rate = clamp(hypot(u, w) / 10, .88, 1.15) * (.96 + random() * .08), lead = PASS / rate;
-        if (q.t > lead * .55 && q.t < lead && q.d < 14 && (!best || q.d < best.d)) best = { c, d: q.d, rate, skip: PASS - q.t * rate };
-      }
-      if (best) {
-        const { c, rate, skip } = best, l = CLIP[c.kind === 'bus' || c.kind === 'truck' ? 'bus' : c.car ? 'car' : 'bike'], o = play(l[turn++ % l.length] + skip, 6 - skip, rate, c.x - x, c.z - z, .5 / (1 + (hypot(best.d, alt) / 6) ** 1.3));
-        o.c = c; voices.push(o); heard.set(c, t + 20); gap = 1.5 + random() * 3;
+    const all = still || alt > 60 || !traffic()?.group.visible ? [] : traffic().stats.list; if (all.length && !clips) fetchClips();
+    if (clips?.duration) {      // the closest engines sound, each from where its vehicle is; the ones already heard have a small advantage, so that two do not take turns
+      const near = []; for (const c of all) if (c.parts[0][0] !== 'electric' && c.kind !== 'cart' && c.kind !== 'cyclo') { const d = hypot(c.x - x, c.y - y, c.z - z); if (d < 24) near.push([d, c, d - (voices.some(o => o.c === c) ? 3 : 0)]); }
+      near.sort((a, b) => a[2] - b[2]); near.length = min(near.length, small ? 3 : 5);
+      voices = voices.filter(o => near.some(q => q[1] === o.c) || (to(o.g.gain, 0, .12), o.s.stop(t + .8), false));
+      for (const [d, c] of near) {
+        let o = voices.find(o => o.c === c); const heavy = c.kind === 'bus' || c.kind === 'truck', dx = c.x - x, dz = c.z - z, e = engine(d, Math.abs(c.v)), loud = e.loud * (heavy ? 1 : c.car ? .6 : .8);
+        const rate = (heavy ? .72 : 1) * e.rate * (.94 + c.id % 7 * .02) * 343 / (343 + (o ? clamp((d - o.d) / max(dt, .02), -30, 30) : 0));
+        if (!o) { const l = ENGINE[c.car ? 'car' : 'bike']; o = play(l[c.id % l.length], 0, rate, dx, dz, loud); o.c = c; voices.push(o); }
+        else { to(o.g.gain, loud); to(o.s.playbackRate, rate); lay(o.p, side(dx, dz) * ease(d, 1, 8) * .8, .12); } o.d = d;
       }
     }
     const h = hour();
     if ((honk -= dt) < 0) {
       honk = 18 + random() * 40; const c = clips?.duration && h > 6 && h < 21.5 && all.find(c => c.v > 2 && c.kind !== 'cyclo' && c.kind !== 'cart' && hypot(c.x - x, c.z - z) > 10 && hypot(c.x - x, c.z - z) < 45);
-      if (c) play(CLIP.horn[c.car ? 1 : 0], 1, .97 + random() * .06, c.x - x, c.z - z, .4 / (1 + (hypot(c.x - x, c.z - z) / 14) ** 1.3));
+      if (c) play(HORN[c.car ? 1 : 0], 1, .97 + random() * .06, c.x - x, c.z - z, .4 / (1 + (hypot(c.x - x, c.z - z) / 14) ** 1.3));
     }
     if ((bell -= dt) < 0) { bell = 2.6; if (praying(h)) { let b = null, m = 420; for (const q of BELLS) { const d = hypot(q[0] - x, q[1] - z, alt); if (d < m) { m = d; b = q; } } if (b) toll(m, b[0] - x, b[1] - z); } }
   }
