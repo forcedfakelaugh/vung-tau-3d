@@ -90,7 +90,7 @@ export function bike(kind, q, part) {
       k.sweep([[-.135, .8, -.5, .03, .02], [-.07, .765, -.535, .05, .024], [0, .75, -.545, .055, .024], [.07, .765, -.535, .05, .024], [.135, .8, -.5, .03, .02]], S.lens, { ring: 12, steps: 3, side: [0, 1, 0] });
       k.sweep([[0, .69, -.545, .08, .008], [0, .56, -.545, .05, .008]], S.gloss, { ring: 8, steps: 2 });
     } else { k.sweep([[0, .86, -.488, .024, .01], [0, .6, -.542, .03, .01], [0, .46, -.49, .02, .01]], S.paint2, { ring: 8, steps: 3 }); if (k.near) k.pipe([[-.215, .44, -.4], [-.225, .62, -.44], [-.2, .8, -.43], [-.12, .95, -.4], [0, .985, -.39], [.12, .95, -.4], [.2, .8, -.43], [.225, .62, -.44], [.215, .44, -.4]], .006, S.chrome, 6, 3); }
-    both(s => k.ball(.03, [s * wide * .86, retro ? .74 : .7, -.525], S.amber, [1.3, .55, .5]));
+    both(s => k.ball(.03, [s * wide * .78, retro ? .74 : .7, -.512], S.amber, [1.3, .55, .5]));
     // floorboard, sills
     k.box(.29, .035, .42, [0, .355, -.15], S.black, .012);
     if (k.near) for (let i = 0; i < 6; i++) k.box(.22, .006, .016, [0, .375, -.28 + i * .05], S.rubber, 0);
@@ -148,6 +148,8 @@ const SK = S.skin, HAIR = { c: '#171310', r: .6, m: 0 }, cloth = (k, r = .88) =>
 const lerp3 = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f), add3 = (a, b) => a.map((v, i) => v + b[i]);
 const folds = (a, f = 34) => (x, y, z) => a * (Math.sin(x * f + y * f * 1.7 + 3 * Math.sin(z * 19)) * Math.sin(y * f * 1.3 - z * f * .8) );
 
+// a short sleeve, cut straight across at length l
+const sleeve = (a, e, l, r0, r1) => { const d = e.map((v, i) => v - a[i]), n = Math.hypot(...d), u = d.map(v => v / n), c = cone(a, a.map((v, i) => v + u[i] * (l + .03)), r0, r1); return { ...c, d: (x, y, z) => Math.max(c.d(x, y, z), (x - a[0]) * u[0] + (y - a[1]) * u[1] + (z - a[2]) * u[2] - l) }; };
 // J: joints { hip, neck, head, elbow, wrist, knee, ankle } for the right side, mirrored; o: { mask, helmet, nonla, hair, skirt, shorts, scale }
 export function person(k, J, o = {}) {
   const z = o.scale ?? 1, h = (k.near ? .028 : .062) * (o.fine ?? 1), M = p => [-p[0], p[1], p[2]], sides = [J, J.left ?? { elbow: M(J.elbow), wrist: M(J.wrist), knee: M(J.knee), ankle: M(J.ankle) }], R = v => v * z;
@@ -155,7 +157,7 @@ export function person(k, J, o = {}) {
   const fat = o.fat ?? 1, belly = lerp3(hip, neck, .33);
   if (o.tee) {                                           // thin T-shirt: round neck, straight hem over the trousers, cloth hanging in slack folds
     const slack = (x, y, z) => { const t = (y - hip[1]) / (neck[1] - hip[1]); return .0034 * Math.sin(y * 62 + x * 16 * Math.sign(z - .1) + 2.2 * Math.sin(x * 21 + z * 9)) * Math.max(0, 1 - Math.abs(t - .22) / .42) + .0016 * Math.sin(x * 74 + y * 21 + 1.5 * Math.sin(y * 30)) * Math.max(0, 1 - t); };
-    net(k, soft([cone(add3(hip, [0, -R(.02), -.004]), lerp3(hip, neck, .7), R(.124), R(.114), [.86, 1, 1.12]), blob(add3(up, [0, -R(.025), 0]), [R(.148), R(.078), R(.09)]), cone(lerp3(up, neck, .1), lerp3(up, neck, .95), R(.085), R(.064)), ...[1, -1].map(s => cone(add3(up, [s * R(.138), -.004, 0]), lerp3(up, neck, .8), R(.042), R(.046))), ...[1, -1].map(s => blob(add3(up, [s * R(.142), -.012, 0]), [R(.05), R(.05), R(.053)]))], R(.04),
+    net(k, soft([cone(add3(hip, [0, -R(.02), -.004]), lerp3(hip, neck, .7), R(.124), R(.114), [.86, 1, 1.12]), blob(add3(up, [0, -R(.025), 0]), [R(.148), R(.078), R(.09)]), cone(lerp3(up, neck, .1), lerp3(up, neck, .95), R(.085), R(.064)), ...[1, -1].map(s => cone(add3(up, [s * R(.138), -.004, 0]), lerp3(up, neck, .8), R(.042), R(.046))), ...[1, -1].map(s => blob(add3(up, [s * R(.142), -.012, 0]), [R(.05), R(.05), R(.053)])), ...[1, -1].map(s => sleeve(add3(up, [s * R(.142), -.012, 0]), s > 0 ? J.elbow : M(J.elbow), R(.16), R(.045), R(.05)))], R(.04),
       { bump: slack, cut: (x, y, z) => Math.max(hip[1] - .012 - y, y - (neck[1] + .002 + .32 * (z - neck[2]))) }), h * .8, cloth(1));
   } else if (o.top !== false) net(k, soft([cone(add3(hip, [0, R(.03), 0]), lerp3(hip, neck, .7), R(.125 * fat + pad), R(.135 + pad), [.82, 1, 1.12]), blob(add3(up, [0, -R(.02), 0]), [R(.19), R(.09), R(.105)]), blob(belly, [R(.15 * fat), R(.13), R(.115 * fat)]), cone(lerp3(up, neck, .4), lerp3(up, neck, .85), R(.07), R(.055)),
     ...sides.flatMap((a, i) => { const S0 = sh(sg(i)); if (o.arms === false) return [blob(S0, [R(.075), R(.075), R(.075)])]; return [cone(S0, lerp3(S0, a.elbow, .72), R(.066), R(.062))]; })], R(.055), { bump: k.near ? folds(.0019 * z, 27) : null }), h, cloth(1));
@@ -165,7 +167,7 @@ export function person(k, J, o = {}) {
   const skin = o.tone ? { ...SK, c: o.tone } : SK;
   // head: skull, jaw, nose, ears
   const H = (x, y, w) => [head[0] + R(x), head[1] + R(y), head[2] + R(w)];
-  if (o.top !== false) net(k, soft([blob(H(0, .02, .012), [R(.076), R(.092), R(.092)]), blob(H(0, -.035, -.022), [R(.058), R(.07), R(.068)]), blob(H(0, -.01, -.092), [R(.013), R(.02), R(.016)]), ...[1, -1].map(s => blob(H(s * .077, -.008, .012), [R(.012), R(.026), R(.017)])), cone(o.tee ? lerp3(up, neck, .1) : neck, H(0, -.05, .015), R(o.tee ? .056 : .05), R(o.tee ? .051 : .045))], R(.025)), h * (k.near ? .56 : .72), skin);
+  if (o.top !== false) net(k, soft([blob(H(0, .02, .012), [R(.076), R(.092), R(.092)]), blob(H(0, -.035, -.022), [R(.058), R(.07), R(.068)]), blob(H(0, -.01, -.092), [R(.013), R(.02), R(.016)]), ...[1, -1].map(s => blob(H(s * .077, -.008, .012), [R(.012), R(.026), R(.017)])), cone(o.tee ? lerp3(up, neck, .1) : neck, H(0, -.05, .015), R(o.tee ? .053 : .05), R(o.tee ? .048 : .045))], R(.025)), h * (k.near ? .56 : .72), skin);
   for (const [i, a] of sides.entries()) {
     const S0 = sh(sg(i));
     if (o.arms !== false) net(k, soft([cone(lerp3(S0, a.elbow, .6), a.elbow, R(.045), R(.04)), cone(a.elbow, a.wrist, R(.042), R(.028))], R(.02)), h, skin);
@@ -189,10 +191,10 @@ export function person(k, J, o = {}) {
   if (o.long) k.sweep([[...H(0, -.02, .09), R(.05), R(.03)], [...H(0, -.12, .115), R(.05), R(.026)], [...H(0, -.27, .13), R(.022), R(.014)]], HAIR, { ring: 9, steps: 3 });
   if (o.helmet === 'jet') {                              // three-quarter helmet: ears and nape covered, face open, black lining and edge
     const c = H(0, .026, .016), hole = d => (x, y, z) => Math.max(Math.min(head[1] + R(.052) + d - y, head[2] - R(.012) - d - z - .22 * (y - head[1])), head[1] - R(.078) - d + .25 * (z - head[2]) - y);
-    net(k, soft([blob(c, [R(.123), R(.134), R(.146)])], .001, { cut: hole(0) }), h * .5, { c: '#ffffff', k: 3, r: .5, m: 0 });
-    net(k, soft([blob(c, [R(.117), R(.128), R(.14)])], .001, { cut: hole(.006) }), h * .5, S.black);
-    k.sweep([[...H(-.1, .058, -.06), R(.012), .004], [...H(-.06, .064, -.125), R(.024), .005], [...H(0, .066, -.15), R(.03), .005], [...H(.06, .064, -.125), R(.024), .005], [...H(.1, .058, -.06), R(.012), .004]], S.black, { ring: 8, steps: 4, side: [0, 0, 1] });
-    for (const s of [1, -1]) { k.ball(R(.014), H(s * .119, .05, -.02), S.black, [.5, 1, 1]); k.pipe([H(s * .088, -.05, -.005), H(s * .06, -.09, -.03), H(0, -.112, -.04)], .005, S.black, 5, 3); }
+    net(k, soft([blob(c, [R(.115), R(.127), R(.138)])], .001, { cut: hole(0) }), h * .5, { c: '#ffffff', k: 3, r: .5, m: 0 });
+    net(k, soft([blob(c, [R(.109), R(.121), R(.132)])], .001, { cut: hole(.006) }), h * .5, S.black);
+    k.sweep([[...H(-.094, .056, -.06), R(.012), .004], [...H(-.057, .062, -.117), R(.024), .005], [...H(0, .064, -.141), R(.03), .005], [...H(.057, .062, -.117), R(.024), .005], [...H(.094, .056, -.06), R(.012), .004]], S.black, { ring: 8, steps: 4, side: [0, 0, 1] });
+    for (const s of [1, -1]) { k.ball(R(.014), H(s * .111, .05, -.02), S.black, [.5, 1, 1]); k.pipe([H(s * .088, -.05, -.005), H(s * .06, -.09, -.03), H(0, -.112, -.04)], .005, S.black, 5, 3); }
   } else if (o.helmet) {                                 // half helmet with a small peak and chin strap
     k.ball(R(.128), H(0, .038, .012), { c: '#ffffff', k: 3, r: .22, m: 0 }, [.94, .98, 1.08], -.12, 1.62);
     k.sweep([[...H(-.09, .045, -.075), R(.014), .004], [...H(0, .05, -.165), R(.034), .005], [...H(.09, .045, -.075), R(.014), .004]], { c: '#ffffff', k: 3, r: .3, m: 0 }, { ring: 8, steps: 4, side: [0, 0, 1] });
@@ -202,7 +204,8 @@ export function person(k, J, o = {}) {
   if (o.mask) net(k, soft([blob(H(0, -.048, -.035), [R(.066), R(.062), R(.07)]), blob(H(0, -.03, -.08), [R(.026), R(.036), R(.026)])], R(.02)), h * .72, { c: o.mask, r: .9, m: 0 });
   if (o.face) {                                          // eyes, brows and mouth for a face seen up close
     for (const s of [1, -1]) {
-      k.ball(R(.0125), H(s * .031, -.009, -.0665), { c: '#eee9e2', r: .35, m: 0 }, [1.15, .62, 1]); k.ball(R(.0074), H(s * .0305, -.009, -.0752), { c: '#1d120c', r: .2, m: 0 }, [1, 1, .8]);
+      k.ball(R(.0118), H(s * .032, -.009, -.0655), { c: '#d9cfc6', r: .4, m: 0 }, [1.1, .5, 1]); k.ball(R(.0068), H(s * .0335, -.0088, -.0735), { c: '#1d120c', r: .2, m: 0 }, [1, .92, .8]);
+      k.sweep([[...H(s * .0185, -.0075, -.0765), R(.0014), .002], [...H(s * .033, -.0025, -.078), R(.0024), .003], [...H(s * .0475, -.0085, -.0665), R(.0016), .002]], HAIR, { ring: 6, steps: 3, side: [0, 1, 0] });
       k.sweep([[...H(s * .015, .0095, -.0855), R(.003), .003], [...H(s * .032, .0135, -.081), R(.0042), .003], [...H(s * .05, .008, -.067), R(.0025), .003]], HAIR, { ring: 6, steps: 3, side: [0, 1, 0] });
     }
     k.sweep([[...H(-.022, -.054, -.083), .002, .002], [...H(0, -.0555, -.0915), R(.0055), .003], [...H(.022, -.054, -.083), .002, .002]], { c: '#9a5b4b', r: .6, m: 0 }, { ring: 6, steps: 4, side: [0, 1, 0] });

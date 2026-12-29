@@ -2,21 +2,22 @@ import * as THREE from 'three';
 
 // How the player's rider moves: a foot goes down at a stop, the trunk follows throttle, brakes and bends, the head looks
 // into the bend, the back of the shirt fills with wind. Rest pose in metres, forward is -z, right side given, left mirrored.
-export const JOINTS = { hip: [0, .87, .14], neck: [0, 1.37, .02], head: [0, 1.52, -.02], elbow: [.27, 1.12, -.1], wrist: [.3, 1, -.3], knee: [.17, .8, -.3], ankle: [.15, .46, -.22] };
+export const JOINTS = { hip: [0, .87, .14], neck: [0, 1.37, .02], head: [0, 1.5, -.02], elbow: [.27, 1.12, -.1], wrist: [.3, 1, -.3], knee: [.17, .8, -.3], ankle: [.15, .46, -.22] };
 const V = (...a) => new THREE.Vector3(...a), { clamp, smoothstep: smooth, lerp } = THREE.MathUtils;
-const NAMES = ['hips', 'trunk', 'head', 'shirt', 'thigh', 'shin', 'foot'], SHOULDER = [.146, 1.276, .039], TIP = .15;   // TIP: height of the ankle when the toes stand on the road
+const NAMES = ['hips', 'trunk', 'head', 'shirt', 'thigh', 'shin', 'foot', 'armR', 'armL'], SHOULDER = [.146, 1.276, .039], TIP = .15;   // TIP: height of the ankle when the toes stand on the road
 
 export function makePose(group, shift) {
   const J = Object.fromEntries(Object.entries(JOINTS).map(([k, [x, y, z]]) => [k, V(x, y, z + shift)])), left = v => V(-v.x, v.y, v.z);
-  const rest = { hips: J.hip, trunk: J.hip, head: J.neck, shirt: V(0, 1.05, .2 + shift), thigh: V(-.085, J.hip.y - .01, J.hip.z - .02), shin: left(J.knee), foot: left(J.ankle) };
+  const rest = { hips: J.hip, trunk: J.hip, head: J.neck, shirt: V(0, 1.05, .2 + shift), thigh: V(-.085, J.hip.y - .01, J.hip.z - .02), shin: left(J.knee), foot: left(J.ankle), armR: V(SHOULDER[0], SHOULDER[1], SHOULDER[2] + shift), armL: V(-SHOULDER[0], SHOULDER[1], SHOULDER[2] + shift) };
   const B = {}; for (const n of NAMES) { B[n] = new THREE.Bone(); B[n].position.copy(rest[n]); }
-  const at = { hips: group, trunk: B.hips, head: B.trunk, shirt: B.trunk, thigh: group, shin: group, foot: group };      // the leg is laid by hand, joint by joint
+  const at = { hips: group, trunk: B.hips, head: B.trunk, shirt: B.trunk, thigh: group, shin: group, foot: group, armR: group, armL: group };      // the leg is laid by hand, joint by joint
   for (const n of NAMES) { at[n].add(B[n]); if (at[n] !== group) B[n].position.sub(rest[n === 'trunk' ? 'hips' : 'trunk']); }
   const home = Object.fromEntries(NAMES.map(n => [n, B[n].position.clone()]));
   const skeleton = new THREE.Skeleton(NAMES.map(n => B[n]), NAMES.map(n => new THREE.Matrix4().setPosition(rest[n]).invert()));
 
   // Which bones carry each corner of a body part, from where it lies in the rest pose.
   const legDir = rest.shin.clone().sub(rest.thigh), long = legDir.length(), shinDir = rest.foot.clone().sub(rest.shin), low = shinDir.length(); legDir.normalize(); shinDir.normalize();
+  const armDir = [J.elbow.clone().sub(rest.armR).normalize(), left(J.elbow).sub(rest.armL).normalize()];
   const fold = legDir.clone().add(shinDir).normalize();
   function weigh(geo, part) {
     const P = geo.attributes.position, idx = new Uint16Array(P.count * 4), w = new Float32Array(P.count * 4), p = V(), q = V();
@@ -29,7 +30,8 @@ export function makePose(group, shift) {
       } else {
         const up = (p.y - J.hip.y) / (J.neck.y - J.hip.y), head = smooth(p.y, J.neck.y - .015, J.neck.y + .06), trunk = smooth(up, -.05, .4);
         const wind = p.y < J.neck.y - .06 ? smooth(p.z - lerp(J.hip.z, J.neck.z, up), .05, .13) * Math.exp(-(((p.y - 1.05) / .15) ** 2)) * .9 : 0;
-        set = [[0, (1 - trunk) * (1 - wind)], [1, (trunk - head) * (1 - wind)], [2, head], [3, wind]];
+        const side = p.x > 0 ? 0 : 1, along = q.subVectors(p, side ? rest.armL : rest.armR).dot(armDir[side]), off = q.addScaledVector(armDir[side], -along).length(), arm = smooth(along, 0, .09) * (1 - smooth(off, .062, .08));   // the sleeve
+        set = arm > 0 ? [[0, (1 - trunk) * (1 - arm)], [1, trunk * (1 - arm)], [7 + side, arm]] : [[0, (1 - trunk) * (1 - wind)], [1, (trunk - head) * (1 - wind)], [2, head], [3, wind]];
       }
       set.forEach(([b, v], n) => { idx[i * 4 + n] = b; w[i * 4 + n] = Math.max(v, 0); });
       const sum = w[i * 4] + w[i * 4 + 1] + w[i * 4 + 2] + w[i * 4 + 3]; for (let n = 0; n < 4; n++) w[i * 4 + n] /= sum;
@@ -65,5 +67,6 @@ export function makePose(group, shift) {
   }
   // where the arm starts, in the scooter's own space
   const shoulder = (o, s) => o.set(s * SHOULDER[0], SHOULDER[1] - J.hip.y, SHOULDER[2] + shift - J.hip.z).applyMatrix4(B.trunk.matrix).applyMatrix4(B.hips.matrix);
-  return { skeleton, weigh, update, shoulder };
+  const arm = (i, from, to) => { const b = i ? B.armR : B.armL; b.position.copy(from); b.quaternion.setFromUnitVectors(armDir[i ? 0 : 1], d.subVectors(to, from).normalize()); };   // i: 0 left, 1 right
+  return { skeleton, weigh, update, shoulder, arm };
 }

@@ -44,7 +44,7 @@ function hand(k) {
     const mcp = at(x * .95, .037 + d * .5, .006 - d), pip = at(x, .021, -.034 - d), dip = at(x, -.012, -.037 - d * .6), tip = at(x * .98, -.031, -.012);
     parts.push(cone(mcp, pip, r * 1.2, r * 1.08), cone(pip, dip, r * 1.08, r), cone(dip, tip, r, r * .92), blob([mcp[0], mcp[1] + .004, mcp[2]], [r * 1.12, r * .95, r * 1.25]));
   }
-  const back = [...F.map(([x], i) => cone(at(x * .62, .03, .064), at(x * .92, .032, .012), .0185, .0165)), cone(at(-.004, .026, .058), W, .027, .0275, [.86, 1.12, 1]), cone(W, at(WRIST[0] + .013, WRIST[1] - .014, WRIST[2] + .058), .0265, .0262)];
+  const back = [...F.map(([x], i) => cone(at(x * .62, .03, .064), at(x * .92, .032, .012), .0185, .0165)), cone(at(-.004, .026, .058), W, .026, .0245, [.9, 1.1, 1]), cone(W, at(WRIST[0] + .013, WRIST[1] - .014, WRIST[2] + .058), .0238, .0218)];
   const thumb = [cone(at(-.026, .018, .062), at(-.05, .006, .03), .0165, .0135), cone(at(-.05, .006, .03), at(-.054, -.012, -.002), .0135, .0118), cone(at(-.054, -.012, -.002), at(-.045, -.026, -.02), .0115, .0105)];
   const fingers = soft(parts, .0045), palm = soft(back, .02), th = soft(thumb, .008), all = soft([{ d: fingers.f, lo: fingers.lo, hi: fingers.hi }, { d: palm.f, lo: palm.lo, hi: palm.hi }, { d: th.f, lo: th.lo, hi: th.hi }], .013);
   const crease = (x, y, z) => { const X = x - gx, Y = y - gy, Z = z - gz; let b = 0;
@@ -70,7 +70,7 @@ function cockpit(k) {                                    // bars, switches, leve
   k.sweep([[-.07, .022, .006, 2.4], [-.045, .034, .011, 2.6], [.035, .036, .012, 2.6], [.071, .022, .006, 2.4]].map(([x, h, d, e]) => [M[0] + x, M[1] + .002 + x * .02, M[2] + x * .3 - d - .009, h, d, e]), S.black, { ring: 24, steps: 6, side: [0, 1, 0] });   // follows the tilt of the glass
   // hoses drop from the levers into the front panel
   k.pipe([[gx - .1, gy + .003, gz - .055], [.19, gy + .035, -.755], [.1, gy + .02, -.8], [.05, gy - .08, -.76]], .0042, S.rubber, 8, 8); k.pipe([[gx - .112, gy - .008, gz - .028], [.17, gy - .008, -.72], [.08, gy - .03, -.76], [.03, gy - .1, -.73]], .0048, S.rubber, 8, 8);
-  k.ball(.018, [.2, .92, -.8], S.amber, [1.6, .55, .8]);
+  k.ball(.018, [.11, .925, -.818], S.amber, [1.3, .6, 1.2]);     // set into the sides of the front panel
   mirror(k);
   const paint = { ...S.paint, c: RED };
   k.sweep([[-.135, .985, -.675, .034, .028, 2.6], [-.075, .985, -.705, .06, .036, 2.6], [0, .984, -.722, .076, .04, 2.6], [.075, .985, -.705, .06, .036, 2.6], [.135, .985, -.675, .034, .028, 2.6]], paint, { ring: 28, steps: 6, side: [0, 0, 1] });
@@ -104,12 +104,10 @@ export function makeBike() {
   let seen = false; const draw = all => trunk.geometry.setDrawRange(0, all ? Infinity : 0); draw(false); trunk.onBeforeShadow = () => draw(true); trunk.onAfterShadow = () => draw(seen);
 
   // arms: y runs from shoulder to elbow and from elbow to wrist; a short sleeve covers the upper half
-  const upper = kit(k => {
-    net(k, soft([cone([0, 0, 0], [0, UPPER * .6, 0], .046, .052)], .01, { bump: sleeveFolds(UPPER, .1), cut: (x, y) => y - UPPER * .56 }), .008, { c: SHIRT, r: .9, m: 0 });
-    net(k, soft([cone([0, UPPER * .45, 0], [0, UPPER, 0], .039, .036)], .01), .009, S.skin);
-  }).build();
-  const fore = kit(k => net(k, soft([cone([0, 0, 0], [0, FORE * .3, 0], .036, .0375), cone([0, FORE * .3, 0], [0, FORE, 0], .0375, .0252)], .02), .0075, S.skin)).build();
-  const arms = [-1, 1].map(() => [mesh(upper, hard, g), mesh(fore, hard, g)]);
+  // through the rider's eyes only: seen from outside, the sleeves belong to the shirt
+  const cuff = kit(k => net(k, soft([cone([0, 0, 0], [0, UPPER * .6, 0], .046, .052)], .01, { bump: sleeveFolds(UPPER, .1), cut: (x, y) => y - UPPER * .56 }), .008, { c: SHIRT, r: .9, m: 0 })).build(), upper = kit(k => net(k, soft([cone([0, UPPER * .45, 0], [0, UPPER, 0], .037, .0305)], .01), .008, S.skin)).build();
+  const fore = kit(k => net(k, soft([cone([0, 0, 0], [0, FORE * .28, 0], .0305, .0325, [1, 1, 1]), cone([0, FORE * .28, 0], [0, FORE, 0], .0325, .0218)], .02), .007, S.skin)).build();
+  const arms = [-1, 1].map(() => [mesh(upper, hard, g), mesh(fore, hard, g), mesh(cuff, hard, g)]);
 
   detail.k = 1;
   // mirror glass shows a street of its own; screen; number plate
@@ -127,17 +125,17 @@ export function makeBike() {
   g.add(front, lamp, lamp.target);
 
   function show(on, whole) {
-    g.userData.on = on; for (const o of [front, frame, legs, trunk, plate, ...arms.flat()]) o.visible = on; draw(seen = on && whole);
+    g.userData.on = on; for (const o of [front, frame, legs, trunk, plate, ...arms.flat()]) o.visible = on; draw(seen = on && whole); for (const a of arms) a[2].visible = on && !whole;
   }
   const Y = V().set(0, 1, 0), wrist = V(), shoulder = V(), elbow = V(), axis = V(), pole = V(), d = V();
   const lay = (o, a, b, L) => { d.subVectors(b, a); o.scale.set(1, d.length() / L, 1); o.position.copy(a); o.quaternion.setFromUnitVectors(Y, d.normalize()); };
   function steer(angle) {
     front.rotation.y = angle; front.updateMatrix();
-    arms.forEach(([u, f], i) => {
+    arms.forEach(([u, f, c], i) => {
       const s = i * 2 - 1; wrist.set(s * (GRIP[0] + WRIST[0] + .013), GRIP[1] + WRIST[1] - .014, GRIP[2] + WRIST[2] + .058 - PIVOT).applyMatrix4(front.matrix); seen ? pose.shoulder(shoulder, s) : shoulder.set(s * .3, 1.13, .06);   // through the rider's eyes the arms come in from below
       axis.subVectors(wrist, shoulder); const D = Math.min(axis.length(), UPPER + FORE - .004), along = (D * D + UPPER * UPPER - FORE * FORE) / (2 * D), out = Math.sqrt(Math.max(UPPER * UPPER - along * along, 0)); axis.normalize();
-      pole.set(s * .75, -1, .15).addScaledVector(axis, -pole.dot(axis)).normalize(); elbow.copy(shoulder).addScaledVector(axis, along).addScaledVector(pole, out);
-      lay(u, shoulder, elbow, UPPER); lay(f, elbow, wrist, FORE);
+      pole.set(s * (seen ? .28 : .75), -1, .15).addScaledVector(axis, -pole.dot(axis)).normalize(); elbow.copy(shoulder).addScaledVector(axis, along).addScaledVector(pole, out);
+      lay(u, shoulder, elbow, UPPER); lay(c, shoulder, elbow, UPPER); pose.arm(i, shoulder, elbow); lay(f, elbow, wrist, FORE);
     });
   }
   let before = 0;
