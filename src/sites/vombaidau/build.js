@@ -26,5 +26,22 @@ export default kit=>drawStrip(kit,(T,i,r)=>{
     panel(-r,-r+1.7,0,2.6,.06,'#54504a');
     box(-r,r,3.4,3.65,-7,.65,'#605953');
     T.at(r+.03,0,-2,Math.PI/2,()=>T.sign('GU Cafe',-2,2,2.6,.85,0,'#3e3433'));
-  }else T.fence(-r,0,0,{base:.1,h:1.45,cell:T.bars('#676962',5)});
+  }else if(i===2){
+    // 915779703824353. Dải đất cỏ, nắp mương và phần sân đất sau lưới.
+    T.drape([[-r,0],[r,0],[r,5.7],[-r,5.7]],.175,'#85864b');
+    T.drape([[-r,0],[r,0],[r,-13],[-r,-13]],.19,'#ab8961');
+    for(let x=-r;x<r;x+=1)
+      T.drape([[x,4],[x+.95,4],[x+.95,4.94],[x,4.94]],.21,'#ada99a');
+    T.fence(-r,0,0,{base:.1,h:1.45,cell:T.bars('#676962',5)});
+    const leaves=T.pic.leaves([66,103,38]);
+    for(const x of [-7,-2.5]){
+      T.tree(x,1.3,7.2,3.2,leaves,{n:18});
+      T.crown(x,T.land(x,1.3)+.38,1.3,1.6,.45,1.1,8,.85,leaves);
+    }
+  }
+  else {
+    box(-r,r,-.5,2.35,-.18,0,'#63958b');
+    box(-r,r,2.35,2.42,-.21,.03,'#95ada2');
+    for(const [x,z] of kit.site.garden) kit.post(x,z,.16);
+  }
 });

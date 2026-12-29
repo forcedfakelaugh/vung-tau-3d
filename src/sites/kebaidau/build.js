@@ -2,7 +2,7 @@
 // biển tím sau miệng lối vào. Không suy thêm chữ bị khuất.
 import { coast } from '../ketpbuild.js';
 export default kit=>{
-  const T=coast(kit);
+  const T=coast(kit,{uncapped:kit.site.lines[1]});
   const x=-2955-kit.site.at[0], z=-4853-kit.site.at[1];
   T.at(x,T.land(x,z),z,2.13,()=>{
     for(const x of [-3,3]) T.box(x-.07,x+.07,-.3,3.3,-.1,.1,'#acaba4');

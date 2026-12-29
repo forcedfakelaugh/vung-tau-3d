@@ -30,13 +30,25 @@ export default kit => {
       panel(l,r,0,3.2,.04,'#555253',{cell:T.slats('#aaa8a2','#555555')});
     } else if(k==='wood') gate(T,l,r);
     else if(k==='school'){
-      panel(l,r,-.6,4.6,0,white,{cell:T.slats('#dedcd6','#cfcdc6',4)});
+      // Gốc cây phía vỉa hè, ngoài lối vào.
+      kit.post(-1634.6-kit.site.at[0],-4514.6-kit.site.at[1],.22);
+      panel(l,r,-.6,4.6,0,'#e4e2dc');
       const fins=kit.paint(64,64,g=>{
-        g.fillStyle='#c4c2bb'; g.fillRect(-3,-3,70,70);
-        g.fillStyle=white; for(let i=0;i<64;i+=16) g.fillRect(i,0,8,64);
+        // 2254818558209298. Khe tối sau lam, đai ngang ở mỗi sàn.
+        g.fillStyle='#a0a29c'; g.fillRect(-3,-3,70,70);
+        g.fillStyle=white;
+        for(let i=0;i<64;i+=16) g.fillRect(i,0,10,64);
+        for(const y of [0,21,42,63]) g.fillRect(0,y,64,2);
       });
       panel(l,r,4,14,.04,white,{cell:fins,su:1.7,sv:10});
-      box(l,l+9,-.4,6,0,.24,'#d7d6d2');
+      const checks=kit.paint(64,64,g=>{
+        for(let i=0;i<4;i++) for(let j=0;j<4;j++){
+          g.fillStyle=[white,'#adb1b4','#dbdbd8','#85888c'][(i*3+j*j+j)%4];
+          g.fillRect(16*i,16*j,16,16);
+        }
+      });
+      panel(l,l+3.2,4,14,.08,white,{cell:checks,su:3.2,sv:3.2});
+      box(l,l+9,-.4,5,0,.24,'#d7d6d2');
       panel(l+.7,l+8.3,0,3.4,.26,'#a0917e');
       T.text('TRƯỜNG TIỂU HỌC HÒA BÌNH - CƠ SỞ 2',l+4.5,3.7,.28,8.7,.66,white,{on:'#939596'});
     } else if(k==='mint'){
@@ -44,12 +56,12 @@ export default kit => {
       for(let x=l+1;x<r-2;x+=4) panel(x,x+2,1.6,2.45,.04,white,{cell:T.slats('#804137','#502f29',8)});
       T.roof(l+8,r,-2.8,-.35,3.55,1,'#b55338');
     } else {
-      stone??=T.pic.stone([177,168,152],36,'#504c44');
+      stone??=T.pic.stone([145,139,127],54,'#776f65');
       box(l,r,-1,2.2,-.33,0,'#9c968a');
-      panel(l,r,-.8,2.2,.02,'#ffffff',{cell:stone,su:3.5,sv:2.7});
+      panel(l,r,-.8,2.2,.02,'#ffffff',{cell:stone,su:2.1,sv:1.55});
       if(k==='grey') box(l,r,2.2,3.5,-.28,0,'#b7b5ad');
       else panel(l,r,2.2,3.5,0,white,{cell:T.bars('#56665a'),kind:'cut',su:2});
-      for(let x=l;x<r;x+=4) box(x-.09,x+.09,2.2,3.68,-.3,.04,'#aaa99f',{fine:true});
+      for(let x=l;x<r;x+=4) box(x-.12,x+.12,k==='grey' ? .35 : 2.2,3.68,-.3,.1,'#aaa99f',{fine:k!=='grey'});
       T.stop(l,-.3,r,-.3,r,0,l,0);
     }
   });

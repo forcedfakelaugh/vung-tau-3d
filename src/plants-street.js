@@ -34,6 +34,17 @@ export const treeStep = k => Math.round(k % 1 * 4000) % 10;
 // Keep the surveyed roots and pits. The coconut clump is on the park side
 // of the crossing (916133160457850), beyond the row of trailing needles.
 export function waterfrontTree(x, z, name, scale) {
+  // 600353985799866. Tán tròn trước dãy tiệm, giữ gốc đo được.
+  if (Math.hypot(x+1037.6,z+3817.6)<1.5) return ['keoPho',.76];
+  // 1346940586688996. Tán hai bên khép lại sau cổng hoa giấy.
+  if (Math.hypot(x + 2463, z + 2588) < 2 || Math.hypot(x + 2453, z + 2582) < 2)
+    return ['bang', 1.07];
+  // 1101285974912986. Cây non phía kè đá, giữ nguyên gốc và va chạm.
+  if (Math.hypot(x + 2854, z + 5203) < 2 || Math.hypot(x + 2861, z + 5164) < 2)
+    return ['non', .86];
+  // 942953577886222. Tán thấp liền sườn dốc sau nhà cuối cùng.
+  if (x > -2955 && x < -2896 && Math.abs(z + 4021 - .77 * (x + 2901)) < 3)
+    return ['bang', .72];
   if (x < -1395 && x > -1450 && Math.abs(z + 1398 - .7 * (x + 1419)) < 3)
     return ['philao', scale * (name === 'sao' ? 1.28 : .96)];
   if (Math.hypot(x + 1314, z + 1316) < 2) return ['philao', 1.04];

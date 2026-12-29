@@ -16,6 +16,9 @@ const plan=strip('Cổng ngói ven biển Trần Phú', [-2781, -5311], [-2781, 
   [-2834.13, -5187.42], // 1101285974912986
 ]);
 // 1101285974912986. Dây leo trên giàn.
-for(const i of [0,3,6]) plan.garden.push([-55.6+.5*i,137.7-3*i,1.65,null,'bui',3.3]);
+for(const i of [0,1.5,3,4.5,6]) plan.garden.push([-55.6+.5*i,137.7-3*i,1.12,null,'bui',2.64,.51]);
 plan.clear.push([-2840.45,-5172.24,-2836.75,-5194.94,-2831.42,-5194.07,-2835.12,-5171.37]);
+// Cây non cách mặt trong kè khoảng một mét.
+export const saplings=[[-2851.4,-5172],[-2849.8,-5182],[-2848.3,-5191],[-2846.5,-5201]];
+for (const [x,z] of saplings) plan.garden.push([x-plan.at[0],z-plan.at[1],.82,null,'non']);
 export default plan;

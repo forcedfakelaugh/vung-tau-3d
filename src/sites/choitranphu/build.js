@@ -4,6 +4,8 @@ import { drawStrip } from '../tranphufront.js';
 export default kit=>drawStrip(kit,(T,i,r)=>{
   const {box,cyl}=T;
   if(i===0){
+    // 1544931639722862. Hai thân cây giữa dù và lề.
+    for(const [x,z] of kit.site.garden) kit.post(x,z,.2);
     T.roof(-r,r,-8,0,3.2,1.5,'#a55337');
     for(const x of [-8,0,8]){
       box(x-.13,x+.13,-1,3.25,-.45,-.2,'#65422f');

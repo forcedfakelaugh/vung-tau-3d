@@ -1,6 +1,11 @@
 // 863640042392190, 1104183297725635, 1101285974912986. Độ cao mái và nhịp giàn ước lượng.
 import { along } from '../tpnorthbuild.js';
-export default kit => along(kit,(T,k,l,r)=>{
+import { saplings } from './plan.js';
+export default kit => {
+  for(const [x,z] of saplings) kit.post(x-kit.site.at[0],z-kit.site.at[1],.08);
+  return along(kit,draw.bind(null,kit));
+};
+function draw(kit,T,k,l,r){
   const {box,panel}=T;
   if(k==='low'){
     T.kerb([[l,0],[r,0]],.38,.73,'#d3c6b4');
@@ -21,15 +26,16 @@ export default kit => along(kit,(T,k,l,r)=>{
     }
     if(vine){
       // Xe trong bóng giàn, không ghi biển số.
-      if(!kit.small) for(const x of [-6,-4.6,-3.2,1,2.4,3.8,5.2]){
+      for(const x of kit.small ? [-6,-4.6,1,2.4] : [-6,-4.6,-3.2,1,2.4,3.8,5.2]){
         T.at(x,0,-1.1,-.5,()=>{
-          const fine={fine:true};
-          for(const z of [-.57,.57]) T.box(-.09,.09,.02,.54,z-.24,z+.24,'#272727',fine);
-          T.box(-.23,.23,.42,.71,-.78,.61,x<0?'#404e62':'#403c40',fine);
-          T.box(-.21,.21,.71,.82,-.28,.75,'#242223',fine);
-          T.beam([0,.57,-.47],[0,1.05,-.6],.23,.13,'#46484b',fine);
+          for(const z of [-.57,.57]) T.box(-.09,.09,.02,.54,z-.24,z+.24,'#272727');
+          T.box(-.23,.23,.42,.71,-.78,.61,x<0?'#404e62':'#403c40');
+          T.box(-.21,.21,.71,.82,-.28,.75,'#242223');
+          T.beam([0,.57,-.47],[0,1.05,-.6],.23,.13,'#46484b');
         });
       }
+      panel(l,r,.14,2.8,-2.45,'#ffffff',{cell:T.bars('#405744',6),kind:'cut',su:2.1,sv:2.66});
+      T.stop(l,-2.52,r,-2.52,r,-2.38,l,-2.38);
       for(const z of [0,-1.5,-3]) box(l,r,3.2,3.36,z-.08,z+.08,c);
       for(let x=l;x<=r;x+=1.5) box(x,x+.09,3.34,3.43,-3,.1,c,{fine:true});
     } else {
@@ -38,4 +44,4 @@ export default kit => along(kit,(T,k,l,r)=>{
       box(l,r,3.2,3.45,-2.5,.5,'#6c6c69');
     }
   }
-});
+}

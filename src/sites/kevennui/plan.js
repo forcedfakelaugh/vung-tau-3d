@@ -7,8 +7,10 @@ const plan=verge('Kè ven núi Bãi Dâu',[-2978,-4280],[-2975,-4350],[
   [-2971,-4375],[-2995,-4375],[-2966,-4404],[-2955,-4182]
 ]);
 // 1298159984514230 và 852708790080987. Lùi bụi sau cổng, tránh gốc sát mép nhìn.
-plan.garden=plan.garden.filter(([x,z])=>z<85);
-plan.garden.push([6,-89,.8,null,'bangdl'],[0,83,.8,null,'bangdl']);
+plan.garden=plan.garden.filter(([,z])=>z<85)
+  .map(([x,z,s])=>[x,z,s,null,'bui',0,.46]);
+plan.garden.push([6,-89,.8,null,'bangdl'],[0,83,.8,null,'bangdl'],
+  [5,87,1.36,null,'bui',0,.52],[7,92,1.15,null,'bui',0,.48]);
 // 1298159984514230. Chừa tầm nhìn cổng gỗ.
 plan.clear.push([-2978.35,-4180.6,-2977.35,-4180.6,-2977.35,-4179.6,-2978.35,-4179.6]);
 export default plan;

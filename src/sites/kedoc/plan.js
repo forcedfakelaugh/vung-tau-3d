@@ -7,6 +7,9 @@ const gates = strip(plan.name,null,[
   [-2373.75,-2735.96,-4.69421,12,.6,5,'#895032'],
   [-2469.3,-2597.42,1.12935,9,.5,2,'#eee9dc'],
 ],[],plan.ride);
+// 1346940586688996. Hoa giấy bám trụ cuối cổng xanh, lối xe ở phía trước.
+plan.garden=plan.garden.filter(([,z])=>z>1);
+plan.garden.push([-3.8,-10.6,1.13,null,'giay',2.28],[-4.7,-9,.96,null,'gian',2.15]);
 plan.fronts = gates.fronts;
 plan.houses = gates.houses;
 plan.clear.push(...gates.clear);

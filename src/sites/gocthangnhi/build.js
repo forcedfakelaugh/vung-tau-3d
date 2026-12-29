@@ -28,13 +28,39 @@ export default kit=>drawStrip(kit,(T,i,r,house)=>{
         for(const y of [4,7.3,10.6,13.9]) panel(-.59,.59,y,y+2.2,.02,'#637687');
       });
     }
+  }else if(i===2){
+    // 475320135566915. Nhà thuốc ba tầng, cửa lùi trong khung đá.
+    house();
+    box(-r,r,0,4.2,0,.12,'#a88c6e');
+    panel(-1.76,1.76,0,3.17,.14,'#28292b');
+    T.text(['NHÀ THUỐC TÂY','KHỎE ĐẸP'],0,3.3,.16,2*r,1.29,'#217453',{on:'#edf6ed'});
+    box(-r,0,7.45,7.67,0,.65,white);
+  }else if(i===3){
+    // 9096676540344912. Một chóp trắng, hai trụ xanh ở ban công.
+    house();
+    panel(-r+.23,r-.23,0,3.4,.05,'#93847c');
+    for(const y of [3.75,7.5]) box(-r,r,y,y+.2,0,1,white);
+    for(const x of [-r+.23,r-.23]) box(x-.1,x+.1,3.9,7.5,.72,.93,'#82bfdb');
+    quad([-2,7.68,1],[2,7.68,1],[0,9.5,1],[0,9.5,1],white);
+    quad([-1.54,7.8,1.03],[1.54,7.8,1.03],[0,9.16,1.03],[0,9.16,1.03],'#c0ced9');
+  }else if(i>=5){
+    // 772311328421633, 600353985799866. Hiên trắng và hiên xanh.
+    box(-r,r,-.6,i===5?3.9:7,-(i===5?5:8),0,i===5?'#ccc6b8':'#cdd9cb');
+    if(i===6) panel(-r,r,4,7,.03,white,{cell:T.window('#cdd9cb',{rail:'#485f55'}),su:3,sv:3});
+    const count=i===5?1:2;
+    for(let j=0;j<count;j++){
+      const l=-r+2*r*j/count,h=l+2*r/count;
+      panel(l+.13,h-.13,0,3,.04,'#302f2d');
+      quad([l,2.48,1.65],[h,2.48,1.65],[h,3.04,0],[l,3.04,0],i===5?white:'#488d72');
+      panel(l,h,2.25,2.49,1.65,white);
+      panel(l,h,3.08,3.83,.06,i===5?'#938776':'#36825c');
+    }
   }else{
     house();
-    quad([-r,2.8,1.5],[r,2.8,1.5],[r,3.5,0],[-r,3.5,0],'#467e76');
-    if(i===2) for(const x of [-2.5,2.5]){
-      quad([x-2.5,11,.3],[x+2.5,11,.3],[x,13,.3],[x,13,.3],white);
-      quad([x-1.8,11,.34],[x+1.8,11,.34],[x,12.45,.34],[x,12.45,.34],'#89a9b9');
-      for(const y of [4,7.5,10.9]) box(x-2.5,x+2.5,y,y+.18,0,.85,white);
-    }
+    panel(0,r,0,3.2,.06,'#292527');
+    T.text('CẦM ĐỒ ANH ĐÀO',r/2,3.3,.1,r,1.17,'#b62322',{on:'#e7b93a'});
+    for(const [l,h,col] of [[-r,0,'#599e80'],[0,r,'#68798b']])
+      quad([l,2.7,1.5],[h,2.7,1.5],[h,3.3,0],[l,3.3,0],col);
+    T.text('CẦM ĐỒ ANH ĐÀO',r/2,2.32,1.51,r,.4,'#ab2821',{on:white});
   }
 });

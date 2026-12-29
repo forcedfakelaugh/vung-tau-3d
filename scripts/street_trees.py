@@ -372,6 +372,23 @@ def tiles():
         if not (X0 + 8 < a < X1 - 8 and Z0 + 8 < b < Z1 - 8): continue
         i, j = int((a - T['x0']) // T['size']), int((b - T['z0']) // T['size']); key = f'{i}_{j}'
         if key not in tile: lost['no tile'] += 1; continue
+        # Trần Phú, đo dọc tim đường từ Bãi Trước như hillside ở trên.
+        # 942953577886222, 1298159984514230, 852708790080987, 1789654015159282:
+        # tán vệ tinh thuộc sườn núi, không phải hai hàng cây trên vỉa hè.
+        if street == 'Trần Phú' and a < -2800 and -4750 < b < -3990:
+            line, side = rows[street]
+            station = line.project(shapely.Point(a, b))
+            if any(lo <= station <= hi for lo, hi in ((3525, 3610), (3736, 3805), (3908, 4007), (4180, 4277))):
+                p, q = line.interpolate(station - 2), line.interpolate(station + 2)
+                inland = side * ((q.x-p.x)*(b-p.y) - (q.y-p.y)*(a-p.x)) > 0
+                # Đầu cổng gỗ để trống. Trên dốc chỉ giữ cây lùi vào sườn.
+                gate = 3736 <= station < 3758
+                slope = 4180 <= station <= 4277
+                if not inland or gate or (slope and a < p.x + 7):
+                    lost['open coast'] += 1
+                    continue
+                if 3758 <= station <= 4007:
+                    h, dia = min(h, 8.5), min(dia, 9.5)
         if src == 4: pinned += 1
         if row: measured[street] += 1
         taken[int(a // 8), int(b // 8)].append((a, b)); at.append((a, b)); put[key].append([round((a - T['x0'] - i * T['size']) * 10), round((b - T['z0'] - j * T['size']) * 10), k, round(h * 10), round(dia * 10)])

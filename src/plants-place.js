@@ -91,6 +91,15 @@ export function* extras(P, tile, buildings, small) {
     if (grove && k > .5) { yield ['su', u, v, .75 + s * .3]; continue; }
     yield [k < (dry ? .1 : .02) ? 'tro' : k < .34 ? 'keo' : k < .346 ? 'giay' : 'bui', u, v, (k < .34 ? .6 : 1) + s * .55];
   }
+  // 942953577886222. Chân dốc phía núi sau ban công, chừa đường nhánh.
+  if (tile.x < -2897 && xe > -2950 && tile.z < -4022 && ze > -4065) {
+    const count = small ? 7 : 10;
+    for (let i = 0; i < count; i++) {
+      const t = i / (count - 1), u = -2899 - 41.4 * t, v = -4024 - 32.4 * t;
+      if (u >= tile.x && u < xe && v >= tile.z && v < ze && P.road(u,v).d > 2 && P.clear(u,v,1))
+        yield ['bui', u, v, 1.24 + hash(u,v) * .27];
+    }
+  }
   // Flowering vines over the low walls on Trần Phú (Mapillary 1041551001055471).
   for (const [u, v, scale] of [[-2319.7,-3543.3,.74], [-2334.8,-3555.3,1.08], [-2336.4,-3556.5,.87]]) {
     if (u >= tile.x && u < xe && v >= tile.z && v < ze && P.road(u, v).d > 1 && P.clear(u, v, .55))

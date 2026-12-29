@@ -4,7 +4,7 @@ import { coast } from '../ketpbuild.js';
 import { drawStrip } from '../tranphufront.js';
 export default kit=>{
   const root=coast(kit).root;
-  root.add(drawStrip(kit,({box,roof,panel,bars,ball},i,r)=>{
+  root.add(drawStrip(kit,({box,roof,panel,bars},i,r)=>{
     if(!i){
       box(-r,r,-.6,3.5,-.6,0,'#9e6241');
       for(const x of [-5.8,-3,3,5.8]) box(x-.2,x+.2,-.5,3.65,-.6,.24,'#70412f');
@@ -19,8 +19,6 @@ export default kit=>{
         box(x-.39,x+.39,2.4,2.58,-.58,.18,'#ffffff');
       }
       box(-4.3,-4,0,3,-.25,.25,'#594939');
-      for(let k=0;k<7;k++) ball(-4.2+Math.cos(k)*1.35,3.8+Math.sin(k),.4,1.1,.95,.9,
-        ['#922459','#414f2d','#ad3861'][k%3],{n:5,m:3,fine:k%2===1});
     }
   }));
   return root;
