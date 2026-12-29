@@ -181,7 +181,7 @@ const JOBS = {
   },
   async trees(i, j, names) {
     const t = await around(i, j), b = box(i, j), P = place, X = []; scope = colliderOf(`${i}_${j}`, t);
-    const put = (name, x, y, z, s, street = false, wide = 1, tone = null) => {     // x, y, z, size, turn, model, bright, warm
+    const put = (name, x, y, z, s, street = false, wide = 1, tone = null, gardenWidth = 1) => {     // x, y, z, size, turn, model, bright, warm
       if (onRocks(x, z)) return;
       const q = spot(x, z, 21), hill = P.hill(x, z), wild = hill ? patch(x, z, 60) - .5 : 0;
       if (street && x < -990 && z < -400) [name, s] = waterfrontTree(x, z, name, s);
@@ -190,7 +190,7 @@ const JOBS = {
       const emit = (bright, warm) => {
         const [turn, width] = street && ENVELOPE[name]
           ? fitCrown(scope, x, z, name, s, q * 6.283, wide * [.9, 1, 1.12][Math.floor(spot(x, z, 24) * 3)])
-          : [q * 6.283, 1];
+          : [q * 6.283, gardenWidth];
         X.push(x, y, z, s, turn, names.indexOf(name) + (width - 1) * .25, bright, warm);
       };
       if (tone !== null) { emit(tone * (.85 + spot(x, z, 22) * .3), .01); return; }
@@ -262,12 +262,12 @@ const JOBS = {
     // Greenery over the stone crest (1775618286680224). Roots sit on
     // the coping, leaving gates and the lamp strip clear.
     if (!small && b.x < -300 && b.x+b.size > -1250 && b.z < 1100 && b.z+b.size > 250) {
-      for (const [a,end,h] of [[1064,1152,2.2],[1396,1458,2.7],[1469,1511,2.1],[1916,1974,2.6]]) {
+      for (const [a,end,h] of [[1396,1458,2.7],[1916,1974,2.6]]) {
         // Match the wall bays in halong/coast.js. The first and last
         // bays at the side streets are missing, even if their centre is clear.
         const n = Math.ceil((end-a)/4.5);
         for (let j = 0; j < n; j++) {
-          if ((a === 1396 && !j) || (a === 1469 && (j < 2 || j >= n-3))) continue;
+          if (a === 1396 && !j) continue;
           const at = k => frame(a+(end-a)*k/n).at(-9.95);
           const [u,v] = at(j), [r,t] = at(j+1), x = (u+r)/2, z = (v+t)/2;
           if (x < b.x || z < b.z || x >= b.x+b.size || z >= b.z+b.size || roads.probe(x,z).dc < 1.6 || !P.clear(x,z,.7)) continue;
@@ -278,10 +278,10 @@ const JOBS = {
     // Planters use the city tree instances, including their distant silhouettes.
     for (const site of SITES) if (site.garden) {
       const [X,Z] = site.at, a = site.turn ?? 0, c = Math.cos(a), l = Math.sin(a);
-      for (const [u,v,size,y,name = 'bui',lift = 0,tone = null] of site.garden) {
+      for (const [u,v,size,y,name = 'bui',lift = 0,tone = null,width = 1] of site.garden) {
         const x = X + u*c + v*l, z = Z - u*l + v*c;
         if (x < b.x || z < b.z || x >= b.x+b.size || z >= b.z+b.size) continue;
-        put(name, x, y == null ? land(x,z) + lift : Math.max(0,land(X,Z)) + y, z, size, name === 'phuong', 1, tone);
+        put(name, x, y == null ? land(x,z) + lift : Math.max(0,land(X,Z)) + y, z, size, name === 'phuong', 1, tone, width);
       }
     }
     for (let q = 0; q < planted.length; q += 4) { const x = planted[q], z = planted[q + 2]; if (x < b.x || z < b.z || x >= b.x + b.size || z >= b.z + b.size) continue; const [name, s] = species(P, x, z, planted[q + 3], true); put(name, x, planted[q + 1], z, s); }

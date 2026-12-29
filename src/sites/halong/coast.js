@@ -15,6 +15,9 @@ const iron = '#273d40', gold = '#bb9864', milk = '#fff8d3', light = { glow: 1 },
 export default function coast(kit) {
   const { T, R, grp, box, cyl, face } = tools(kit);
   const { site, land, mesh, post } = kit, [X,Z] = site.at, root = grp(null);
+  for (const [x,z,size,,kind] of site.garden) {
+    if (['bang','phuong','philao','su'].includes(kind)) post(x,z,(kind==='philao' ? .2 : .3)*size);
+  }
   const rod = new T.CylinderGeometry(1, 1, 1, 6, 1, true), up = new T.Vector3(0,1,0);
   const globe = new T.SphereGeometry(1, 6, 4);
   const local = (s,o) => {
@@ -97,19 +100,22 @@ export default function coast(kit) {
   }
   // Hàng rào hướng biển và tường trắng phía núi, s2260.
   if (site.start===2220) {
-    for(let s=2260;s<2295;s+=5) bay(s,s+5,true);
+    for(let s=2260;s<2285;s+=5) bay(s,s+5,true);
     for(let s=2262;s<2286;s+=3) {
       const [x,z]=local(s,-9.8), [u,v]=local(s+3,-9.8);
       if(!free(x,z,1)||!free(u,v,1)) continue;
       const g=grp(root,x,land(x,z),z,Math.atan2(z-v,u-x)), len=hypot(u-x,v-z);
-      box(g,len+.03,3.1,.24,len/2,-.6,0,'#f4f4ee');
+      const dark=s>=2274;
+      box(g,len+.03,3.1,.24,len/2,-.6,0,dark?'#546867':'#f4f4ee');
+      if(dark) for(let i=0;i<6;i++) box(g,.045,2.48,.06,len*i/6,0,.13,'#788886');
+      if(s===2271) box(g,len,1.06,.13,len/2,2.54,0,'#e5e7e4');
       box(g,len+.05,.14,.34,len/2,2.5,0,'#e3e4df');
       kit.wall([x,z,u,v,u+.16,v-.2,x+.16,z-.2]);
     }
   }
   // Mapillary 674300415220000, 2933043060203494, 638390735865570,
   // 1683863162500640, 640801878922001, 1701237067453349. Breaks leave gates and temple models clear.
-  const spans = [[1064,1152,2.2],[1276,1289,3],[1396,1458,2.7],[1469,1511,2.1],
+  const spans = [[1064,1152,2.2],[1258,1274,2.3],[1280.7,1283.8,3],[1396,1458,2.7],[1469,1511,.38],
     [1533,1559,1.8],[1916,1974,2.6],[2181,2198,2.3],[2325,2334,2.2]];
   let stone;
   for (const [start,end,h] of spans) {
@@ -123,16 +129,34 @@ export default function coast(kit) {
         g.fillRect(i,12*j,w-1,11); i+=w;
       }
     });
-    const n=Math.ceil((b-a)/4.5);
+    const n=Math.ceil((b-a)/(start===1258 ? 2 : 4.5));
     for(let j=0;j<n;j++) {
       const [x,z]=local(a+(b-a)*j/n,-9.95), [u,v]=local(a+(b-a)*(j+1)/n,-9.95);
       const len=hypot(u-x,v-z), y=land(x,z), dy=land(u,v)-y;
-      if(!free(x,z,1.5)||!free(u,v,1.5)) continue;
+      const stepped=start===1258 || start===1280.7;
+      const gap=stepped ? .36 : 1.5;
+      if(!free(x,z,gap)||!free(u,v,gap)) continue;
       const g=grp(root,x,y,z,Math.atan2(z-v,u-x));
       const slope=m=>{
         const p=m.geometry.attributes.position;
         for(let i=0;i<p.count;i++) p.setY(i,p.getY(i)+dy*(.5+p.getX(i)/len));
       };
+      const dx=.18*(v-z)/len,dz=.18*(x-u)/len;
+      kit.wall([x+dx,z+dz,u+dx,v+dz,u-dx,v-dz,x-dx,z-dz]);
+      // 1035488402013727: tường sơn phẳng. 649880148049930: bó thấp dưới tán.
+      if(start===1064 || start===1469) {
+        slope(box(g,len+.03,h+1.3,.34,len/2,-1.3,0,start===1064?'#a9b4b0':'#96978b'));
+        continue;
+      }
+      // 1874627603309764: bậc thấp và kè đá lùi vào núi.
+      if(stepped) {
+        slope(box(g,len+.03,2.22,.36,len/2,-1.3,0,'#767972'));
+        slope(face(g,len,1.6,len/2,.12,.19,0,'#919896',{cell:stone}));
+        slope(box(g,len+.03,.12,1.36,len/2,.88,-.5,'#999987'));
+        slope(box(g,len+.03,h+1,.32,len/2,-1,-1.03,'#53534b'));
+        slope(face(g,len,h,len/2,h/2,-.86,0,'#777e78',{cell:stone}));
+        continue;
+      }
       slope(box(g,len+.03,h+1.3,.34,len/2,-1.3,0,'#767570'));
       slope(face(g,len,h+.6,len/2,h/2-.3,.18,0,'#ffffff',{cell:stone}));
       for(const top of [h,h+.76]) slope(box(g,len+.03,.14,.39,len/2,top,0,'#d3cfc0'));
@@ -141,8 +165,6 @@ export default function coast(kit) {
         if(i && kit.small) face(g,.13,.8,x,base+.4,.08,0,'#bab9b0');
         else box(g,i ? .105 : .27,.8,i ? .15 : .29,x,base,0,'#bab9b0');
       }
-      const dx=.18*(v-z)/len,dz=.18*(x-u)/len;
-      kit.wall([x+dx,z+dz,u+dx,v+dz,u-dx,v-dz,x-dx,z-dz]);
     }
   }
   // Đáy cột nằm dưới nền, đáy đế bị che. Giữ nắp trên.
@@ -237,6 +259,22 @@ export default function coast(kit) {
   });
   // 1701237067453349, 1208990137496921: biển xanh hai dòng ở cổng, dưới chữ trên mái.
   if(site.start===2220) {
+    // 1701237067453349. Hai góc mặt tiền nhà 24 theo footprint, giữ biển mái
+    // của fronts_hand. Cửa lưới sẫm hai bên ô ban công lùi.
+    const left=-208.9-X, near=1056.6-Z, right=-199.2-X, far=1072.6-Z;
+    const facade=grp(root,(left+right)/2,min(land(left,near),land(right,far)),
+      (near+far)/2,Math.atan2(near-far,right-left));
+    const width=hypot(right-left,far-near);
+    box(facade,width,9.55,.24,0,3.35,.66,'#f6f6ef');
+    for(const y of [4.85,8,11.15]) {
+      for(const u of [-5.85,5.85]) {
+        face(facade,4.45,1.9,u,y,.8,0,'#29353a');
+        for(let i=-2;i<=2;i++) face(facade,.055,1.9,u+i*.74,y,.81,0,'#8e9692');
+        face(facade,4.45,.055,u,y,.81,0,'#8e9692');
+      }
+      face(facade,4.9,2.45,0,y,.8,0,'#495051');
+      box(facade,5.15,.88,.42,0,y-1.23,.97,'#e5e3d9');
+    }
     const [x,z]=local(2314,-9.6), g=grp(root,x,land(x,z),z,frame(2314).angle-1.34);
     const blue='#497da6', red='#792d35';
     box(g,.09,3.3,.09,0,0,0,iron);
@@ -257,6 +295,16 @@ export default function coast(kit) {
     const levels=[-w/2,0,w/2].map(u=>{const [a,b]=f.at(edge,u);return land(a-X,b-Z);});
     const g=grp(root,x,max(...levels),z,f.angle);
     const ivory='#fff9ec', glass={kind:'gloss',glow:.07};
+    if(s===1643) {
+      box(g,w,h+3,d,0,-3,-d/2,wall);
+      box(g,w+.4,.19,d+1,0,h,-d/2+.3,trim);
+      for(const u of [-4,-1,3]) {
+        const door=u===-1;
+        box(g,door?1.6:1.2,door?2.6:1.65,.12,u,door?0:.85,.06,ivory);
+        face(g,door?1.42:1,door?2.5:1.45,u,door?1.25:1.68,.13,0,'#354448');
+      }
+      continue;
+    }
     const tower=s===99, arcade=s===2402;
     const base=4.3, n=max(1,Math.round((h-base)/3.25)), step=(h-base)/n;
     const columns=Math.round(w/(tower?2.5:3.6)), span=w/columns;
@@ -279,6 +327,18 @@ export default function coast(kit) {
           box(g,span,.065,.11,u,y+.95,.6,ivory);
         }
       }
+    }
+    if(s===1904) {
+      // Cổng thép tối giữa hai mảng tường có khe trắng, khung đứng trên ban công.
+      box(g,4.2,h-base,.85,0,base,.86,'#484e50');
+      box(g,6,.38,2,0,h-.38,1,'#777c7c');
+      box(g,w,4.2,.32,0,-.8,3.3,'#a19f95');
+      box(g,5.4,3.2,.1,0,0,3.51,trim);
+      for(const side of [-1,1]) for(let i=0;i<4;i++)
+        box(g,.4,2.3,.08,side*(3.7+i*1.55),.8,3.5,ivory);
+      kit.wall([[3.12,-w/2],[3.12,w/2],[3.58,w/2],[3.58,-w/2]]
+        .flatMap(([depth,u])=>f.at(edge+depth,u).map((v,i)=>v-site.at[i])));
+      continue;
     }
     for(let j=0;j<columns;j++) {
       const u=(j+.5)*span-w/2;

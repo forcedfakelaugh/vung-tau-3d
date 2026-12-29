@@ -47,3 +47,33 @@ test('Đường đất Nghinh Phong dừng trước vỉa hè ở điểm 14', (
   });
   assert.ok(nearest>10 && nearest<14, 'Mép đường đất cách tim đường '+nearest+' m');
 });
+
+import coast from '../src/sites/halong/coast.js';
+import baiDua from '../src/sites/halong-baidua/plan.js';
+import mercure from '../src/sites/halong-mercure/plan.js';
+import mui from '../src/sites/halong-mui/plan.js';
+
+test('Gốc cây Hạ Long chặn xe nhưng chừa đường nhánh và lối đi bộ', () => {
+  const line = new THREE.Line3(), nearest = new THREE.Vector3();
+  for (const site of [baiDua,mercure,mui]) {
+    const posts = [];
+    coast({ THREE, site, roads: [], small: true, land: () => 0, random: () => .5,
+      sign() {}, paint() {}, wall() {}, mesh: g => new THREE.Mesh(g),
+      post(x,z,r) { posts.push([x,z,r]); }
+    });
+    for (const [x,z,,,kind] of site.garden) {
+      if (!['bang','phuong','philao','su'].includes(kind)) continue;
+      const trunk = posts.find(([a,b]) => a===x && b===z);
+      assert.ok(trunk, kind);
+      const root = new THREE.Vector3(x+site.at[0],0,z+site.at[1]);
+      for (const [type,width,p] of world.roads) {
+        for (let i=2;i<p.length;i+=2) {
+          line.start.set(p[i-2],0,p[i-1]);
+          line.end.set(p[i],0,p[i+1]);
+          line.closestPointToPoint(root,true,nearest);
+          if (root.distanceTo(nearest) <= width/2+trunk[2]) assert.fail(kind+' trên '+type+' tại '+root.toArray());
+        }
+      }
+    }
+  }
+});

@@ -826,7 +826,7 @@
   "storeys": 4,
   "ground": "fence",
   "balcony": true,
-  "paint": "#e2e0d6",
+  "paint": "#f6f6ef",
   "trim": "#353238",
   "roof": "flat",
   "awning": null,

@@ -48,7 +48,11 @@ function strip(start, end, a, b) {
 // P&T Hotel has a landmark of its own: src/sites/pthotel.
 const lots = [
   [854, 21, 14, 7, 'DAVID PIZZERIA', '#eee6d4', '#243c31'],
-  [1894, 24, 17, 15, '', '#686b6c', '#333b41'],
+  // 989510903349125, 1381157316551312: nhà tôn xanh một tầng.
+  [1643, 12, 5, 3.45, '', '#778b82', '#485f5d', -11],
+  // 1863152891204379, 3485596308242563, 1757773741752449:
+  // cổng ở sát hè, khối ba tầng trên lùi sau sân. Kích thước ước theo cửa.
+  [1904, 19, 15, 13.6, '', '#626567', '#333b41', -14],
   [2118, 16, 15, 16, '', '#ede9df', '#23516c'],
   [2402, 23, 18, 13, '', '#fffaf0', '#ac9470'],
 ];
@@ -66,9 +70,9 @@ export function section(name, start, end, focus, ride, off) {
     for (let s=18;s<3710;s+=36) if (s>=l && s<r) clear.push(strip(s+8,s+10,-7.35,-9));
   }
   if (start>=2220) clear.push(strip(start-1,end+1,6.1,9.8));
-  for(const [s,w,d,h,title,wall,trim] of lots) {
+  for(const [s,w,d,h,title,wall,trim,edge=-10.5] of lots) {
     if (s < start || s >= end) continue;
-    const f=frame(s), edge = s<300 ? -24 : -10.5;
+    const f=frame(s);
     const ring = [f.at(edge,-w/2),f.at(edge,w/2),f.at(edge-d,w/2),f.at(edge-d,-w/2)].flat();
     houses.push({s,w,d,h,edge,title,wall,trim,ring,roof:'#a7a7a2'});
     clear.push([f.at(edge+2,-w/2),f.at(edge+2,w/2),f.at(edge-d,w/2),f.at(edge-d,-w/2)].flat());
@@ -80,29 +84,67 @@ export function section(name, start, end, focus, ride, off) {
     clear.push([x-.5,z-.5,x+.5,z-.5,x+.5,z+.5,x-.5,z+.5]);
     garden.push([x-at[0],z-at[1],size,null,name]);
   };
+  // 1035488402013727, 1874627603309764: không có hàng thân cao
+  // giữa tường và bó vỉa. Giữ trống các nhánh đường ở cuối kè đá.
+  if (start === 690) {
+    clear.push(strip(1064,1152,-7.3,-9.3),strip(1257,1290,-7.3,-9.3));
+    for (let s=1066;s<1152;s+=4.4) {
+      const [x,z]=frame(s).at(-10.5);
+      garden.push([x-at[0],z-at[1],1.37+.12*Math.sin(s),null,'bui',1.82,.37]);
+    }
+    for (const s of [1260,1265,1269,1273,1282]) {
+      const [x,z]=frame(s).at(-11.2);
+      garden.push([x-at[0],z-at[1],1.04,null,'bui',1.7,.38]);
+    }
+    // 649880148049930: nhà tự dựng mang nhãn Vũng Tàu City không thấy trên dốc.
+    clear.push([-892,671,-890,671,-890,673,-892,673]);
+    for (const s of [1477,1481,1485,1489,1493,1496,1507,1511]) {
+      const [x,z]=frame(s).at(-12.2);
+      garden.push([x-at[0],z-at[1],1.22+.14*Math.sin(s),null,'bui',0,.42]);
+    }
+  }
+  // Tán trước quán, ngoài cổng nhà xám và trước dãy phố Bãi Dứa.
+  // Thay cả đoạn ngắn để tránh chồng lên gốc do street_trees.py chọn.
+  if (start === 1550) {
+    for (const [a,b,offset,stations] of [
+      [1630,1658,-9.5,[1633,1643,1652]], // 706633561729273
+      [1860,1900,-9.25,[1866,1877,1887]], // 1219346826447012
+      [2056,2096,-8.25,[2062,2072,2083,2093]], // 9980752505318974, 1894586231292468
+    ]) {
+      clear.push(strip(a,b,-7.4,-9));
+      for (const s of stations) {
+        const [x,z]=frame(s).at(offset);
+        garden.push([x-at[0],z-at[1],.94+.06*Math.sin(s),null,'bang',0,.52]);
+      }
+    }
+  }
   if (start === 0) {
     replaceTree(-983.8,-482.3,1.22,'tung');
     replaceTree(-994.6,-476.8,.94,'tung');
     replaceTree(-1230.4,-265.9,.59,'cau');
   }
   if (start === 2220) {
+    // 1701237067453349: tán xòe sau đầu lan can, trước lối xuống.
+    const [x,z]=frame(2286).at(11.2);
+    garden.push([x-at[0],z-at[1],1.06,null,'bang',0,.38,1.34]);
     clear.push(strip(2440,2532,-7,-9.7));
-    for (const s of [2268,2276,2284]) {
+    for (const s of [2269,2277,2283]) {
       const [x,z] = frame(s).at(-10.7);
-      garden.push([x-at[0],z-at[1],1.14,null,'su']);
+      garden.push([x-at[0],z-at[1],1.27,null,'su',0,.45]);
     }
   }
   if (start === 2800) for (const [x,z] of [[141.8,1520.3],[159.2,1520.3],[221,1522.1],[241.4,1518.5]])
     replaceTree(x,z,.86,'philao');
   // 19/5/2025. Chừa lối xuống mũi và bốn gốc đã đo trên bờ.
-  if (start === 2800) for (const s of [2874,2890,2905,2911,2917,2923,2929,2935,2941,2947,2962,2969,2984,2991,2998]) {
-    const [x,z] = frame(s).at(14+1.2*Math.sin(s));
-    garden.push([x-at[0],z-at[1],.74+.13*Math.cos(s),null,'philao']);
+  if (start === 2800) for (const s of [2874,2890,2902,2907,2916,2924,2928,2934,2943,2947,2962,2969,2984,2991,2998]) {
+    const [x,z] = frame(s).at(15.5+Math.sin(s));
+    garden.push([x-at[0],z-at[1],.72+.19*Math.cos(s),null,'philao',0,.83,.64]);
   }
   // 697265319373365, 1221731125631580: hoa giấy phía biển sau hàng chà là.
-  if (start === 2220) for (const s of [2663,2668,2674,2680,2686,2692]) {
-    const [x,z] = frame(s).at(10.5);
-    garden.push([x-at[0],z-at[1],1.15,null,'giay']);
+  if (start === 2220) for (const [s,size,lift] of [[2663,1.52,1.65],[2670,1.28,.85],[2684,1.64,1.2],[2691,1.32,.45]]) {
+    const [x,z] = frame(s).at(12.8);
+    garden.push([x-at[0],z-at[1],size,null,'giay',lift,.46]);
+    garden.push([x-at[0],z-at[1],.82+.09*Math.sin(s),null,'philao',0,.72]);
   }
   if (start === 2800) for (const s of [3216,3219,3221,3224,3228,3230,3233]) {
     const [x,z] = frame(s).at(-10.8);
@@ -114,7 +156,10 @@ export function section(name, start, end, focus, ride, off) {
       garden.push([x-at[0],z-at[1],size,null,name]);
     };
     // 548908151378300: hàng thứ hai thấp hơn, so le sau hàng sát đường.
-    for (const s of [2869,2884,2894,2909,2921]) plant(s,18,.67+.06*Math.sin(s),'philao');
+    for (const s of [2876,2881,2886,2894,2899,2905,2911,2918,2926,2931,2938,2946,2953,2965]) {
+      const [x,z]=frame(s).at(19+Math.cos(s));
+      garden.push([x-at[0],z-at[1],.82+.18*Math.sin(s),null,'philao',0,.88,.59]);
+    }
     // 415538164960279: hoa giấy còn tiếp sau chỗ gãy của vỉa hè.
     for (const s of [3278,3283,3289]) plant(s,-11,1.14,'giay');
     // 2225985401117490: chân vách rậm, thấp dần về phía khách sạn.
