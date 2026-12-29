@@ -1,6 +1,6 @@
 // PV OIL petrol station near the hill end of Lê Hồng Phong: blue canopy with a white lower edge, light blue shop behind, blue totem, mesh fence, and the dark blue car board of the shop across the lane.
 // Mapillary 1038733264672236, 895058645933750, 2057633717991409, 1737884233693366. Guessed: number of pumps out of sight, back wall, inside of the shop.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import plan from './plan.js';
 
 export default kit => {

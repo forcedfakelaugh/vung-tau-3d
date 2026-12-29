@@ -4,7 +4,7 @@
 // Inferred opening width, booth depth, opposite pier and short return fence.
 // Gate centre out of frame. No evidence for an overhead sign at this entrance.
 // Photos of GA HÀNG KHÔNG show the separate terminal inside the grounds.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 
 export default kit => {
   const T=tools(kit,kit.site.turn), {box,panel,at,land}=T;

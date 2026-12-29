@@ -1,6 +1,6 @@
 // White house with round balconies over the milk shop "Giấc mơ sữa Vinamilk", and the tan house with tiled gables and paired columns over Guardian.
 // Mapillary 4 Jan 2025: 1166512464888598, 467944949450325, 983738853606049, 977045114287288. Guessed: number of balconies above the picture, backs, inside of the shops.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import { drawLogo } from '../logo.js';
 import plan from './plan.js';
 export const logos = ['guardian-word-w'];

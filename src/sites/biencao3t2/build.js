@@ -1,5 +1,5 @@
 // 3791155031133777. Biển cảnh báo điện, không đọc chắc trị số phía dưới.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 export default kit => {
   const T = tools(kit,kit.site.turn);
   for (let i=-1;i<10;i++) T.box(-.045,.045,i*.31,(i+1)*.31,-.045,.045,i%2 ? '#f6f1df' : '#b82928');

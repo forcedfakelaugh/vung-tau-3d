@@ -1,7 +1,7 @@
 // Mapillary 3069439709888544, 934156755514899, 538644112559790,
 // 2088894078231634 (31/01/2025). Tường đá thấp bên sân golf, tường
 // sáng bên kia đường. Ước lượng chiều cao, khoảng mở và bề sâu dải cỏ.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import { rect } from '../frontPlan.js';
 import { runs } from './plan.js';
 

@@ -3,7 +3,7 @@
 // Bảng và vị trí cổng theo ảnh 4121203868163468. Tower and red curved
 // wing from vietsov.com.vn/about-img.jpg and Vietnam Pictorial.
 // Guessed heights, rear, tiny emblem and obscured lettering, fence lengths.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 
 export default (kit) => {
   const T = tools(kit, kit.site.turn),

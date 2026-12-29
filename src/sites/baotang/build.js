@@ -3,7 +3,7 @@
 // glazed end, round portico, medallions, mosaic portal and gate lettering.
 // Mapillary 160296732679178: west fence. Estimated heights on steep land,
 // hidden rear, gate position and roof ribs. Seasonal gate banner omitted.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import { HALL, ROUND } from './plan.js';
 import { brink } from '../strips.js';
 

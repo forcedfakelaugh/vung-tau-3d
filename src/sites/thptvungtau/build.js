@@ -7,7 +7,7 @@
 // steps; two-storey wings; four-storey classroom blocks with gables. Guessed:
 // that the bowed footprint near the gate is that block, gate leaves and name
 // board, the classroom blocks' bays, everything behind. No event decoration.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 
 export default kit => {
   const T = tools(kit, kit.site.turn), { at, box, panel, quad, plan, slab } = T, fine = { fine: true };

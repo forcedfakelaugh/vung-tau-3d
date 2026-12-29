@@ -1,6 +1,6 @@
 // 1398819557927773, 1041596084780207, 940654864688757.
 // Ước lượng bề ngang từng căn và độ lùi cổng. Không đọc được tên tiệm.
-import {tools} from '../nhathovungtau/build.js';
+import {tools} from '../tools.js';
 export default kit=>{
   const T=tools(kit),{panel,box}=T,{houses,at,turn,corner,gate}=kit.site;
   const place=(p,f)=>{

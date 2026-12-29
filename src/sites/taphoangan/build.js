@@ -1,6 +1,6 @@
 // Karaoke Chiến, Việt Thắng interior decoration over a coffee stall, the grocery "Tạp hóa Ngân" and a low shop. Mapillary 1099483924981786, 1078968833466367, 938259341495867, 10 November 2024.
 // Seen: boards, awnings, balconies, colours. Guessed: heights, depths, the goods one by one. The small print of the boards and telephone numbers are left out.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import plan from './plan.js';
 
 export default kit => {

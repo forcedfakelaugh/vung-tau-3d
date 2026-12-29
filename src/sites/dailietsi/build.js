@@ -3,7 +3,7 @@
 // (pillar from the court), youtube DftBZB26S6w and fz779lNm9Y4 (air views: round court, planters, lettering on the lawn), vilight.vn (lit at night): three-sided white pillar with yellow
 // boards and red letters, star in a ring on top, round court with white walls, red paved square with two long planters, steps to the east and north-west, nine green terraces.
 // From OpenStreetMap: all outlines, the 36 steps, the ring of pines. The ground of the map is nearly flat here, so the mound (about 7 m) is built. Guessed: pillar 20 m (from its proportions), kinds of trees.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import { edges } from '../strips.js';
 import { STEPS, north } from './plan.js';
 const { min, max, hypot, sin, cos, PI, floor, atan2, sign } = Math;

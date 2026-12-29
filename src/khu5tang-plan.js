@@ -1,5 +1,6 @@
 // Khu 5 tầng, the Vietsovpetro housing estate: where everything stands. Outlines from OpenStreetMap (ways 1189395xx, 118940xxx, 118941xxx, 7864508xx).
 // Shared by the page, the tile workers (which leave out the ordinary houses here) and khu5tang-worker.js, which makes the geometry.
+import { hash } from './props-hash.js';
 import { inside } from './collide.js';
 
 const { hypot, min, max, floor } = Math;
@@ -79,7 +80,6 @@ export function combOf(ring) {
 
 // Tall dầu trees along the lanes, as in every photo; royal rows of palms beside A9; a flame tree now and then. Flat rows x, z, kind.
 export const KINDS = ['dau', 'phuong', 'bang', 'duaA', 'philao', 'rungA'];
-const hash = (x, z, k = 0) => { let h = Math.imul(Math.round(x * 10) | 0, 374761393) + Math.imul(Math.round(z * 10) | 0, 668265263) + Math.imul(k + 1, 974634539) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 let rows = null;
 export function estateTrees(roads) {
   if (rows) return rows; rows = [];

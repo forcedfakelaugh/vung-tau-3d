@@ -29,6 +29,7 @@
 - Mặt tiền đọc từ ảnh: `data/raw/fronts_hand/<phố>.json`. Nhà thấy trong ảnh mà bản đồ thiếu: `data/raw/houses_seen.json`. Cây: `data/raw/street_trees.json`. Địa danh dựng riêng: `src/sites/<id>/`.
 - `bash scripts/rebuild.sh`: dựng lại dữ liệu, khoảng 50 giây.
 - `bash scripts/viec/so-anh.sh <thư mục phố> <id ảnh,...> <ra.jpg>`: ảnh thật bên trái, trong app bên phải, cùng vị trí và hướng.
+- `node scripts/viec/dau-van.mjs <cổng> <ra.json> [cũ.json]`: dấu vân hình của mọi địa danh, khoảng 20 giây, cần server `scripts/viec/server.mjs`. Khi dọn mã: chạy trước, chạy sau, phải in "GIỐNG HỆT".
 - `bash scripts/viec/deploy.sh "ghi chú"`: đưa `main` lên https://vungtau.app (Cloudflare Pages, dự án `vungtau`; địa chỉ cũ https://vungtau.pages.dev vẫn chạy) và kiểm tra trang thật.
 
 ## Quy trình một lần đưa lên trang

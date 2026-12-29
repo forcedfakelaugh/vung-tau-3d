@@ -1,6 +1,6 @@
 // Mapillary 512490125284537. Dải nhôm bạc, huy hiệu tròn và lối dịch vụ.
 // Đầu bên phải bị cắt khỏi ảnh, chiều dài mái ước lượng theo lô đất.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 
 export default kit => {
   const T=tools(kit,kit.site.turn), {box,panel}=T;

@@ -1,6 +1,6 @@
 // Café gate: grey pillar with a black "Coffee shop" board, red canopy over a stone wall with white balusters and lantern posts, brown gate, white gate between yellow posts, white fence.
 // Mapillary 1917339078793910, 5 Jan 2025. The name of the café cannot be read and is left out; place along the street good to about 10 m (position of a car camera).
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import plan from './plan.js';
 
 export default kit => {

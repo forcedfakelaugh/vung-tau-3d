@@ -1,6 +1,6 @@
 // Mapillary 2402663550075734. Biển xanh hai sắc cao qua mái, cạnh gân nổi.
 // Ước lượng mép trên. Không chép phần chữ xanh lam khó đọc.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import { logoCell } from '../logo.js';
 export const logos = ['ankhang-full-w'];
 

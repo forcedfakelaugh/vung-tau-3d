@@ -1,5 +1,5 @@
 // 487997010257278. Không dựng máy xúc, rào tạm hay biển thi công.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 export default kit => {
   const T = tools(kit,kit.site.turn);
   T.drape([[-4,-6.7],[32,-7.1],[32,-2.5],[-4,-2.5]],.175,'#656466',{su:4});

@@ -1,6 +1,6 @@
 // 1235905554936638. Kính xanh, diềm kem, hàng rào trắng trụ gạch.
 // 4055459944734539. Nhà góc sáu tầng, ước lượng chiều sâu và nhịp cửa.
-import {tools} from '../nhathovungtau/build.js';
+import {tools} from '../tools.js';
 export default kit=>{
   const T=tools(kit), {box,panel}=T, {at,turn,corner}=kit.site;
   const white='#eceade', brick='#a04331';

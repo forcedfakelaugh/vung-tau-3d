@@ -5,7 +5,7 @@
 // green board above a rubble wall, red electric car. The banner for 30/4/2025 is
 // left out (dated). Sizes judged from the angles (about 0.5 m), place about 5 m:
 // the photos lie west of the mapped road. Guessed: rear sides, pavilion inside.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 
 export default kit => {
   const T = tools(kit, kit.site.turn), { box, panel, beam, quad, at, land } = T, fine = { fine: true };

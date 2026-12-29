@@ -3,7 +3,7 @@
 // ticotravel.com.vn (feast day): helmet with spike and neck guard, beard, right arm stretched out over the boats, left hand on the hilt, sword behind the leg, right foot
 // on the higher rock, grey-blue plinth with raised corners and gilt letters, incense urn, box scrolls, walk of buff tiles with squares, clipped trees in pots, iron lanterns, frangipani.
 // Paths follow OpenStreetMap. Guessed: heights (plinth 3.7 m, figure 6.9 m, from the plinth's mapped 4.6 m), number of pots, planting away from the walk.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 const { min, max, abs, round, hypot, sin, cos, PI } = Math;
 
 export default kit => {

@@ -1,5 +1,5 @@
 // 2095744640924036. Nhà góc ốp nâu hồng, cửa sổ ngang, ước lượng chiều sâu.
-import {tools} from '../nhathovungtau/build.js';
+import {tools} from '../tools.js';
 import {logoBoard} from '../logo.js';
 export const logos=['agribank-full-w'];
 export default kit=>{

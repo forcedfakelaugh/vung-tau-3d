@@ -1,7 +1,7 @@
 // Foot of Núi Nhỏ at the south end of Thùy Vân. Seen on Mapillary 1147658900448854, 1380068136552445 (18 May 2025, going south) and 1129060135617913, 917762886948582, 774957044774196
 // (November 2024, all round): bare tan rock under the green top, a long white house with tall windows, red tiles and a pediment in the middle, a second one beside it, the board of the homestay
 // at the kerb, a hoarding on a single pillar among the rocks (its advertisement is left out). Guessed: depth of the ledges and of the houses.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import { towers } from '../towers.js';
 import { RIM, RINGS, BOARD } from './plan.js';
 

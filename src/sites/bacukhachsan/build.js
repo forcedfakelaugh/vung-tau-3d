@@ -1,5 +1,5 @@
 // 738880468659091, 3949872111941375, 1687867795938745. Ước lượng gian phía sau, độ dốc mái và chiều cao tầng.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import plan from './plan.js';
 export default kit => {
   const T = tools(kit, plan.turn), { box, quad, panel, at } = T;

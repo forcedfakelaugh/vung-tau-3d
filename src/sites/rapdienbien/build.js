@@ -2,7 +2,7 @@
 // Seen in the photograph of sggp.org.vn/rap-chieu-phim-bo-hoang-post733398.html (4/2024): turquoise front, white pierced screen with one slit window, balcony on brackets, long white canopy,
 // blue name board, folding grilles between stone-clad piers, box and three discs on the right, green side door, scooters under the canopy.
 // Guessed: height (about 12.8 m, from doors and cars), side walls, roof and back.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 const { min, max, cos, sin, PI } = Math;
 
 export default kit => {

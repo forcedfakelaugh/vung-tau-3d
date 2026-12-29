@@ -1,6 +1,6 @@
 // Forny (white boards over brown awnings, a tall beige house with louvred walls and a mint side), Thẩm mỹ Ngọc Huệ (dark red board over the whole front), hairdresser Tuyền.
 // Mapillary 9 Nov 2024: 588029863786945, 550441681037757, 1098377425199827. Portraits and small print on the boards are left out. Guessed: storeys behind the boards, depths, sides.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import plan from './plan.js';
 
 export default kit => {

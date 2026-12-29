@@ -1,7 +1,7 @@
 // The shop row beside the inland carriageway. What stands where: fronts-plan.js; what it looks like: front-pictures.js.
 // Seen in photographs: names, order, widths, heights, colours, signs, umbrellas. Guessed: depths, backs, the VOSA front behind its trees,
 // what is inside the dark halls. Most scooters come from the parked rows of src/vehicles-parked.js.
-import { tools } from '../commercial.js';
+import { tools } from '../solids.js';
 import { houses, lines } from './fronts-plan.js';
 import { pictures } from './front-pictures.js';
 import { part, soft } from './brush.js';

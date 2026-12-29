@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { PLANTS } from './plants-models.js';
 import { makeLeafMaterial } from './plants-shade.js';
 import { small } from './quality.js';
-import { hash, patch, nearMark } from './plants-place.js';
+import { patch, nearMark } from './plants-place.js';
+import { hash } from './props-hash.js';
 
 const CELL = 12, REACH = small ? 26 : 50, NAMES = Object.keys(PLANTS), MAX = small ? 1800 : 11000;
 

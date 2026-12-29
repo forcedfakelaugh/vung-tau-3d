@@ -1,6 +1,6 @@
 // Mapillary 673189725721308. Kính xanh trên tường vàng có trụ nổi.
 // Bám cạnh kho hiện hữu, ước lượng nhịp trụ và chiều dài dãy kính.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 
 export default kit => {
   const T=tools(kit,kit.site.turn), {box,panel,land}=T;

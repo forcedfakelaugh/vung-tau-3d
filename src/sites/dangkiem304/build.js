@@ -1,6 +1,6 @@
 // Mapillary 706062185513880. Biển chỉ đường bên trái biển Castrol.
 // Chiều cao tường ước lượng. Tên riêng sau GARAGE bị cây che.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 
 export default kit => {
   const T=tools(kit,kit.site.turn), {box,panel}=T;

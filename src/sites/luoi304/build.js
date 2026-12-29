@@ -1,5 +1,5 @@
 // 2300057573742044. Chân tường trắng và lưới xanh, chiều dài ước theo hàng cây.
-import {tools} from '../nhathovungtau/build.js';
+import {tools} from '../tools.js';
 export default kit=>{
   const T=tools(kit,kit.site.turn);
   const cell=kit.paint(96,96,g=>{

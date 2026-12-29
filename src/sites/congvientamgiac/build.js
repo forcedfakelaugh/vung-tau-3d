@@ -4,7 +4,7 @@
 // white picket fence, a black booth with a white sign (its name cannot be read, so it stays blank). Across Ba Cu: folding gate between two ochre
 // pillars, lawn, carved white stone, and the two-storey French house with orange tiles; corners measured from two photographs, they agree with OSM.
 // Guessed: sides and back of the house, depth of the booth, trees away from the road.
-import { tools } from '../commercial.js';
+import { tools } from '../solids.js';
 import { painter } from '../quangtrung/brush.js';
 import { quads } from '../quangtrung/quads.js';
 import plan, { plaza, park, walk, lawn, bed, house, cafe } from './plan.js';

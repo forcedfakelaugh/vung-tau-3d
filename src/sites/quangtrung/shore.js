@@ -2,7 +2,7 @@
 // 1493472024695939 (ki-ốt), 1233941884535198, 1767122907451864,
 // 8419226048205232 (đèn). Chiều cao và khoảng lùi ước từ ảnh.
 // Màn hình để tối, không chép quảng cáo.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import { booth, boothTurn } from './plan.js';
 import { spot } from './fronts-plan.js';
 

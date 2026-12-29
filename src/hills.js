@@ -2,7 +2,7 @@
 // Where leaves are and how high is measured (scripts/hill_canopy.py). A tile hands over to its own trees when they arrive, through the state texture of world.js.
 import * as THREE from 'three';
 import { makeFarMaterial } from './plants-shade.js';
-import { hash } from './plants-place.js';
+import { hash } from './props-hash.js';
 import { Q } from './quality.js';
 
 const BRIGHT = '.42+lot.z*.48', CELL = 20, KINDS = ['keo', 'rungA', 'keo', 'rungA'], RADIUS = 15, FLAT = .62, CLOSE = 170;       // metres: half a square, and nothing nearer than this

@@ -1,5 +1,5 @@
 // 616976864078770. Bó vỉa sơn xen đỏ trắng, tay vịn xám. Ước lượng nhịp và bờ cây.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 export default kit => {
   const { quad, land, stop, pack } = tools(kit,kit.site.turn);
   const rail = kit.paint(96,96,g => {

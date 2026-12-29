@@ -3,7 +3,7 @@
 // red roof bays, stone chapel and uplighting. Entrance from lyduchuy's
 // Mapillary 1115439889917459 (Nov 2024). Dimensions apart from footprints,
 // sculpture details, stairs, rear walls and lighting are interpretations.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 
 export default function build(kit) {
   const T = tools(kit), { box, beam, ball, cyl, quad, at, land } = T;

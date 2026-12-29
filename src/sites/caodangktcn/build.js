@@ -4,7 +4,7 @@
 // folding gate, box sign, office with two boards, benches, walls with posters.
 // Plan and heights triangulated from them (about 0.3 m). Guessed: rear sides,
 // depth of the rooms, yard, small print; address and phone line left out.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 
 export default kit => {
   const T = tools(kit, kit.site.turn), { box, panel, beam, slab, quad, at } = T, F = -3.5, fine = { fine: true };

@@ -1,6 +1,6 @@
 // 1074329488089650, 1436498844143097. Bạt đỏ và mái hắt tối thay tường kín.
 // Đo chiều ngang theo các đoạn rào, không suy tên cửa hàng.
-import {tools} from '../nhathovungtau/build.js';
+import {tools} from '../tools.js';
 export default kit=>{
   const T=tools(kit);
   for(const [x,z,turn,w,c] of [[0,0,.96,2.2,'#b64235'],[189.25,-266.5,1.1,3,'#344243']]){

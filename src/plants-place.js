@@ -1,7 +1,6 @@
 import { inside } from './collide.js';
+import { hash } from './props-hash.js';
 
-// Repeatable random numbers from a position.
-export const hash = (x, z, k = 0) => { let h = Math.imul(Math.round(x * 10) | 0, 374761393) + Math.imul(Math.round(z * 10) | 0, 668265263) + Math.imul(k + 1, 974634539) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 const G = 32, key = (i, j) => (i + 4096) * 8192 + j + 4096;
 // slow value noise: patches some `s` metres wide
 export function patch(x, z, s) {

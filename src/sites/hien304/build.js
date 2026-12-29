@@ -1,6 +1,6 @@
 // 1370386770844067: dãy quán mở dưới mái tối. 2903323823388553: rào thấp cạnh bốt.
 // Ước lượng nhịp cột theo các đoạn tường có sẵn.
-import {tools} from '../nhathovungtau/build.js';
+import {tools} from '../tools.js';
 export default kit=>{
   const T=tools(kit),{box,panel}=T;
   T.at(-9,kit.land(-9,3),3,.456,()=>{

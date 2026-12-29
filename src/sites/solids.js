@@ -1,5 +1,5 @@
-// ---- small tools: solids, a floor laid over the ground, trees
-const { cos, sin, hypot, min, max, floor, sqrt } = Math;
+// Small tools shared by the harbours, monuments and parks: solids, a floor laid over the ground, kerbs, trees.
+const { cos, sin, hypot, min, max, floor, sqrt, atan2 } = Math;
 export const tools = kit => {
   const { THREE: T, mesh, land } = kit,
     V = (...a) => new T.Vector3(...a),
@@ -78,6 +78,8 @@ export const tools = kit => {
     p.add(m);
     return m;
   }; // y: middle
+  const extrude = (p, pts, d, c, o, holes = []) => { const s = new T.Shape(pts.map(q => new T.Vector2(...q))); for (const h of holes) s.holes.push(new T.Path(h.map(q => new T.Vector2(...q)))); const g = new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }), u = g.attributes.uv; g.computeBoundingBox(); const { min: a, max: b } = g.boundingBox, q = g.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, (q.getX(i) - a.x) / (b.x - a.x), (q.getY(i) - a.y) / (b.y - a.y)); const m = mesh(g, c, o); p.add(m); return m; };
+  const area = r => { let a = 0; for (let i = 0; i < r.length; i++) { const [x, z] = r[i], [u, v] = r[(i + 1) % r.length]; a += x * v - u * z; } return a; };
   const pairs = f => Array.from({ length: f.length / 2 }, (_, i) => [f[i * 2], f[i * 2 + 1]]);
   // ring [[x, z]..] cut into squares of s metres, each carrying the picture `cell`, `dy` above the ground (or level at height dy)
   function floorOf(p, ring, dy, s, c, o, level) {
@@ -138,6 +140,8 @@ export const tools = kit => {
     p.add(m);
     return m;
   }
+  // a kerb or low wall along a line of points
+  function kerb(p, pts, w, h, c, o, close = true, sink = .3) { const n = pts.length; for (let i = 0; i < (close ? n : n - 1); i++) { const [x, z] = pts[i], [u, v] = pts[(i + 1) % n], l = hypot(u - x, v - z); if (l < .05) continue; const y = min(land(x, z), land(u, v)); box(p, l + w * .8, h + sink, w, (x + u) / 2, y - sink, (z + v) / 2, c, o, -atan2(v - z, u - x)); } }
   // foliage: pictures of leaves on cards round a few clumps, lit as a ball
   const leafCell = (cols, n = 380, s = 10, N = 200) =>
     kit.paint(N, N, g => {
@@ -234,5 +238,5 @@ export const tools = kit => {
     p.add(mesh(g, tint, { kind: 'cut', cell }));
     if (stop) kit.post(x, z, r + 0.25);
   }
-  return { T, R, grp, box, cyl, face, pairs, floorOf, leafCell, tree, wall };
+  return { T, V, R, grp, box, cyl, bar, geo, extrude, face, area, pairs, floorOf, kerb, leafCell, tree, wall };
 };

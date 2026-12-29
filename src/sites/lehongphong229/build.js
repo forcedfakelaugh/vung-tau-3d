@@ -1,6 +1,6 @@
 // Villa wall with an orange tile coping and a brass gate, DS Phones beside it, a low tiled kiosk and a white wall with a pattern of openings on a stone foot.
 // Mapillary January 2025: 1160438678986234, 1806350703471966 (number 229a on the shop, 229 on the gate), 1169539167900225. Guessed: the villa itself (only its roof is seen), all depths, the kiosk (its signs could not be read and stay blank).
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 import plan from './plan.js';
 
 export default kit => {

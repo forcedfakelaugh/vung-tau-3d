@@ -2,7 +2,7 @@
 // Seen in photographs: petrovietnam.petrotimes.vn 714925 (7/2024: whole front, flagpole, censers, name board), thongtinvungtau.vn (air view: gate, stairs, court, two pavilions), youtube cuOu423HX8w (gate from close by),
 // phatsuonline.vn, vilight.vn (lit at night): orange tiles, thick white eaves swept up with gold dragons, charcoal columns, ochre walls, white lattices; gate of brown split stone with three arches, blue railings, stone lions.
 // Plan sizes from OpenStreetMap. Guessed: heights (from people in the photographs), sides and back, number of steps, kinds of trees.
-import { tools } from '../nhathovungtau/build.js';
+import { tools } from '../tools.js';
 const { min, max, hypot, sin, cos, PI, sign, abs } = Math;
 
 export default kit => {
