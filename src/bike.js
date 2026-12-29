@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import { BORN, keyed } from './quality.js';
 import { Kit, S, detail, cone, blob, soft, net, streetEnv } from './vehicles-kit.js';
 import { bike, wheel, fender, person } from './vehicles-bikes.js';
-import { JOINTS as J, makePose } from './bike-pose.js';
+import { JOINTS as J, makePose, bareArm, armReach, WRIST, UPPER } from './bike-pose.js';
 
 // The player's scooter and rider. Forward is -z, origin on the ground under the rider's head.
 // `front` turns with the handlebar. The rider's head and chest are only drawn from outside, but always cast their shadow.
-const PIVOT = -.66, SHIFT = -.22, GRIP = [.335, 1.0, -.63], WRIST = [.004, .03, .088], UPPER = .3, FORE = .27;
+const PIVOT = -.66, SHIFT = -.22, GRIP = [.335, 1.0, -.63];
 const RED = '#a3231c', SHIRT = '#c7d3d6', HELMET = '#2c5a50', V = () => new THREE.Vector3();
 
 // Kit geometry carries its own colour, roughness and metalness; `grain` lays a CC0 normal map over it from three sides.
@@ -39,19 +39,32 @@ const tintAll = (g, paint) => { const c = new THREE.Color(), a = g.attributes; f
 
 // Right hand, bare, closed round the grip. Grip axis is x; index finger on the inner side.
 function hand(k) {
-  const [gx, gy, gz] = GRIP, at = (x, y, z) => [gx + x, gy + y, gz + z], W = at(...WRIST), parts = [], F = [[-.034, .0112, 0], [-.012, .0118, .003], [.0105, .0114, .001], [.031, .0102, -.005]];
+  const [gx, gy, gz] = GRIP, at = (x, y, z) => [gx + x, gy + y, gz + z], W = at(WRIST[0], WRIST[1], .088), parts = [], F = [[-.034, .0112, 0], [-.012, .0118, .003], [.0105, .0114, .001], [.031, .0102, -.005]];
   for (const [x, r, d] of F) {
     const mcp = at(x * .95, .037 + d * .5, .006 - d), pip = at(x, .021, -.034 - d), dip = at(x, -.012, -.037 - d * .6), tip = at(x * .98, -.031, -.012);
     parts.push(cone(mcp, pip, r * 1.2, r * 1.08), cone(pip, dip, r * 1.08, r), cone(dip, tip, r, r * .92), blob([mcp[0], mcp[1] + .004, mcp[2]], [r * 1.12, r * .95, r * 1.25]));
   }
-  const back = [...F.map(([x], i) => cone(at(x * .62, .03, .064), at(x * .92, .032, .012), .0185, .0165)), cone(at(-.004, .026, .058), W, .026, .0245, [.9, 1.1, 1]), cone(W, at(WRIST[0] + .013, WRIST[1] - .014, WRIST[2] + .058), .0238, .0218)];
+  const back = [...F.map(([x], i) => cone(at(x * .62, .03, .064), at(x * .92, .032, .012), .0185, .0165)), cone(at(-.004, .026, .058), W, .026, .0245, [.9, 1.1, 1]), cone(W, at(WRIST[0], WRIST[1], .107), .022, .022, [.92, 1.22, 1])];
   const thumb = [cone(at(-.026, .018, .062), at(-.05, .006, .03), .0165, .0135), cone(at(-.05, .006, .03), at(-.054, -.012, -.002), .0135, .0118), cone(at(-.054, -.012, -.002), at(-.045, -.026, -.02), .0115, .0105)];
   const fingers = soft(parts, .0045), palm = soft(back, .02), th = soft(thumb, .008), all = soft([{ d: fingers.f, lo: fingers.lo, hi: fingers.hi }, { d: palm.f, lo: palm.lo, hi: palm.hi }, { d: th.f, lo: th.lo, hi: th.hi }], .013);
   const crease = (x, y, z) => { const X = x - gx, Y = y - gy, Z = z - gz; let b = 0;
     b += .0012 * Math.exp(-(((Z + .016) / .0028) ** 2)) * (Y > 0 ? 1 : 0) + .0012 * Math.exp(-(((Y - .004) / .0026) ** 2)) * (Z < -.03 ? 1 : 0);      // folds at the finger joints
     return b + .00035 * Math.sin(X * 310 + Z * 170) * Math.sin(Z * 260 - Y * 200);
   };
-  net(k, { ...all, f: (x, y, z) => all.f(x, y, z) + crease(x, y, z) }, .0034, S.skin);
+  const start = k.count;
+  net(k, { ...all, f: (x, y, z) => {
+    const z0 = z - gz, f = all.f(x, y, z) + crease(x, y, z);
+    const rim = Math.max(Math.hypot((x - W[0]) * .75, y - W[1]) - .018, z0 - .11);
+    return THREE.MathUtils.lerp(f, rim, THREE.MathUtils.smoothstep(z0, .034, .1));
+  } }, .0034, S.skin);
+  for (let i = start * 3; i < k.p.length; i += 3) {
+    const f = .92 + .08 * THREE.MathUtils.smoothstep(k.p[i + 2] - gz, .04, .09);
+    k.p[i] = gx + (k.p[i] - gx) * f;
+    if (k.p[i + 2] > gz + .096) { // keep the hidden end cap from shading the wrist
+      const x = (k.p[i] - W[0]) * .75 ** 2, y = k.p[i + 1] - W[1], r = Math.hypot(x, y);
+      if (r > .011) { k.n[i] = x / r; k.n[i + 1] = y / r; k.n[i + 2] = 0; }
+    }
+  }
 }
 
 function cockpit(k) {                                    // bars, switches, levers, mirrors: the right half, mirrored, then the middle
@@ -97,7 +110,7 @@ export function makeBike() {
 
   const dress = k => { const q = k.build(), a = q.attributes, c = new THREE.Color(); for (let i = 0; i < a.position.count; i++) { const s = a.aMat.getX(i); if (s) { c.set(s === 1 ? SHIRT : s === 2 ? '#2a3648' : HELMET); a.color.setXYZ(i, c.r, c.g, c.b); } } return q; };
   // legs and trunk hang on one skeleton (bike-pose.js)
-  const pose = makePose(g, SHIFT), rigged = (q, part, joints) => { const o = new THREE.SkinnedMesh(pose.weigh(q.translate(0, 0, SHIFT), part, joints), joints ? hard : cloth); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); o.bind(pose.skeleton, new THREE.Matrix4()); return o; };
+  const pose = makePose(g, SHIFT), rigged = (q, part) => { const o = new THREE.SkinnedMesh(pose.weigh(q.translate(0, 0, SHIFT), part), cloth); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); o.bind(pose.skeleton, new THREE.Matrix4()); return o; };
   const legs = rigged(dress(kit(k => person(k, J, { top: false, arms: false, fine: .7, shoe: { c: '#e4e1da', r: .7, m: 0 } }))), 'legs');
   const trunk = rigged(dress(kit(k => person(k, J, { legs: false, arms: false, helmet: 'jet', face: 1, tee: 1, fine: .7 }))), 'trunk');
   // nothing of the trunk is drawn for the eye, all of it for the shadow maps
@@ -106,7 +119,7 @@ export function makeBike() {
   // arms: y runs from shoulder to elbow and from elbow to wrist; a short sleeve covers the upper half
   // through the rider's eyes only: seen from outside, the sleeves belong to the shirt
   const cuff = kit(k => net(k, soft([cone([0, 0, 0], [0, UPPER * .6, 0], .046, .052)], .01, { bump: sleeveFolds(UPPER, .1), cut: (x, y) => y - UPPER * .56 }), .008, { c: SHIRT, r: .9, m: 0 })).build();
-  let arms = [];                                         // [skin, cuff] left and right, made below in the pose they ride in
+  const surfaces = [0, 1].map(() => bareArm(new Kit(), S.skin, Math.round(20 / detail.k)));
 
   detail.k = 1;
   // mirror glass shows a street of its own; screen; number plate
@@ -126,26 +139,20 @@ export function makeBike() {
   function show(on, whole) {
     g.userData.on = on; for (const o of [front, frame, legs, trunk, plate, ...arms.flat()]) o.visible = on; draw(seen = on && whole); for (const a of arms) a[1].visible = on && !whole;
   }
-  const Y = V().set(0, 1, 0), wrist = V(), shoulder = V(), elbow = V(), axis = V(), pole = V(), d = V();
+  const Y = V().set(0, 1, 0), wrist = V(), shoulder = V(), elbow = V(), d = V();
   const lay = (o, a, b, L) => { d.subVectors(b, a); o.scale.set(1, d.length() / L, 1); o.position.copy(a); o.quaternion.setFromUnitVectors(Y, d.normalize()); };
   // shoulder, elbow and wrist of one arm, i: 0 left, 1 right
-  function reach(i) {
-    const s = i * 2 - 1; wrist.set(s * (GRIP[0] + WRIST[0] + .013), GRIP[1] + WRIST[1] - .014, GRIP[2] + WRIST[2] + .058 - PIVOT).applyMatrix4(front.matrix); seen ? pose.shoulder(shoulder, s) : shoulder.set(s * .3, 1.13, .06);   // through the rider's eyes the arms come in from below
-    axis.subVectors(wrist, shoulder); const D = Math.min(axis.length(), UPPER + FORE - .004), along = (D * D + UPPER * UPPER - FORE * FORE) / (2 * D), out = Math.sqrt(Math.max(UPPER * UPPER - along * along, 0)); axis.normalize();
-    pole.set(s * (seen ? .28 : .75), -1, .15).addScaledVector(axis, -pole.dot(axis)).normalize(); elbow.copy(shoulder).addScaledVector(axis, along).addScaledVector(pole, out);
-  }
+  const reach = armReach(pose, shoulder, elbow, wrist);
   function steer(angle) {
     front.rotation.y = angle; front.updateMatrix();
-    arms.forEach(([, c], i) => { reach(i); lay(c, shoulder, elbow, UPPER); pose.arm(i, shoulder, elbow, wrist); });
+    arms.forEach(([, c], i) => { reach(i, seen, front.matrix, GRIP, PIVOT); lay(c, shoulder, elbow, UPPER); pose.arm(i, shoulder, elbow); surfaces[i](shoulder, elbow, wrist, angle); });
   }
   // bare arm in one piece, bent round the elbow, so that no joint shows
   seen = true; pose.update(0, 9, 0, 0, true, true); front.updateMatrix();
-  arms = [0, 1].map(i => {
-    reach(i); const A = shoulder.clone(), E = elbow.clone(), W = wrist.clone(), a = E.clone().lerp(A, .17), b = E.clone().lerp(W, .19), rows = [], at = (q, r) => rows.push([q.x, q.y, q.z, r, r]);
-    for (const [t, r] of [[.42, .0365], [.55, .0345], [.7, .0322]]) at(A.clone().lerp(E, t), r);
-    for (let n = 0; n <= 6; n++) { const t = n / 6; at(a.clone().multiplyScalar((1 - t) ** 2).addScaledVector(E, 2 * t * (1 - t)).addScaledVector(b, t * t), .0308 - .0004 * Math.sin(t * Math.PI)); }
-    for (const [t, r] of [[.32, .0308], [.46, .0298], [.62, .0275], [.8, .0242], [1, .0222]]) at(E.clone().lerp(W, t), r);
-    return [rigged(kit(k => k.sweep(rows, S.skin, { ring: 20, steps: 2, side: [0, 1, 0] })).build().translate(0, 0, -SHIFT), i ? 'armR' : 'armL', [A, E, W]), mesh(cuff, hard, g)];
+  const arms = [0, 1].map(i => {
+    reach(i, seen, front.matrix, GRIP, PIVOT);
+    const arm = mesh(surfaces[i](shoulder, elbow, wrist, 0), hard, g); arm.frustumCulled = false;
+    return [arm, mesh(cuff, hard, g)];
   });
   seen = false;
   let before = 0;
