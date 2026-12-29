@@ -7,9 +7,11 @@ import { F } from './plan.js';
 
 export const logos = ['fptshop-full-w'];
 export default kit => {
-  const T = front(kit), { root, box, panel, at, beam, quad, cyl } = T, small = kit.small, fine = { fine: true }, [X,Z] = kit.site.at, red = '#a91a25', black = '#2a2b2e';
-  const face = ([[a,b],[c,d]],f) => { const L = Math.hypot(c-a,d-b); at((a+c)/2-X,0,(b+d)/2-Z,Math.atan2(b-d,c-a),() => f(-L/2,L/2)); };
-  for (const { ring, h, wall, roof } of kit.site.houses) { const p = []; for (let i=0;i<ring.length;i+=2) p.push([ring[i]-X,ring[i+1]-Z]); T.plan(p,-.6,h-.2,wall); T.plan(p,h-.2,h,roof); }
+  const T = front(kit);
+  const { root, box, panel, face, at, beam, quad, cyl } = T;
+  const small = kit.small, fine = { fine: true }, [X,Z] = kit.site.at;
+  const red = '#a91a25', black = '#2a2b2e';
+  T.buildHouses();
   const put = (l,r,b,t,z,cell,glow = .7) => panel(l,r,b,t,z,'#ffffff',{ cell, glow });
   const logo = (g,x,y,s) => drawLogo(kit,g,'fptshop-full-w',[x,y-s*.12,s*1.98,s*1.22],[0,0,.435,1]) || ['#2d64ad','#e8702c','#3aa655'].forEach((c,i) => { g.fillStyle = c; const w = s*.62, u = x+i*s*.66, k = s*.17, y0 = y+(i===1 ? -s*.12 : 0), h = i===1 ? s*1.22 : s; g.beginPath(); g.moveTo(u+k+6,y0); g.lineTo(u+k+w-6,y0); g.quadraticCurveTo(u+k+w,y0,u+k+w-2,y0+8); g.lineTo(u+w-6,y0+h-6); g.quadraticCurveTo(u+w-8,y0+h,u+w-14,y0+h); g.lineTo(u+6,y0+h); g.quadraticCurveTo(u-2,y0+h,u,y0+h-8); g.lineTo(u+k-2,y0+6); g.quadraticCurveTo(u+k,y0,u+k+6,y0); g.fill(); g.save(); g.translate(u+w*.63,y+s*.78); g.transform(1,0,-.16,1,0,0); g.fillStyle = white; g.font = `900 ${s*.72}px Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText('FPT'[i],-s*.02,0); g.restore(); });
   const dark = (w,h,f) => kit.paint(w,h,g => { g.fillStyle = black; g.fillRect(-4,-4,w+8,h+8); g.fillStyle = '#34363a'; for (let x=0;x<w;x+=w/9) g.fillRect(x,-4,1.5,h+8); f(g); });

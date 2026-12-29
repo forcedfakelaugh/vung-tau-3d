@@ -5,9 +5,10 @@ import { front, white, ink } from '../front.js';
 import { F } from './plan.js';
 
 export default kit => {
-  const T = front(kit), { root, box, panel, pane, sign, at, beam, slab, stop, cyl } = T, small = kit.small, fine = small ? {} : { fine: true }, [X,Z] = kit.site.at;
-  const face = ([[a,b],[c,d]],f) => { const L = Math.hypot(c-a,d-b); at((a+c)/2-X,0,(b+d)/2-Z,Math.atan2(b-d,c-a),() => f(-L/2,L/2)); };
-  for (const { ring, h, wall, roof } of kit.site.houses) { const p = []; for (let i=0;i<ring.length;i+=2) p.push([ring[i]-X,ring[i+1]-Z]); T.plan(p,-.6,h-.2,wall); T.plan(p,h-.2,h,roof); }
+  const T = front(kit);
+  const { root, box, panel, face, pane, sign, at, beam, slab, stop, cyl } = T;
+  const small = kit.small, fine = small ? {} : { fine: true }, [X,Z] = kit.site.at;
+  T.buildHouses();
   const text = (w,h,bg,rows) => kit.paint(w,h,g => { g.fillStyle = bg; g.fillRect(-4,-4,w+8,h+8); g.textBaseline = 'middle'; for (const [t,x,y,s,c = white,al = 'center',f = 'bold',m = w] of rows) { g.fillStyle = c; g.textAlign = al; g.font = `${f} ${s}px "Helvetica Neue", Arial, sans-serif`; g.fillText(t,x,y,m); } });
   const put = (l,r,b,t,z,cell,glow = .7) => panel(l,r,b,t,z,'#ffffff',{ cell, glow });
   const shopglass = (l,r,h,n,z = .04) => { const w = (r-l)/n; for (let i=0;i<n;i++) { panel(l+i*w,l+(i+1)*w,.1,h,z,i%3===1 ? '#1d2a30' : '#2c3a40',{ glow: .55 }); box(l+i*w-.06,l+i*w+.06,0,h,z,z+.1,white,fine); } };

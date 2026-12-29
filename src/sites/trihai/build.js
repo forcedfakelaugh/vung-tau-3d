@@ -5,9 +5,10 @@ import { front, white, ink } from '../front.js';
 import { F } from './plan.js';
 
 export default kit => {
-  const T = front(kit), { root, box, panel, at, beam, slab, rail, cyl, quad } = T, small = kit.small, fine = { fine: true }, [X,Z] = kit.site.at;
-  const face = ([[a,b],[c,d]],f) => { const L = Math.hypot(c-a,d-b); at((a+c)/2-X,0,(b+d)/2-Z,Math.atan2(b-d,c-a),() => f(-L/2,L/2)); };
-  for (const { ring, h, wall, roof } of kit.site.houses) { const p = []; for (let i=0;i<ring.length;i+=2) p.push([ring[i]-X,ring[i+1]-Z]); T.plan(p,-.6,h-.2,wall); T.plan(p,h-.2,h,roof); }
+  const T = front(kit);
+  const { root, box, panel, face, beam, slab, rail, cyl, quad } = T;
+  const small = kit.small, fine = { fine: true };
+  T.buildHouses();
   const put = (l,r,b,t,z,cell,glow = .7) => panel(l,r,b,t,z,'#ffffff',{ cell, glow });
   const text = (w,h,bg,rows) => kit.paint(w,h,g => { g.fillStyle = bg; g.fillRect(-4,-4,w+8,h+8); g.textBaseline = 'middle'; for (const [t,x,y,s,c = white,al = 'center',f = 'bold'] of rows) { g.fillStyle = c; g.textAlign = al; g.font = `${f} ${s}px "Helvetica Neue", Arial, sans-serif`; g.fillText(t,x,y,w-8); } });
   const gate = (l,r,h,z,col,dark) => { panel(l,r,.05,h,z,col); const n = Math.round((r-l)/(small ? .5 : .24)); for (let i=0;i<=n;i++) panel(l+(r-l)*i/n-.015,l+(r-l)*i/n+.025,.05,h,z+.015,dark); };

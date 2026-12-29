@@ -5,9 +5,11 @@ import { front, white } from '../front.js';
 import { F } from './plan.js';
 
 export default kit => {
-  const T = front(kit), { root, box, panel, at, quad, cyl } = T, small = kit.small, fine = { fine: true }, [X,Z] = kit.site.at, green = '#43852a', deep = '#356d1f', cream = '#e9eae2';
-  const face = ([[a,b],[c,d]],f) => { const L = Math.hypot(c-a,d-b); at((a+c)/2-X,0,(b+d)/2-Z,Math.atan2(b-d,c-a),() => f(-L/2,L/2)); };
-  for (const { ring, h, wall, roof } of kit.site.houses) { const p = []; for (let i=0;i<ring.length;i+=2) p.push([ring[i]-X,ring[i+1]-Z]); T.plan(p,-.6,h-.2,wall); T.plan(p,h-.2,h,roof); }
+  const T = front(kit);
+  const { root, box, panel, face, at, quad, cyl } = T;
+  const small = kit.small, fine = { fine: true };
+  const green = '#43852a', deep = '#356d1f', cream = '#e9eae2';
+  T.buildHouses();
   const words = (w,h,rows) => kit.paint(w,h,g => { g.fillStyle = green; g.fillRect(-4,-4,w+8,h+8); g.fillStyle = '#4d9230'; for (let i=0;i<5;i++) g.fillRect(-4,i*h/5,w+8,1.5); g.textBaseline = 'middle'; for (const [t,x,y,s,al = 'center',m = w] of rows) { g.font = `900 ${s}px "Helvetica Neue", Arial, sans-serif`; g.textAlign = al; g.fillStyle = '#2f5f1a'; g.fillText(t,x+3,y+3,m); g.fillStyle = '#f1f2ea'; g.fillText(t,x,y,m); } });
   const poster = kit.paint(150,84,g => { g.fillStyle = '#d5dcd6'; g.fillRect(-4,-4,158,92); g.fillStyle = '#b7c3bf'; for (let i=0;i<4;i++) { g.beginPath(); g.ellipse(28+i*32,34,13,17,0,0,7); g.fill(); g.fillRect(25+i*32,44,6,16); } g.fillStyle = green; g.fillRect(-4,64,158,24); g.fillStyle = white; g.font = 'bold 14px Arial'; g.textAlign = 'center'; g.fillText('IMPLANT CHUYÊN SÂU',75,79); });
   const base = (l,r) => { box(l,r,5.35,5.95,0,.75,cream); box(l,r,5.95,6.1,0,.6,'#d2d4cb'); box(l,r,6.1,8.3,0,.45,deep); };

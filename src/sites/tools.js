@@ -7,6 +7,23 @@ export function tools(kit, turn = 0) {
     root, V, r: (a = 0, b = 1) => a + (b - a) * kit.random(), get cur() { return cur; },
     put(g, col, o) { const m = kit.mesh(g, col, o); cur.add(m); return m; },
     at(x, y, z, ry, f) { const g = new THREE.Group(), was = cur; g.position.set(x, y, z); g.rotation.y = ry; cur.add(g); cur = g; f(); cur = was; return g; },
+    face([[a, b], [c, d]], f) {
+      const [X, Z] = kit.site.at;
+      const L = hypot(c - a, d - b);
+      T.at((a + c) / 2 - X, 0, (b + d) / 2 - Z, Math.atan2(b - d, c - a),
+        () => f(-L / 2, L / 2));
+    },
+    buildHouses() {
+      const [X, Z] = kit.site.at;
+      for (const { ring, h, wall, roof } of kit.site.houses) {
+        const p = [];
+        for (let i = 0; i < ring.length; i += 2) {
+          p.push([ring[i] - X, ring[i + 1] - Z]);
+        }
+        T.plan(p, -.6, h - .2, wall);
+        T.plan(p, h - .2, h, roof);
+      }
+    },
     land(x, z) { const p = V(x, 0, z); let g = cur; while (g) { g.updateMatrix(); p.applyMatrix4(g.matrix); g = g.parent; } return kit.land(p.x, p.z); },
     world(l) { const q = []; for (let i = 0; i < l.length; i += 2) { const p = V(l[i], 0, l[i + 1]); let g = cur; while (g) { g.updateMatrix(); p.applyMatrix4(g.matrix); g = g.parent; } q.push(p.x, p.z); } return q; },
     stop(...ring) { kit.wall(T.world(ring)); }, post(x, z, r) { kit.post(...T.world([x, z]), r); },
