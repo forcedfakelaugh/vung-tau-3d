@@ -9,7 +9,7 @@ export default kit => {
   const { box, panel, at, quad, window, fence, stop, pack } = street(kit), cream = '#e4dcc8', stain = '#8f897c', slab = '#d3cab4';
   const grime = (col, w = 128, h = 96) => kit.paint(w, h, g => { g.fillStyle = col; g.fillRect(-3, -3, w + 6, h + 6); for (let i = 0; i < 46; i++) { const x = i * 53 % w, l = h * (.15 + (i * 31 % 60) / 100); g.fillStyle = i % 3 ? '#4a463c1c' : '#3c382f30'; g.fillRect(x, -2, 2 + i % 5, l); } g.fillStyle = '#5a554833'; g.fillRect(-3, h - 7, w + 6, 10); });
   const leaves = kit.paint(128, 64, g => { g.fillStyle = '#4c7a2c'; g.fillRect(-3, -3, 134, 70); for (let i = 0; i < 170; i++) { g.fillStyle = ['#79a83f', '#5f9034', '#a3c152', '#3a6323'][i % 4]; g.beginPath(); g.ellipse(i * 47 % 128, i * 29 % 64, 5, 2.6, i, 0, 7); g.fill(); } });
-  const hedge = (l, r) => { box(l, r, -.3, .72, .5, 1.6, '#54812f'); panel(l, r, -.1, .74, 1.64, white, { cell: leaves, su: 2.4, sv: .9 }); quad([l, .75, 1.64], [r, .75, 1.64], [r, .75, .46], [l, .75, .46], white, { cell: leaves, su: 2.4 }); stop(l, .5, r, .5, r, 1.6, l, 1.6); };
+  const hedge = (l, r) => { box(l, r, -.3, .72, .5, 1.6, '#54812f'); panel(l, r, -.1, .74, 1.64, white, { cell: leaves, su: 2.4, sv: .9 }); quad([l, .75, 1.64], [r, .75, 1.64], [r, .75, .46], [l, .75, .46], white, { cell: leaves, su: 2.4 }); };
   hedge(58, 89); hedge(20.5, 37); hedge(-46, 5.5);
   // railing and pale canopy before the old house
   const pales = (l, r, y, h, col) => { box(l, r, h - .14, h - .06, -.03, .03, col); for (let x = l + .3; x < r; x += .45) box(x - .025, x + .025, y, h, -.025, .025, col); }; // solid bars: one draw call less than a cut-out picture

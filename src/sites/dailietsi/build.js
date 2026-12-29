@@ -116,7 +116,7 @@ export default kit => {
   // --- planting
   const inset = (p, d) => p.map((q, i) => { const a = p[(i + p.length - 1) % p.length], b = p[(i + 1) % p.length], l = hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / l * d, -(b[0] - a[0]) / l * d]; return [q[0] + n[0], q[1] + n[1]]; });
   const fine = p => p.flatMap(([a, b], i) => { if (i === p.length - 1) return [[a, b]]; const [c, d] = p[i + 1], n = Math.ceil(hypot(c - a, d - b) / 4); return Array.from({ length: n }, (_, k) => [a + (c - a) * k / n, b + (d - b) * k / n]); });
-  const stop = T.stop; T.stop = () => {}; T.hedge(fine(inset(BASE, 1).slice(3, 20)), 1.3, .95, hedge, false, 0, 2.2); T.hedge(fine(inset(BASE, 1).slice(21, 30)), 1.2, .9, hedge, false, 0, 2.2); T.hedge(fine(inset(RAMP, 3)), .8, .7, hedge, false, 0, 2.2); T.stop = stop;
+  T.hedge(fine(inset(BASE, 1).slice(3, 20)), 1.3, .95, hedge, false, 0, 2.2); T.hedge(fine(inset(BASE, 1).slice(21, 30)), 1.2, .9, hedge, false, 0, 2.2); T.hedge(fine(inset(RAMP, 3)), .8, .7, hedge, false, 0, 2.2);
   for (const [x,z] of north) T.post(x,z,.3);
   const rim = l => { const p = []; let c = 0; for (let i = 0; i + 1 < l.length; i++) { const [a, b] = l[i], [e, d] = l[i + 1], q = hypot(e - a, d - b); for (; c < q; c += 6.2) p.push([a + (e - a) * c / q, b + (d - b) * c / q]); c -= q; } return p; }, O = kit.site.clear[0], out = Array.from({ length: O.length / 2 }, (_, i) => [O[i * 2] - 1072, O[i * 2 + 1] + 1323]), IN = l => l.map(([x, z]) => [x * .955, z * .955]);
   for (const l of [[...out.slice(16), out[0], out[1]], out.slice(2, 11), out.slice(11, 16)]) for (const [x, z] of rim(IN(l))) {

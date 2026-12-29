@@ -1,5 +1,5 @@
 // Quảng trường Trưng Vương (hoa viên Trưng Trắc - Trưng Nhị): two islands between the two streets, from the front beach to Trần Hưng Đạo and on to Lý Thường Kiệt.
-// Reference date 3/8/2024 (Mapillary 463103259920859, 896009002336809, 8036933613053723): letters "VŨNG TÀU 2024" on a planted strip at Trần Hưng Đạo, cars parked behind it, palms with creepers.
+// Reference date 3/8/2024 (Mapillary 463103259920859, 896009002336809, 8036933613053723): letters "VŨNG TÀU 2024" (2026 here, the owner's choice) on a planted strip at Trần Hưng Đạo, cars parked behind it, palms with creepers.
 // Shape of the arch, the round kiosk behind it, basin, column with the pink globe, funnel lamps, stone pillars: panoramio photographs on Wikimedia Commons (Cong vien; Phường 1 (3); Duong trung trac).
 // Red feet of the arch: photographs of 2021 and 9/2025. White cat: 11/2023. Outlines, basin and flower beds from OpenStreetMap.
 // Guessed: height of the arch (13 m) and of the letters (1.35 m), numbers of palms and beds, the car park's surface, which trees stand in the middle; no holiday decoration, it changes every year.
@@ -67,7 +67,7 @@ export default kit => {
   for (let z = -8.4; z < 11; z += 1.15) { const e = (x, z) => [x, land(x, z) + .21, z]; quad(e(-3.6, z + .5), e(-.8, z + .5), e(-.8, z), e(-3.6, z), '#dcdcd6'); }
   at(-21.3, land(-21.3, 0) + .3, 0, PI / 2, () => { const w = 1.36, d = .2; let x = -8.4;
     const put = (t, w, f, side) => { for (const z of [-d, -d * .5, 0, d * .5]) T.text(t, x + w / 2, .92, z, w, 1.75, side, { px: round(w * 72), py: 126, font: '900', face: '"Arial Black", Arial, sans-serif' }); T.text(t, x + w / 2, .92, d, w, 1.75, f, { px: round(w * 72), py: 126, font: '900', face: '"Arial Black", Arial, sans-serif', glow: .15 }); x += w; };
-    for (const c of 'VŨNG') put(c, w, '#d3e2d7', '#5f8f79'); x += .7; for (const c of 'TÀU') put(c, w, '#d3e2d7', '#5f8f79'); x += .7; for (const c of '2024') put(c, 1.2, '#c4322f', '#e3ddd6');
+    for (const c of 'VŨNG') put(c, w, '#d3e2d7', '#5f8f79'); x += .7; for (const c of 'TÀU') put(c, w, '#d3e2d7', '#5f8f79'); x += .7; for (const c of '2026') put(c, 1.2, '#c4322f', '#e3ddd6');
     box(-8.5, 8.4, -.12, .06, -.3, .3, '#8c9089'); T.stop(-8.5, -.35, 8.4, -.35, 8.4, .35, -8.5, .35); });
 
   // --- inner island: long basin, column with the pink globe standing in its round end
