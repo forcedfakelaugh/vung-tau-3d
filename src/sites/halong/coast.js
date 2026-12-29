@@ -98,20 +98,58 @@ export default function coast(kit) {
       post(x,z,.44);
     }
   }
-  // Hàng rào hướng biển và tường trắng phía núi, s2260.
+  // 1208990137496921: rào Léman và biển Tu viện Vạn Liên phía núi.
   if (site.start===2220) {
     for(let s=2260;s<2285;s+=5) bay(s,s+5,true);
-    for(let s=2262;s<2286;s+=3) {
-      const [x,z]=local(s,-9.8), [u,v]=local(s+3,-9.8);
-      if(!free(x,z,1)||!free(u,v,1)) continue;
-      const g=grp(root,x,land(x,z),z,Math.atan2(z-v,u-x)), len=hypot(u-x,v-z);
-      const dark=s>=2274;
-      box(g,len+.03,3.1,.24,len/2,-.6,0,dark?'#546867':'#f4f4ee');
-      if(dark) for(let i=0;i<6;i++) box(g,.045,2.48,.06,len*i/6,0,.13,'#788886');
-      if(s===2271) box(g,len,1.06,.13,len/2,2.54,0,'#e5e7e4');
-      box(g,len+.05,.14,.34,len/2,2.5,0,'#e3e4df');
-      kit.wall([x,z,u,v,u+.16,v-.2,x+.16,z-.2]);
-    }
+    const frontage=(s,end,draw,solid=false)=>{
+      const [x,z]=local(s,-9.8), [u,v]=local(end,-9.8);
+      if(!free(x,z,1)||!free(u,v,1)) return;
+      const len=hypot(u-x,v-z);
+      const g=grp(root,(x+u)/2,min(land(x,z),land(u,v)),(z+v)/2,Math.atan2(z-v,u-x));
+      draw(g,len);
+      if(solid) {
+        const d=.24, nx=(v-z)*d/len, nz=(x-u)*d/len;
+        kit.wall([x,z,u,v,u+nx,v+nz,x+nx,z+nz]);
+      }
+    };
+    const white='#dedfd9', steel='#625d4f', dark='#302e27', yellow='#d7ad43';
+    const leman=kit.sign('Léman',{w:320,h:88,bg:white,fg:'#424745',font:'italic'});
+    for(let s=2262;s<2286;s+=3) frontage(s,s+3,(g,len)=>{
+      const blue=s>=2280;
+      const col=blue?'#546867':white;
+      box(g,len+.03,3.1,.24,0,-.6,0,col);
+      for(let i=0;i<9;i++) box(g,.045,2.48,.055,len*((i+.5)/9-.5),0,.13,blue?'#788886':'#c9ccc6');
+      if(s===2268) face(g,2.25,.63,0,1.23,.167,0,'#ffffff',{cell:leman});
+    },true);
+    frontage(2266,2275,(g,len)=>{
+      const w=len/2-.35, low=2.48, high=5.02;
+      for(const x of [-w,0,w]) box(g,.085,high-low+.3,.1,x,low,0,steel);
+      for(const y of [low,high]) box(g,2*w,.065,.08,0,y,0,steel);
+      for(let i=0;i<12;i++) {
+        const x=w*(i/6-1);
+        bar(g,[x,low,0],[x+w/6,high,0],.018,steel);
+        bar(g,[x+w/6,low,.03],[x,high,.03],.018,steel);
+      }
+      box(g,2*w+.18,1.22,.12,0,high,0,white);
+      face(g,3.5,.96,0,high+.61,.067,0,'#ffffff',{cell:leman});
+    });
+    frontage(2275,2281,(g,len)=>{
+      const w=len-.55;
+      for(const x of [-w/2+.1,w/2-.1]) box(g,.12,5.56,.12,x,-.18,-.17,steel);
+      box(g,w,1.02,.17,0,4.02,0,dark);
+      face(g,w-.16,.57,0,4.44,.091,0,'#ffffff',{
+        cell:kit.sign('TU VIỆN VẠN LIÊN',{w:448,h:64,bg:dark,fg:yellow,fit:.92})
+      });
+      for(let i=-2;i<=2;i++) {
+        const x=i*.69;
+        box(g,.038,.39,.035,x,3.63,.04,steel);
+        cyl(g,.205,.205,.067,x,3.67,.12,yellow,undefined,10).rotation.x=PI/2;
+      }
+      for(const [x,colors] of [[-.86,['#315498','#efca42','#ba3433','#e9e5d6','#d58b37']],[.65,['#c02e32']]]) {
+        box(g,.037,1.53,.037,x,5.04,-.04,steel);
+        colors.forEach((c,i)=>box(g,.85/colors.length,.59,.024,x+.85*(i+.5)/colors.length,5.85,-.04,c));
+      }
+    });
   }
   // Mapillary 674300415220000, 2933043060203494, 638390735865570,
   // 1683863162500640, 640801878922001, 1701237067453349. Breaks leave gates and temple models clear.

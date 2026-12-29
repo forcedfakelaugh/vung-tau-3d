@@ -146,9 +146,10 @@ export function section(name, start, end, focus, ride, off) {
     const [x,z]=frame(2286).at(11.2);
     garden.push([x-at[0],z-at[1],1.06,null,'bang',0,.38,1.34]);
     clear.push(strip(2440,2532,-7,-9.7));
-    for (const s of [2269,2277,2283]) {
-      const [x,z] = frame(s).at(-10.7);
-      garden.push([x-at[0],z-at[1],1.27,null,'su',0,.45]);
+    // 1208990137496921: tán sứ trắng nối nhau sau rào và biển tu viện.
+    for (const [s,offset,size,width] of [[2272,-15.5,1.3,1.2],[2284,-15.5,1.4,1.25]]) {
+      const [x,z] = frame(s).at(offset);
+      garden.push([x-at[0],z-at[1],size,null,'su',0,.45,width]);
     }
   }
   if (start === 2800) for (const [x,z] of [[141.8,1520.3],[159.2,1520.3],[221,1522.1],[241.4,1518.5]])

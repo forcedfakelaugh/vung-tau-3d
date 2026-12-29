@@ -1,10 +1,10 @@
-// 542887315186492 và 1346940586688996. Cổng gỗ hai mái và trụ trắng.
+// 542887315186492 và 1346940586688996. Cổng gỗ hai mái và cổng song xanh có bảng đá.
 // Ước bề ngang từ xe bên lề. Giữ tường kè cũ dọc đoạn cong.
 import { coast } from '../ketpbuild.js';
 import { drawStrip } from '../tranphufront.js';
 export default kit=>{
   const root=coast(kit).root;
-  root.add(drawStrip(kit,({box,roof,panel,bars},i,r)=>{
+  root.add(drawStrip(kit,({box,roof,panel,bars,stop,post},i,r)=>{
     if(!i){
       box(-r,r,-.6,3.5,-.6,0,'#9e6241');
       for(const x of [-5.8,-3,3,5.8]) box(x-.2,x+.2,-.5,3.65,-.6,.24,'#70412f');
@@ -12,13 +12,25 @@ export default kit=>{
       box(-3,3,4,4.8,-.6,0,'#915537');
       roof(-3.6,3.6,-1.2,.92,4.8,.96,'#804632',{inset:0,under:'#603627'});
     }else{
-      box(-r,r,-.5,.38,-.45,0,'#b9b9ae');
-      panel(-r,r,.38,2,0,'#ffffff',{cell:bars('#617962',6),su:3,sv:2,kind:'cut'});
-      for(const x of [-4.3,4.3]){
-        box(x-.26,x+.26,-.5,2.4,-.5,.1,'#eee9dc');
-        box(x-.39,x+.39,2.4,2.58,-.58,.18,'#ffffff');
+      const green='#8daaa0', wall='#d2ccc0', edge=1.72;
+      for(const x of [-r+.29,r-.29]){
+        box(x-.29,x+.29,-.5,2.28,-.52,.12,'#e1dfd4');
+        box(x-.38,x+.38,2.28,2.45,-.61,.2,'#eeede3');
+        box(x-.32,x+.32,2.45,2.54,-.54,.15,'#dedfd7');
+        post(x,-.19,.35);
       }
-      box(-4.3,-4,0,3,-.25,.25,'#594939');
+      const left=-r+.58;
+      const mid=(left+edge)/2;
+      const slats={cell:bars(green,7),kind:'cut',su:1.1,sv:2};
+      for(const [a,b] of [[left,mid-.035],[mid+.035,edge]]) {
+        box(a,b,.12,.48,-.10,0,green);
+        panel(a,b,.48,2.03,.002,'#ffffff',slats);
+      }
+      box(edge,r-.58,-.5,2.22,-.5,.065,wall);
+      box(edge,r-.58,2.22,2.31,-.54,.12,'#dfdbd1');
+      box(edge+.24,r-.81,.6,1.72,.065,.103,'#9d7b72');
+      stop(left,-.12,edge,-.12,edge,0,left,0);
+      stop(edge,-.5,r-.58,-.5,r-.58,.12,edge,.12);
     }
   }));
   return root;

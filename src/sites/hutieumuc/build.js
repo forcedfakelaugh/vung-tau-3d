@@ -3,7 +3,7 @@
 import { front, white, ink } from '../front.js';
 
 export default kit => {
-  const { root, box, pane, sign, rail, at, post, stop, cyl } = front(kit);
+  const { root, box, pane, sign, text, rail, at, post, stop, cyl } = front(kit);
   const red='#883b33', cream='#e3ded4', n=12, r=9;
   box(-20,26,-4,.58,-32,0,'#aaa198');
   stop(-20,0,26,0,26,-32,-20,-32);
@@ -30,7 +30,11 @@ export default kit => {
       }
       if(!kit.small) box(-.04,.04,11.48,12.46,8.63,8.7,ink);
       if(!kit.small) box(-2.34,2.34,12.4,12.46,8.66,8.72,ink);
-      if(i===10) sign('HỦ TIẾU MỰC',-4.95,4.95,11.55,1.46,9.38,white,red);
+      // 1433208481372988: chữ rời đỏ trên mép mái, không có bảng nền.
+      if(i===10) {
+        box(-5.3,5.3,11.68,11.77,9.22,9.36,ink);
+        text('HỦ TIẾU MỰC',0,12.75,9.38,10.6,1.95,'#c4161c');
+      }
     });
   });
   for(let x=7;x<25;x+=4.5) {
