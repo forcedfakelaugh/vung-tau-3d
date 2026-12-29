@@ -4,7 +4,7 @@ import * as THREE from 'three';
 // into the bend, the back of the shirt fills with wind. Rest pose in metres, forward is -z, right side given, left mirrored.
 export const JOINTS = { hip: [0, .87, .14], neck: [0, 1.37, .02], head: [0, 1.52, -.02], elbow: [.27, 1.12, -.1], wrist: [.3, 1, -.3], knee: [.17, .8, -.3], ankle: [.15, .46, -.22] };
 const V = (...a) => new THREE.Vector3(...a), { clamp, smoothstep: smooth, lerp } = THREE.MathUtils;
-const NAMES = ['hips', 'trunk', 'head', 'shirt', 'thigh', 'shin', 'foot'], SHOULDER = [.17, 1.292, .039], TIP = .15;   // TIP: height of the ankle when the toes stand on the road
+const NAMES = ['hips', 'trunk', 'head', 'shirt', 'thigh', 'shin', 'foot'], SHOULDER = [.146, 1.276, .039], TIP = .15;   // TIP: height of the ankle when the toes stand on the road
 
 export function makePose(group, shift) {
   const J = Object.fromEntries(Object.entries(JOINTS).map(([k, [x, y, z]]) => [k, V(x, y, z + shift)])), left = v => V(-v.x, v.y, v.z);

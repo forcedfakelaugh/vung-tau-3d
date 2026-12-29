@@ -105,10 +105,10 @@ export function makeBike() {
 
   // arms: y runs from shoulder to elbow and from elbow to wrist; a short sleeve covers the upper half
   const upper = kit(k => {
-    net(k, soft([cone([0, 0, 0], [0, UPPER * .6, 0], .057, .0605)], .01, { bump: sleeveFolds(UPPER, .1), cut: (x, y) => y - UPPER * .56 }), .008, { c: SHIRT, r: .9, m: 0 });
-    net(k, soft([cone([0, UPPER * .45, 0], [0, UPPER, 0], .047, .04)], .01), .009, S.skin);
+    net(k, soft([cone([0, 0, 0], [0, UPPER * .6, 0], .046, .052)], .01, { bump: sleeveFolds(UPPER, .1), cut: (x, y) => y - UPPER * .56 }), .008, { c: SHIRT, r: .9, m: 0 });
+    net(k, soft([cone([0, UPPER * .45, 0], [0, UPPER, 0], .039, .036)], .01), .009, S.skin);
   }).build();
-  const fore = kit(k => net(k, soft([cone([0, 0, 0], [0, FORE * .3, 0], .04, .0415), cone([0, FORE * .3, 0], [0, FORE, 0], .0415, .0262)], .02), .0075, S.skin)).build();
+  const fore = kit(k => net(k, soft([cone([0, 0, 0], [0, FORE * .3, 0], .036, .0375), cone([0, FORE * .3, 0], [0, FORE, 0], .0375, .0252)], .02), .0075, S.skin)).build();
   const arms = [-1, 1].map(() => [mesh(upper, hard, g), mesh(fore, hard, g)]);
 
   detail.k = 1;
