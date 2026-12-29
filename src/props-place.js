@@ -201,17 +201,16 @@ export function placeAll(ctx, slim) {
     const row = (kind, every, g, opt, face = 1) => { for (const q of [1, -1]) for (let s = every * (.2 + .6 * hash(r.id * q, every, 2)); s < r.len - 5; s += every * (.75 + .5 * hash(s, r.id, 3))) {
       const o = walk(r, s), x = o.x - o.dz * q * (r.w / 2 + g), z = o.z + o.dx * q * (r.w / 2 + g); if (far(x, z, 12) || (kind !== 'planter' || r.real?.half) && split && median(o.x, o.z, o.dx, o.dz, q, r.w)) continue; if (r.real?.half && kind === 'planter' && q < 0) continue; const e = opt(o, q, x, z); if (atJunction(x, z, 1) || !clear(x, z, e.r, e.gap ?? e.r + .1, e.r + .3)) continue;
       const fx = o.dz * q * face, fz = -o.dx * q * face; if (e.dir) put(kind, x, z, e.dir[0], e.dir[1], e); else put(kind, x, z, fx, fz, e); e.then?.(x, z, fx, fz, o); } };
-    if (r.real?.avenue) return;  // no bins or benches along the photographed verges
+    if (r.real?.avenue) return;  // no benches along the photographed verges
     row('manhole', wide ? 31 : 48, .86, () => ({ r: .55, s: .78 }));
     if (r.real?.plain) return;
     if (wide) {
       if (r.w >= 10) row('shelter', 420, 1.75, () => ({ r: 1.95, gap: 1.1, solid: .5, then: (x, z, fx, fz, o) => { for (const d of [-1.7, 1.7]) stop(x + o.dx * d - fx * .5, z + o.dz * d - fz * .5, .3); } }));
-      row('bin', 75, .75, (o, q, x, z) => ({ r: .42, gap: .3, solid: .4, tint: hash(x, z, 5) < .6 ? '#2f8148' : '#e0671c' }));
       row('hydrant', 150, .5, () => ({ r: .2, solid: .2 })); row('cabinet', 170, 2.5, (o, q, x, z) => ({ r: .7, solid: .5, tint: hash(x, z, 6) < .5 ? '#9aa39f' : '#6f8f80' }));
       row('postbox', 640, 2.3, () => ({ r: .4, solid: .3 })); if (r.w >= 13) row('bench', 95, 2.2, () => ({ r: .85, solid: .5 }), -1);
       row('planter', r.w >= 13 ? 90 : 160, 2.2, (o, q, x, z) => ({ r: .6, solid: .55, s: .85 + hash(x, z) * .3 }));
       row('barrier', 520, 1.3, () => ({ r: 1, solid: .5, then: (x, z, fx, fz, o) => { for (const d of [-1.4, 1.5]) if (clear(x + o.dx * d, z + o.dz * d, .2)) put('cone', x + o.dx * d, z + o.dz * d, fx, fz); } }));
-    } else row('bin', 130, .5, (o, q, x, z) => ({ r: .4, gap: .28, solid: .4, tint: hash(x, z, 5) < .6 ? '#2f8148' : '#e0671c' }));
+    }
     const S = wide ? [SIGN.noParking, SIGN.noStop, SIGN.limit50, SIGN.parking, SIGN.crossing, SIGN.children, SIGN.noTruck, SIGN.noParking] : [SIGN.noParking, SIGN.limit40, SIGN.children, SIGN.noTruck, SIGN.noParking, SIGN.slow];
     row('sign', wide ? 105 : 190, .45, (o, q, x, z) => ({ r: .14, gap: .25, solid: .08, dir: [o.dz * q, -o.dx * q], data: signAt(S[hash(x, z, 7) * S.length | 0]), tint: [1, 1, 1] }));
   });
