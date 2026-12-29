@@ -1,8 +1,8 @@
-// The sound of the town, all made on the spot from noise and tones: no recording is loaded. Surf from the nearest shore, wind and tyres, the player's
+// The sound of the town. The surf is a recording (public/sound, see docs/KYTHUAT.md); the rest is made on the spot from noise and tones: wind and tyres, the player's
 // electric scooter, the engines and horns of what drives by, and the bells of the Catholic churches at the hours of prayer.
 // Nothing exists before the first click or key: browsers allow no sound earlier.
 const BELLS = [[-618, -1000], [-1907, -4940], [-2596, -5247], [6364, -8430], [4062, -7146], [2447, -6408], [2834, -6719], [-359, -3400], [1245, -2512], [7362, -9212], [2843, -5932], [3155, -6385], [-2275, -3703]];      // from OpenStreetMap
-const PRAYER = [[4.5, 5.5], [11.75, 12.25], [17, 18.25]], REACH = [5, 12, 25, 45, 75, 120, 180, 260, 360], KEY = 'vungtau.sound';
+const PRAYER = [[4.5, 5.5], [11.75, 12.25], [17, 18.25]], REACH = [5, 12, 25, 45, 75, 120, 180, 260, 360], KEY = 'vungtau.sound', LOOP = 60;
 const { hypot, min, max, random, sin, cos, PI, exp } = Math, clamp = (v, a, b) => min(max(v, a), b), ease = (v, a, b) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 // How loud the surf is at (x, y, z), 0 to 1, where it comes from, and how far off it breaks. `land`: ground height, below zero in the sea.
@@ -33,8 +33,7 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
     out = make('Gain', { gain: 0 }); chain(out, make('DynamicsCompressor', { threshold: -14, ratio: 5, attack: .004, release: .2 }), ac.destination);
     const deep = make('BiquadFilter', { type: 'highpass', frequency: 75, Q: .5 }); deep.connect(out); town = make('Gain'); town.connect(deep);              // whatever stands still while a panel is open
     const surf = make('Gain', { gain: 0 }), air = make('BiquadFilter', { type: 'lowpass', frequency: 8000 }), side = pan(); chain(surf, air, side, deep);
-    chain(hiss(), make('BiquadFilter', { type: 'lowpass', frequency: 420 }), make('Gain', { gain: .16 }), surf);      // the sea behind the breakers
-    waves = { surf, air, side, l: [0, 1, 2].map(i => { const f = make('BiquadFilter', { type: 'lowpass', frequency: 300, Q: .3 }), g = make('Gain', { gain: 0 }), p = pan(); chain(hiss(), f, g, p, surf); return { f, g, p, next: i * 2.7 }; }) };
+    waves = { surf, air, side };
     // the player's own: motor, tyres, wind
     const [m1, m2] = [tone('triangle', 60), tone('sine', 120)], motor = make('Gain', { gain: 0 }), whine = make('Gain', { gain: .35 }); chain(m1, motor); chain(m2, whine, motor); chain(motor, make('BiquadFilter', { type: 'lowpass', frequency: 1400 }), town);
     const tf = make('BiquadFilter', { type: 'lowpass', frequency: 300 }), tg = make('Gain', { gain: 0 }), wf = make('BiquadFilter', { type: 'bandpass', frequency: 500, Q: .5 }), wg = make('Gain', { gain: 0 }); chain(hiss(), tf, tg, town); chain(hiss(), wf, wg, town);
@@ -49,12 +48,12 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
   }
 
   const right = { x: 1, z: 0 }, side = (dx, dz) => { const l = hypot(dx, dz) || 1; return clamp((dx * right.x + dz * right.z) / l, -1, 1); }, lay = (p, v, t) => { if (p.pan) to(p.pan, v, t); };
-  function roll(w, t) {                                   // one wave: it swells, breaks, and runs up the sand
-    const { f, g, p } = w, big = .55 + random() * .45, rise = 1.6 + random() * 1.4, fall = 1.1 + random() * .7;
-    if (p.pan) p.pan.setValueAtTime(random() * 1.2 - .6, t);
-    g.gain.setTargetAtTime(.3 * big, t, rise * .4); g.gain.setTargetAtTime(big, t + rise, .16); g.gain.setTargetAtTime(.0001, t + rise + .7, fall);
-    f.frequency.setTargetAtTime(420, t, .6); f.frequency.setTargetAtTime(2600 + 1800 * big, t + rise, .2); f.frequency.setTargetAtTime(1500, t + rise + .8, .9); f.frequency.setTargetAtTime(300, t + rise + 3.6, .7);
-    w.next = t + rise + 4.6 + random() * 3.4;
+  // Fetched only once the sea is within hearing. The file ends with its first second again, so the loop lies inside it, clear of the silence an mp3 begins with.
+  function fetchSurf() {
+    waves.asked = true;
+    fetch(`${import.meta.env.BASE_URL}sound/song-bien.mp3`).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => ac.decodeAudioData(b)).then(buffer => {
+      const s = ac.createBufferSource(); Object.assign(s, { buffer, loop: true, loopStart: .3, loopEnd: .3 + LOOP }); s.connect(waves.surf); s.start(0, .3 + random() * (LOOP - 1));
+    }).catch(() => { setTimeout(() => { waves.asked = false; }, 30000); });
   }
   function beep(v, d, x, z) {                             // a short double touch of the horn
     const g = ac.createGain(), f = ac.createBiquadFilter(), p = ac.createStereoPanner?.() ?? ac.createGain(), t = ac.currentTime + .02, loud = .16 / (1 + (d / 14) ** 1.3), n = random() < .6 ? 2 : 1; f.type = 'lowpass'; f.frequency.value = 2600; if (p.pan) p.pan.value = side(x, z) * .8;
@@ -73,12 +72,12 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
     if (!ac || ac.state !== 'running' || now - last < 90) return; const dt = min((now - last) / 1000, .5), t = ac.currentTime; last = now;
     to(out.gain, on ? .9 : 0, .2); if (!on) return;
     const { x, y, z } = camera.position, e = camera.matrixWorld.elements, ground = max(land(x, z), 0), alt = max(y - ground, 0), low = 1 / (1 + (alt / 45) ** 1.5); right.x = e[0]; right.z = e[2];
-    const s = shoreFrom(land, x, y, z); to(waves.surf.gain, s.loud * 2, .5); to(waves.air.frequency, 700 + 8000 * exp(-s.near / 90), .5); lay(waves.side, side(s.x, s.z) * ease(s.near, 4, 40) * .7, .4);
-    for (const w of waves.l) if (w.next < t + .3) roll(w, max(w.next, t));
+    const s = shoreFrom(land, x, y, z); to(waves.surf.gain, s.loud * 1.1, .5); to(waves.air.frequency, 700 + 8000 * exp(-s.near / 90), .5); lay(waves.side, side(s.x, s.z) * ease(s.near, 4, 40) * .7, .4);
+    if (s.loud && !waves.asked) fetchSurf();
     to(town.gain, paused ? 0 : 1, .15); if (paused) return;
     const v = ride.on ? Math.abs(ride.speed) : 0, pull = clamp((v - speed) / max(dt, .01) / 4, -.4, 1); speed = v;
-    to(bike.m1.frequency, 55 + v * 21, .08); to(bike.m2.frequency, (55 + v * 21) * 3, .08); to(bike.motor.gain, v > .15 ? .02 + .035 * max(pull, 0) + .012 * min(v / 12, 1) : 0, .12);
-    to(bike.tf.frequency, 180 + v * 30); to(bike.tg.gain, .1 * min(v / 14, 1)); to(bike.wf.frequency, 350 + v * 28); to(bike.wg.gain, ride.on ? .26 * min(v / 20, 1.2) ** 2 : .05 * ease(alt, 30, 300));
+    to(bike.m1.frequency, 55 + v * 21, .08); to(bike.m2.frequency, (55 + v * 21) * 3, .08); to(bike.motor.gain, v > .15 ? .006 + .009 * max(pull, 0) + .003 * min(v / 12, 1) : 0, .12);
+    to(bike.tf.frequency, 180 + v * 30); to(bike.tg.gain, .035 * min(v / 14, 1)); to(bike.wf.frequency, 350 + v * 28); to(bike.wg.gain, ride.on ? .08 * min(v / 20, 1.2) ** 2 : .05 * ease(alt, 30, 300));
 
     const all = still || !traffic()?.group.visible ? [] : traffic().stats.list, near = []; to(bike.far.gain, min(all.length / 60, 1) * .08 * low, .8);
     for (const c of all) { const d = hypot(c.x - x, c.y - y, c.z - z); if (d < 75) near.push([d, c]); } near.sort((a, b) => a[0] - b[0]); near.length = min(near.length, voices.length);
