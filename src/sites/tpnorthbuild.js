@@ -15,9 +15,9 @@ export function along(kit, draw) {
   return T.root;
 }
 
-export function gate(T,l,r) {
-  T.box(l,r,-.5,2.8,-.25,0,'#50392c');
-  T.panel(l,r,0,2.8,.02,'#ffffff',{cell:T.slats('#714e36','#302821',7),su:1.4,sv:2.8});
+export function gate(T,l,r,wood='#714e36',gap='#302821') {
+  T.box(l,r,-.5,2.8,-.25,0,wood==='#714e36'?'#50392c':gap);
+  T.panel(l,r,0,2.8,.02,'#ffffff',{cell:T.slats(wood,gap,7),su:1.4,sv:2.8});
   for (const x of [l,0,r]) T.box(x-.09,x+.09,-.4,2.95,-.3,.08,'#39332c');
   T.stop(l,-.25,r,-.25,r,.08,l,.08);
 }

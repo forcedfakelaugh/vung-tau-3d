@@ -115,6 +115,44 @@ export default function coast(kit) {
   }
   // Mapillary 674300415220000, 2933043060203494, 638390735865570,
   // 1683863162500640, 640801878922001, 1701237067453349. Breaks leave gates and temple models clear.
+  // Điểm 6: tiết diện chung tại đầu mỗi đoạn để các bậc ôm cua và
+  // nối kín. Lưng kè hạ vào sườn đất, giữ trống hai lối xe vào.
+  function terrace(stone) {
+    const stations = Array.from({length: 14}, (_, i) => 1249 + 25*i/13);
+    const profiles = stations.map(s => {
+      const y = land(...local(s,-9.95));
+      const back = -15.5 + 3.4*max(0,(s-1267)/7);
+      const ridge = max(-12.77,back+.24);
+      const crest = max(y+2.14,land(...local(s,ridge))+.16);
+      return [[-9.77,y-1.2],[-9.88,y+.61],[-11.27,y+.73],
+        [-11.54,crest],[ridge,crest+.06],[back,land(...local(s,back))-.16]]
+        .map(([offset,h]) => {
+          const [x,z] = local(s,offset);
+          return [x,h,z];
+        });
+    });
+    const colors = ['#9ca49a','#697a54','#90998d','#5b6e4a','#536749'];
+    for (let row = 0; row < colors.length; row++) {
+      const positions = [], indices = [], uv = [];
+      for (let i = 1; i < stations.length; i++) {
+        const a = profiles[i-1], b = profiles[i];
+        const k = positions.length/3;
+        positions.push(...a[row],...b[row],...b[row+1],...a[row+1]);
+        indices.push(k,k+1,k+2,k,k+2,k+3);
+        uv.push(0,0,1,0,1,1,0,1);
+      }
+      const geo = new T.BufferGeometry();
+      geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+      geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      root.add(mesh(geo,colors[row],row===0 || row===2 ? {cell:stone} : undefined));
+    }
+    for (let i = 1; i < stations.length; i++) {
+      const a = stations[i-1], b = stations[i];
+      kit.wall([...local(a,-9.77),...local(b,-9.77),...local(b,-12.07),...local(a,-12.07)]);
+    }
+  }
   const spans = [[1064,1152,2.2],[1249,1274,2.8],[1280.7,1283.8,2.35],[1396,1458,2.7],[1469,1511,.38],
     [1533,1559,1.8],[1916,1974,2.6],[2181,2198,2.3],[2325,2334,2.2]];
   let stone;
@@ -129,7 +167,11 @@ export default function coast(kit) {
         g.fillRect(i,12*j,w-1,11); i+=w;
       }
     });
-    const stepped=start===1249 || start===1280.7;
+    if (start===1249) {
+      terrace(stone);
+      continue;
+    }
+    const stepped=start===1280.7;
     const n=Math.ceil((b-a)/(stepped ? 3.2 : 4.5));
     for(let j=0;j<n;j++) {
       const [x,z]=local(a+(b-a)*j/n,-9.95), [u,v]=local(a+(b-a)*(j+1)/n,-9.95);
@@ -186,7 +228,7 @@ export default function coast(kit) {
     const [x,z]=local(s,o);
     if(!free(x,z,.56)) return;
     const y=land(x,z), g=grp(root,x,y,z,frame(s).angle);
-    const c = cast ? '#3f574c' : vintage ? iron : s<2800 ? '#44535a' : '#909897';
+    const c = cast ? '#344b43' : vintage ? iron : s<2800 ? '#44535a' : '#909897';
     const height=vintage?4.6:8.7;
     pole(g,.115,.069,height+.32,-.2,c,7);
     if (cast) {
@@ -209,7 +251,7 @@ export default function coast(kit) {
       ball(g,0,4.88,0,.24,milk,light);
       kit.lamp?.(x,y+4.6,z,5.8,true);
     } else {
-      const side=-Math.sign(o), span=2.2*side;
+      const side=-Math.sign(o), span=(cast ? 1.14 : 2.2)*side;
       if (cast) {
         bar(g,[0,7.86,0],[0,8.47,span*.46],.052,c);
         bar(g,[0,8.47,span*.46],[0,8.6,span],.043,c);
@@ -217,7 +259,7 @@ export default function coast(kit) {
         bar(g,[0,8,0],[0,8.6,span],.051,c);
         bar(g,[0,8.62,0],[0,8.6,span],.03,c);
       }
-      box(g,.29,.11,1.12,0,8.43,span*.79,'#ffe3a6',light);
+      box(g,.29,.11,cast ? .58 : 1.12,0,8.43,span*.79,'#ffe3a6',light);
       if(s<2800) {
         bar(g,[0,8,0],[0,8.38,-side],.044,c);
         for(let i=1;i<5;i++) bar(g,[0,8+.12*i,i*span/5],[0,8.6,i*span/5],.02,c,fine);
@@ -226,14 +268,15 @@ export default function coast(kit) {
         box(g,.04,1.96,.68,0,3.6,side*.5,'#bd3730');
         bar(g,[0,5.6,0],[0,5.6,side*.88],.022,iron);
       }
-      kit.lamp?.(x+1.8*side*sin(frame(s).angle),y+8.4,z+1.8*side*cos(frame(s).angle),8,true);
+      const throwOffset = (cast ? .94 : 1.8)*side;
+      kit.lamp?.(x+throwOffset*sin(frame(s).angle),y+8.4,z+throwOffset*cos(frame(s).angle),8,true);
     }
   }
   for(let s=18;s<3710;s+=36) {
     if(s<site.start||s>=site.end) continue;
     if(site.walls.some(([a,b])=>s>=a&&s<b)) lamp(s,s<280?7:8.34,true);
     if(s>=530 && (s<1691||s>1780&&s<2201||s>2230&&s<2781||s>2820&&s<3641)) {
-      if (s===3078) lamp(3071,-8.65,false,true); // 929342719116075
+      if (s===3078) lamp(3068,-8.15,false,true); // 929342719116075
       else lamp(s+9,-8.15,false);
     }
     if(s>=2800) lamp(s,8.2,false);

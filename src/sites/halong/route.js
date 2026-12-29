@@ -46,7 +46,7 @@ function strip(start, end, a, b) {
 }
 // Vị trí theo mép hè và đường nhánh, dùng chung cho nền và lớp cây thấp.
 const groveSand = strip(2850,2990,15,33);
-const capeLawn = strip(3051,3094,-14.1,-25);
+const capeLawn = strip(3051,3094,-12.8,-28);
 const openCoast = strip(3453,3546,9.5,36);
 export const openVerge = [groveSand, capeLawn, openCoast];
 export const halongCover = { sand: [groveSand], grass: [capeLawn] };
@@ -79,7 +79,7 @@ export function section(name, start, end, focus, ride, off) {
     if (r>l) verge.push(strip(l-1,r+1,-6.1,-9.5));
     // Keep just the mast bases clear so trees can line the uphill kerb.
     for (let s=18;s<3710;s+=36) if (s>=l && s<r) {
-      clear.push(s===3078 ? strip(3070,3072,-7.8,-9.45) : strip(s+8,s+10,-7.35,-9));
+      clear.push(s===3078 ? strip(3067,3069,-7.45,-8.85) : strip(s+8,s+10,-7.35,-9));
     }
   }
   if (start>=2220) clear.push(strip(start-1,end+1,6.1,9.8));
@@ -105,14 +105,14 @@ export function section(name, start, end, focus, ride, off) {
       const [x,z]=frame(s).at(-10.5);
       garden.push([x-at[0],z-at[1],1.37+.12*Math.sin(s),null,'bui',1.82,.37]);
     }
-    // Bụi trên bậc thấp và tán tràn qua đỉnh kè ở 1874627603309764.
-    for (const [s,o,size,lift] of [
-      [1252,-10.3,1.07,.47],[1257,-10.35,1.12,.5],[1262,-10.4,1.18,.4],
-      [1267,-10.35,.98,.48],[1272,-10.2,1.12,.42],
-      [1251,-13.2,1.48,0],[1260,-13.5,1.58,0],[1267,-13.8,1.39,0],
-    ]) {
-      const [x,z]=frame(s).at(o);
-      garden.push([x-at[0],z-at[1],size,null,'bui',lift,.41]);
+    // Điểm 6: bụi nối nhau trên bậc và tán phủ đỉnh kè.
+    for (let s = 1249; s <= 1273; s += 6) {
+      const [x,z] = frame(s).at(-10.65);
+      garden.push([x-at[0],z-at[1],1.05+.13*Math.sin(s),null,'bui',.63,.53,1.9]);
+    }
+    for (const [s,offset,size] of [[1251,-14.8,.95],[1260,-15,1.02],[1269,-14.2,.88]]) {
+      const [x,z] = frame(s).at(offset);
+      garden.push([x-at[0],z-at[1],size,null,'rungA',.28,.69,1.16]);
     }
     // 649880148049930: nhà tự dựng mang nhãn Vũng Tàu City không thấy trên dốc.
     clear.push([-892,671,-890,671,-890,673,-892,673]);
@@ -168,25 +168,24 @@ export function section(name, start, end, focus, ride, off) {
       const [x,z] = frame(s).at(o);
       garden.push([x-at[0],z-at[1],size,null,name,0,tone,width]);
     };
-    // 548908151378300, 710330428136463, 703760199009126.
-    // Các cụm so le ở nhiều độ sâu, né đường xuống mũi ở s2864–2880.
-    clear.push(strip(2850,2990,16,34));
-    for (const [s,o,size,width] of [
-      [2854,22,.83,.92],[2859,24,.68,1.16],
-      [2881,17,.76,.98],[2884,20,.91,1.12],[2888,24,.68,1.25],
-      [2891,17,.83,1.18],[2895,21,.75,.94],[2897,27,.93,1.06],
-      [2901,17,.68,1.16],[2904,23,.83,.88],[2908,20,.92,1.12],
-      [2912,16.1,.74,1.19],[2915,24,.73,1.06],[2920,19,.89,1.17],
-      [2925,16.8,.72,.95],[2929,22,.87,1.19],[2932,26,.72,1.1],
-      [2937,17,.81,1.13],[2940,22,.65,1.19],[2945,18,.86,1.14],
-      [2949,24,.75,1.05],[2954,17,.75,1.12],[2960,20,.9,1.05],
-      [2967,17,.66,1.15],[2970,23,.82,.95],[2978,18,.74,1.04],
-      [2984,20,.82,1.14],[2991,16,.7,1.08],[2998,16,.78,1.09],
-    ]) plant(s,o,size,'philao',-.87,width);
-    // 929342719116075: sứ ở ngay sau lối lát gạch, cỏ thấp quanh gốc.
-    clear.push(strip(3057,3082,-14.1,-26),strip(3055,3105,12,29));
-    plant(3070,-15.8,.87,'su',.81,1.14);
-    plant(3091,-18,.55,'su',.77);
+    // Điểm 14: dải phi lao hai hàng so le, chừa lối xuống mũi.
+    clear.push(strip(2848,2866,14.6,34), strip(2875,2990,14.6,34));
+    for (const [start,end] of [[2849,2865],[2875,2989]]) {
+      for (let s = start; s <= end; s += 5.8) {
+        plant(s,16.7+.85*Math.sin(s),.69+.15*Math.sin(s*.97),'philao',-.92,
+          1.08+.18*Math.cos(s*.81));
+      }
+      for (let s = start+2.6; s <= end; s += 12.7) {
+        plant(s,21.2+2.2*Math.cos(s*.73),.81+.17*Math.sin(s*.62),'philao',-.96,1.08);
+      }
+    }
+    plant(2991,16,.7,'philao',-.87,1.08);
+    plant(2998,16,.78,'philao',-.87,1.09);
+    // Điểm 15: tán sứ thấp, tròn ngay sau hè và ở hàng trong.
+    clear.push(capeLawn,strip(3055,3105,12,29));
+    plant(3071,-14.2,.76,'su',.84,1.23);
+    plant(3077,-19.5,.62,'su',.8,1.18);
+    plant(3091,-18,.55,'su',.77,1.12);
     for (const [s,o,size] of [[3070,25,.51],[3089,19,.49],[3101,21,.53]])
       plant(s,o,size,'philao',-.86,1.13);
 

@@ -1,5 +1,5 @@
 import { strip } from '../tpnorth.js';
-export default strip('Cột ăng ten Bãi Dâu', [-2952, -4852], [-2943, -4863], 30, 'kebaidau', [
+const plan = strip('Cột ăng ten Bãi Dâu', [-2952, -4852], [-2943, -4863], 30, 'kebaidau', [
   // 530427893300345
   ['antenna', [-2952.18, -4850.6], [-2951.88, -4851.55]],
   // 1952531431914096
@@ -11,3 +11,9 @@ export default strip('Cột ăng ten Bãi Dâu', [-2952, -4852], [-2943, -4863],
   [-2972.64, -4666.15], // 1789654015159282
   [-2983.04, -4527.84], // 1952531431914096
 ]);
+// 1952531431914096. Dải lá rậm sau tường, rủ trùm đầu tường; vị trí và cỡ cây ước lượng.
+for (let i = 0; i < 8; i++) {
+  const z = -4508.5 - 4.4*i;
+  plan.garden.push([-2982.4 - plan.at[0], z - plan.at[1], .74 + .08*(i%3), null, 'bui', 1.5 + .25*(i%2), .5, .85]);
+}
+export default plan;
