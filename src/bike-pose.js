@@ -49,7 +49,7 @@ export function makePose(group, shift) {
     // at a stop the scooter rests a little on the standing leg
     const tip = .055 * f; group.rotation.z = lean + tip;
     const idle = calm ? 0 : f, breath = calm ? 0 : Math.sin(clock * 1.7) * .006;
-    B.trunk.rotation.set(-.05 - .07 * tuck + clamp(push * .014, -.11, .06) + breath, bar * .22, -lean * .3 - tip * .8);
+    B.trunk.rotation.set(-.07 - .06 * tuck - .16 * Math.abs(bar) + clamp(push * .014, -.11, .06) + breath, bar * .36, -lean * .3 - tip * .8);
     look += ((idle > .9 ? .5 * Math.sin(clock * .37) * Math.max(0, Math.sin(clock * .23)) : 0) - look) * ease(2);
     B.head.rotation.set(.04 + .06 * tuck - clamp(push * .01, -.08, .04), clamp(bar * 1.1 + lean * .5, -.6, .6) + look, -lean * .4 - tip * .2);
     const gust = calm ? .5 : .5 + .3 * Math.sin(clock * 23) + .2 * Math.sin(clock * 37 + 1);
@@ -73,10 +73,11 @@ export function makePose(group, shift) {
 
 export const WRIST = [.004, .028, .146], UPPER = .3;
 export function armReach(pose, shoulder, elbow, wrist) {
-  const axis = V(), pole = V(), FORE = .27;
+  const axis = V(), pole = V();
   return (i, seen, front, GRIP, PIVOT) => {
     const s = i * 2 - 1; wrist.set(s * (GRIP[0] + WRIST[0]), GRIP[1] + WRIST[1], GRIP[2] + WRIST[2] - PIVOT).applyMatrix4(front); seen ? pose.shoulder(shoulder, s) : shoulder.set(s * .3, 1.13, .06);   // through the rider's eyes the arms come in from below
-    axis.subVectors(wrist, shoulder); const D = Math.min(axis.length(), UPPER + FORE - .004), along = (D * D + UPPER * UPPER - FORE * FORE) / (2 * D), out = Math.sqrt(Math.max(UPPER * UPPER - along * along, 0)); axis.normalize();
+    axis.subVectors(wrist, shoulder); const D = axis.length(), [u, f] = seen ? [.262, .218] : [UPPER, .27], k = Math.max(1, D / (u + f - .006)), U = u * k, F = f * k;      // at full lock the outer arm gives a little
+    const along = (D * D + U * U - F * F) / (2 * D), out = Math.sqrt(Math.max(U * U - along * along, 0)); axis.normalize();
     pole.set(s * (seen ? .28 : .75), -1, .15).addScaledVector(axis, -pole.dot(axis)).normalize(); elbow.copy(shoulder).addScaledVector(axis, along).addScaledVector(pole, out);
   };
 }
