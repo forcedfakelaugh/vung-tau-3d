@@ -26,7 +26,7 @@ import { replaced, replacedBox, made, inEstate, estateTrees, treeSize, KINDS, fa
 import { STREET, streetScale, waterfrontTree, ENVELOPE, fitCrown, broadTree, crownStep, crownWidth, packTree, treeStep } from './plants-street.js';
 import { inIsland } from './circles.js';
 import { medians } from './streets-median.js';
-import { frame } from './sites/halong/route.js';
+import { frame, coverHalong, halongCover } from './sites/halong/route.js';
 import { levelFronts } from './sites/halong/lot.js';
 import { SITES, taken, takenBox, cleared, onVerge, onRocks, siteRows, siteFar } from './sites/index.js';
 
@@ -65,7 +65,8 @@ async function start({ text, heights, farBuf, role, port, base: b, small: s }) {
   walk = makeWalk({ roads, land, front: city.seafront, decks });
   if (role !== 'second') { const { hw, hd } = far; far.hw = hw.slice(); far.hd = hd.slice(); for (let i = 0; i < far.n; i++) if ([replacedBox, takenBox].some(f => f(far.cx[i] / 2, far.cz[i] / 2, hw[i] / 10, hd[i] / 10, far.angle[i] / 256 * Math.PI))) far.hw[i] = far.hd[i] = 0;      // Khu 5 tầng brings its own
     const blocks = [...farBlocks(far, city.far, land, small ? 3 : 2, city.paints), farRows(land, slotOf(city)), ...siteFar(city, land)]; far.hw = hw; far.hd = hd; send('far', { blocks }, blocks.map(b => b.D.buffer)); }
-  polys = coverPolys(city.cover);
+  polys = [...coverPolys(city.cover), ...coverPolys(halongCover)];
+  coverHalong(city.cover);
   const boxes = boxIndoors(far, .6);
   const streetsOf = () => { const p = makePlanOfStreets(city, land, roads, boxes), { info } = p; p.info = r => { const I = info(r), i = r.p.length >> 2 << 1; return inEstate(r.p[i], r.p[i + 1]) || cleared(r.p[i], r.p[i + 1]) ? { ...I, buried: true } : I; }; return p; };      // no poles between the blocks of Khu 5 tầng
   if (role !== 'second') {

@@ -1,3 +1,5 @@
+import { inside } from './collide.js';
+import { openVerge } from './sites/halong/route.js';
 import { inForecourt, nearWalk } from './parkLayout.js';
 import { parkWalks } from './beachpark.js';
 import * as THREE from 'three';
@@ -23,7 +25,12 @@ export function makeGround(P, map) {
 
   function grow(i, j) {                                  // fills one cell: per kind a flat list x, y, z, turn, size, bright, warm
     const out = NAMES.map(() => []), X = i * CELL, Z = j * CELL;
-    const add = (k, x, y, z, turn, size, b = 1, w = 0) => out[NAMES.indexOf(k)].push(x, y, z, turn, size, b, w);
+    const add = (k, x, y, z, turn, size, b = 1, w = 0) => {
+      // Open sand and a mown verge on Hạ Long have no clipped hedge.
+      if (k === 'rao' && x > 105 && x < 535 && z > 995 && z < 1545 &&
+          openVerge.some(ring => inside(ring, x, z))) return;
+      out[NAMES.indexOf(k)].push(x, y, z, turn, size, b, w);
+    };
     const free = (x, z, r) => P.clear(x, z, r), lived = (x, z) => { for (let a = 0; a < 24; a++) if (P.indoors(x + Math.cos(a * .785) * (4 + (a >> 3) * 4), z + Math.sin(a * .785) * (4 + (a >> 3) * 4))) return true; return false; };
     const ribbon = P.ribbonCells(X + CELL / 2, Z + CELL / 2) ?? P.ribbonCells(X, Z) ?? P.ribbonCells(X + CELL, Z + CELL);
     const park = (x, z) => {                             // [distance from the sea wall, depth, along] inside the front park

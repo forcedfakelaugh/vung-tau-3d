@@ -115,7 +115,7 @@ export default function coast(kit) {
   }
   // Mapillary 674300415220000, 2933043060203494, 638390735865570,
   // 1683863162500640, 640801878922001, 1701237067453349. Breaks leave gates and temple models clear.
-  const spans = [[1064,1152,2.2],[1258,1274,2.3],[1280.7,1283.8,3],[1396,1458,2.7],[1469,1511,.38],
+  const spans = [[1064,1152,2.2],[1249,1274,2.8],[1280.7,1283.8,2.35],[1396,1458,2.7],[1469,1511,.38],
     [1533,1559,1.8],[1916,1974,2.6],[2181,2198,2.3],[2325,2334,2.2]];
   let stone;
   for (const [start,end,h] of spans) {
@@ -129,20 +129,22 @@ export default function coast(kit) {
         g.fillRect(i,12*j,w-1,11); i+=w;
       }
     });
-    const n=Math.ceil((b-a)/(start===1258 ? 2 : 4.5));
+    const stepped=start===1249 || start===1280.7;
+    const n=Math.ceil((b-a)/(stepped ? 3.2 : 4.5));
     for(let j=0;j<n;j++) {
       const [x,z]=local(a+(b-a)*j/n,-9.95), [u,v]=local(a+(b-a)*(j+1)/n,-9.95);
       const len=hypot(u-x,v-z), y=land(x,z), dy=land(u,v)-y;
-      const stepped=start===1258 || start===1280.7;
       const gap=stepped ? .36 : 1.5;
       if(!free(x,z,gap)||!free(u,v,gap)) continue;
+      if (stepped && ![-9.75,-12.05].every(o =>
+        [j,j+.5,j+1].every(k => free(...local(a+(b-a)*k/n,o),.32)))) continue;
       const g=grp(root,x,y,z,Math.atan2(z-v,u-x));
       const slope=m=>{
         const p=m.geometry.attributes.position;
         for(let i=0;i<p.count;i++) p.setY(i,p.getY(i)+dy*(.5+p.getX(i)/len));
       };
       const dx=.18*(v-z)/len,dz=.18*(x-u)/len;
-      kit.wall([x+dx,z+dz,u+dx,v+dz,u-dx,v-dz,x-dx,z-dz]);
+      if (!stepped) kit.wall([x+dx,z+dz,u+dx,v+dz,u-dx,v-dz,x-dx,z-dz]);
       // 1035488402013727: tường sơn phẳng. 649880148049930: bó thấp dưới tán.
       if(start===1064 || start===1469) {
         slope(box(g,len+.03,h+1.3,.34,len/2,-1.3,0,start===1064?'#a9b4b0':'#96978b'));
@@ -150,11 +152,15 @@ export default function coast(kit) {
       }
       // 1874627603309764: bậc thấp và kè đá lùi vào núi.
       if(stepped) {
-        slope(box(g,len+.03,2.22,.36,len/2,-1.3,0,'#767972'));
-        slope(face(g,len,1.6,len/2,.12,.19,0,'#919896',{cell:stone}));
-        slope(box(g,len+.03,.12,1.36,len/2,.88,-.5,'#999987'));
-        slope(box(g,len+.03,h+1,.32,len/2,-1,-1.03,'#53534b'));
-        slope(face(g,len,h,len/2,h/2,-.86,0,'#777e78',{cell:stone}));
+        slope(box(g,len+.04,2.23,.34,len/2,-1.35,0,'#515851'));
+        slope(face(g,len+.025,1.65,len/2,.055,.18,0,'#818b82',{cell:stone}));
+        slope(box(g,len+.04,.13,1.9,len/2,.75,-.73,'#717767'));
+        // Bậc trên sâu tới mái taluy để mép đất không cắt ngang mặt đá.
+        slope(box(g,len+.04,h+1.35,1.12,len/2,-1.35,-1.49,'#414942'));
+        slope(face(g,len+.025,h+.4,len/2,h/2-.2,-.92,0,'#68746b',{cell:stone}));
+        slope(box(g,len+.04,.13,1.26,len/2,h,-1.49,'#565e50'));
+        const from = a+(b-a)*j/n, to = a+(b-a)*(j+1)/n;
+        kit.wall([...local(from,-9.77),...local(to,-9.77),...local(to,-12.07),...local(from,-12.07)]);
         continue;
       }
       slope(box(g,len+.03,h+1.3,.34,len/2,-1.3,0,'#767570'));
@@ -176,15 +182,21 @@ export default function coast(kit) {
     m.position.y=y+h/2;
     g.add(m);
   }
-  function lamp(s,o,vintage) {
+  function lamp(s,o,vintage,cast=false) {
     const [x,z]=local(s,o);
     if(!free(x,z,.56)) return;
     const y=land(x,z), g=grp(root,x,y,z,frame(s).angle);
-    const c = vintage ? iron : s<2800 ? '#44535a' : '#909897';
+    const c = cast ? '#3f574c' : vintage ? iron : s<2800 ? '#44535a' : '#909897';
     const height=vintage?4.6:8.7;
     pole(g,.115,.069,height+.32,-.2,c,7);
-    pole(g,.26,.14,.93,.05,c,8);
-    post(x,z,.21);
+    if (cast) {
+      box(g,.52,.76,.52,0,0,0,c);
+      box(g,.62,.13,.62,0,0,0,c);
+      box(g,.63,.18,.63,0,.76,0,c);
+      pole(g,.23,.12,1.04,.94,c,8);
+      pole(g,.158,.158,.12,1.81,c,8);
+    } else pole(g,.26,.14,.93,.05,c,8);
+    post(x,z,cast ? .32 : .21);
     if(vintage) {
       // The two side globes must read separately along the road.
       g.rotation.y += PI/2;
@@ -198,14 +210,19 @@ export default function coast(kit) {
       kit.lamp?.(x,y+4.6,z,5.8,true);
     } else {
       const side=-Math.sign(o), span=2.2*side;
-      bar(g,[0,8,0],[0,8.6,span],.051,c);
-      bar(g,[0,8.62,0],[0,8.6,span],.03,c);
+      if (cast) {
+        bar(g,[0,7.86,0],[0,8.47,span*.46],.052,c);
+        bar(g,[0,8.47,span*.46],[0,8.6,span],.043,c);
+      } else {
+        bar(g,[0,8,0],[0,8.6,span],.051,c);
+        bar(g,[0,8.62,0],[0,8.6,span],.03,c);
+      }
       box(g,.29,.11,1.12,0,8.43,span*.79,'#ffe3a6',light);
       if(s<2800) {
         bar(g,[0,8,0],[0,8.38,-side],.044,c);
         for(let i=1;i<5;i++) bar(g,[0,8+.12*i,i*span/5],[0,8.6,i*span/5],.02,c,fine);
       }
-      if(Math.floor(s/36)%3===0) {
+      if(!cast && Math.floor(s/36)%3===0) {
         box(g,.04,1.96,.68,0,3.6,side*.5,'#bd3730');
         bar(g,[0,5.6,0],[0,5.6,side*.88],.022,iron);
       }
@@ -215,7 +232,10 @@ export default function coast(kit) {
   for(let s=18;s<3710;s+=36) {
     if(s<site.start||s>=site.end) continue;
     if(site.walls.some(([a,b])=>s>=a&&s<b)) lamp(s,s<280?7:8.34,true);
-    if(s>=530 && (s<1691||s>1780&&s<2201||s>2230&&s<2781||s>2820&&s<3641)) lamp(s+9,-8.15,false);
+    if(s>=530 && (s<1691||s>1780&&s<2201||s>2230&&s<2781||s>2820&&s<3641)) {
+      if (s===3078) lamp(3071,-8.65,false,true); // 929342719116075
+      else lamp(s+9,-8.15,false);
+    }
     if(s>=2800) lamp(s,8.2,false);
   }
   // Avenue of date palms outside the resort. One alpha-cut frond is used

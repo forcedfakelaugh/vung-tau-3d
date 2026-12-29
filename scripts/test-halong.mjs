@@ -77,3 +77,23 @@ test('Gốc cây Hạ Long chặn xe nhưng chừa đường nhánh và lối đ
     }
   }
 });
+
+import ocap from '../src/sites/halong-ocap/plan.js';
+import { inside } from '../src/collide.js';
+
+test('Kè đá Ô Cấp giữ đất liên tục và chừa hai lối xe vào', () => {
+  const rings = [];
+  const roads = world.roads.map(([kind,w,p]) => [kind,w,p.map((v,i) => v-ocap.at[i%2])]);
+  coast({ THREE, site: ocap, roads, small: true, land: () => 0, random: () => .5,
+    sign() {}, paint() {}, post() {}, mesh: g => new THREE.Mesh(g), wall: ring => rings.push(ring) });
+  const stopped = (s,o) => {
+    const [x,z] = frame(s).at(o).map((v,i) => v-ocap.at[i]);
+    return rings.some(ring => inside(ring,x,z));
+  };
+  for (let s = 1250; s < 1274; s += .25) {
+    assert.ok(stopped(s,-10.6), 'Hở tường ở s'+s);
+  }
+  for (const s of [1277,1286]) {
+    for (const o of [-9.95,-11.5]) assert.equal(stopped(s,o),false,'Chắn lối xe ở s'+s);
+  }
+});

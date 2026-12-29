@@ -44,6 +44,17 @@ function strip(start, end, a, b) {
   const n = Math.ceil((end-start)/10), points = Array.from({length:n+1}, (_,i)=>frame(start+(end-start)*i/n));
   return [...points.flatMap(p=>p.at(a)),...points.reverse().flatMap(p=>p.at(b))];
 }
+// Vị trí theo mép hè và đường nhánh, dùng chung cho nền và lớp cây thấp.
+const groveSand = strip(2850,2990,15,33);
+const capeLawn = strip(3051,3094,-14.1,-25);
+const openCoast = strip(3453,3546,9.5,36);
+export const openVerge = [groveSand, capeLawn, openCoast];
+export const halongCover = { sand: [groveSand], grass: [capeLawn] };
+
+export function coverHalong(cover) {
+  for (const [kind, rings] of Object.entries(halongCover)) cover[kind].push(...rings);
+}
+
 // Frontage stations from local place data. Building corners, storeys and depths estimated from the street.
 // P&T Hotel has a landmark of its own: src/sites/pthotel.
 const lots = [
@@ -67,7 +78,9 @@ export function section(name, start, end, focus, ride, off) {
     const l=Math.max(start,a), r=Math.min(end,b);
     if (r>l) verge.push(strip(l-1,r+1,-6.1,-9.5));
     // Keep just the mast bases clear so trees can line the uphill kerb.
-    for (let s=18;s<3710;s+=36) if (s>=l && s<r) clear.push(strip(s+8,s+10,-7.35,-9));
+    for (let s=18;s<3710;s+=36) if (s>=l && s<r) {
+      clear.push(s===3078 ? strip(3070,3072,-7.8,-9.45) : strip(s+8,s+10,-7.35,-9));
+    }
   }
   if (start>=2220) clear.push(strip(start-1,end+1,6.1,9.8));
   for(const [s,w,d,h,title,wall,trim,edge=-10.5] of lots) {
@@ -92,9 +105,14 @@ export function section(name, start, end, focus, ride, off) {
       const [x,z]=frame(s).at(-10.5);
       garden.push([x-at[0],z-at[1],1.37+.12*Math.sin(s),null,'bui',1.82,.37]);
     }
-    for (const s of [1260,1265,1269,1273,1282]) {
-      const [x,z]=frame(s).at(-11.2);
-      garden.push([x-at[0],z-at[1],1.04,null,'bui',1.7,.38]);
+    // Bụi trên bậc thấp và tán tràn qua đỉnh kè ở 1874627603309764.
+    for (const [s,o,size,lift] of [
+      [1252,-10.3,1.07,.47],[1257,-10.35,1.12,.5],[1262,-10.4,1.18,.4],
+      [1267,-10.35,.98,.48],[1272,-10.2,1.12,.42],
+      [1251,-13.2,1.48,0],[1260,-13.5,1.58,0],[1267,-13.8,1.39,0],
+    ]) {
+      const [x,z]=frame(s).at(o);
+      garden.push([x-at[0],z-at[1],size,null,'bui',lift,.41]);
     }
     // 649880148049930: nhà tự dựng mang nhãn Vũng Tàu City không thấy trên dốc.
     clear.push([-892,671,-890,671,-890,673,-892,673]);
@@ -135,11 +153,6 @@ export function section(name, start, end, focus, ride, off) {
   }
   if (start === 2800) for (const [x,z] of [[141.8,1520.3],[159.2,1520.3],[221,1522.1],[241.4,1518.5]])
     replaceTree(x,z,.86,'philao');
-  // 19/5/2025. Chừa lối xuống mũi và bốn gốc đã đo trên bờ.
-  if (start === 2800) for (const s of [2874,2890,2902,2907,2916,2924,2928,2934,2943,2947,2962,2969,2984,2991,2998]) {
-    const [x,z] = frame(s).at(15.5+Math.sin(s));
-    garden.push([x-at[0],z-at[1],.72+.19*Math.cos(s),null,'philao',0,.83,.64]);
-  }
   // 697265319373365, 1221731125631580: hoa giấy phía biển sau hàng chà là.
   if (start === 2220) for (const [s,size,lift] of [[2663,1.52,1.65],[2670,1.28,.85],[2684,1.64,1.2],[2691,1.32,.45]]) {
     const [x,z] = frame(s).at(12.8);
@@ -151,21 +164,45 @@ export function section(name, start, end, focus, ride, off) {
     garden.push([x-at[0],z-at[1],.82+.17*Math.sin(s),null,'giay']);
   }
   if (start === 2800) {
-    const plant = (s,o,size,name) => {
+    const plant = (s,o,size,name,tone=null,width=1) => {
       const [x,z] = frame(s).at(o);
-      garden.push([x-at[0],z-at[1],size,null,name]);
+      garden.push([x-at[0],z-at[1],size,null,name,0,tone,width]);
     };
-    // 548908151378300: hàng thứ hai thấp hơn, so le sau hàng sát đường.
-    for (const s of [2876,2881,2886,2894,2899,2905,2911,2918,2926,2931,2938,2946,2953,2965]) {
-      const [x,z]=frame(s).at(19+Math.cos(s));
-      garden.push([x-at[0],z-at[1],.82+.18*Math.sin(s),null,'philao',0,.88,.59]);
-    }
+    // 548908151378300, 710330428136463, 703760199009126.
+    // Các cụm so le ở nhiều độ sâu, né đường xuống mũi ở s2864–2880.
+    clear.push(strip(2850,2990,16,34));
+    for (const [s,o,size,width] of [
+      [2854,22,.83,.92],[2859,24,.68,1.16],
+      [2881,17,.76,.98],[2884,20,.91,1.12],[2888,24,.68,1.25],
+      [2891,17,.83,1.18],[2895,21,.75,.94],[2897,27,.93,1.06],
+      [2901,17,.68,1.16],[2904,23,.83,.88],[2908,20,.92,1.12],
+      [2912,16.1,.74,1.19],[2915,24,.73,1.06],[2920,19,.89,1.17],
+      [2925,16.8,.72,.95],[2929,22,.87,1.19],[2932,26,.72,1.1],
+      [2937,17,.81,1.13],[2940,22,.65,1.19],[2945,18,.86,1.14],
+      [2949,24,.75,1.05],[2954,17,.75,1.12],[2960,20,.9,1.05],
+      [2967,17,.66,1.15],[2970,23,.82,.95],[2978,18,.74,1.04],
+      [2984,20,.82,1.14],[2991,16,.7,1.08],[2998,16,.78,1.09],
+    ]) plant(s,o,size,'philao',-.87,width);
+    // 929342719116075: sứ ở ngay sau lối lát gạch, cỏ thấp quanh gốc.
+    clear.push(strip(3057,3082,-14.1,-26),strip(3055,3105,12,29));
+    plant(3070,-15.8,.87,'su',.81,1.14);
+    plant(3091,-18,.55,'su',.77);
+    for (const [s,o,size] of [[3070,25,.51],[3089,19,.49],[3101,21,.53]])
+      plant(s,o,size,'philao',-.86,1.13);
+
     // 415538164960279: hoa giấy còn tiếp sau chỗ gãy của vỉa hè.
     for (const s of [3278,3283,3289]) plant(s,-11,1.14,'giay');
-    // 2225985401117490: chân vách rậm, thấp dần về phía khách sạn.
-    for (const [s,size] of [[3476,1.65],[3483,1.42],[3491,1.6],[3499,1.35],[3507,1.2],[3514,1.12]])
-      plant(s,-13-(s%3),size,'su');
-    for (const s of [3479,3487,3495]) plant(s,-11,1.32,'bui');
+    // 2225985401117490, 1295754251582807: bụi sát chân vách, tán thưa phía biển.
+    clear.push(openCoast);
+    for (const [s,o,size] of [[3463,-12.6,1.39],[3467,-12.1,1.25],[3471,-13.7,1.64],
+        [3477,-12.7,1.51],[3482,-14.8,1.72],[3486,-12,1.29],[3492,-14,1.54],
+        [3499,-12.1,1.24],[3506,-13.6,1.24],[3513,-12.5,1.03]])
+      plant(s,o,size,'bui',.51);
+    for (const [s,o,size] of [[3468,-16.5,1.14],[3481,-17.4,1.03],[3497,-16.1,.92]])
+      plant(s,o,size,'su',.58);
+    for (const [s,o,size] of [[3471,16.8,.63],[3483,21,.54],[3496,17,.69],
+        [3511,19,.66],[3524,18,.58],[3540,17,.71]])
+      plant(s,o,size,'philao',-.94,1.11);
   }
   // Bare rock below the quay. Never clear a house for this planting mask.
   const rocks = walls.filter(([a])=>a>=792).map(([a,b])=>strip(a,b,10,37));

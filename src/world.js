@@ -1,3 +1,4 @@
+import { coverHalong } from './sites/halong/route.js';
 import { plantVerges } from './ba-thang-hai.js';
 // Streams the city around the viewer. Workers make the tiles (world-worker.js); this side decides which are wanted, hands finished ones to
 // the parts that draw them a few milliseconds per frame, fades them in and takes them away again.
@@ -24,7 +25,7 @@ export function makeWorld({ renderer, camera, small }) {
     const [hands, text, heights, farBuf] = await Promise.all([hired, get('world.json', 'text'), get('height.binz', 'arrayBuffer'), get('far.binz', 'arrayBuffer')]);
     workers.push(...hands); workers.forEach(listen); const link = workers.length > 1 ? new MessageChannel() : null;
     workers.forEach((w, n) => { const port = link && (n ? link.port2 : link.port1); w.postMessage({ type: 'start', text, heights: n ? heights.slice(0) : heights, farBuf: farBuf.slice(0), role: link ? n ? 'second' : 'first' : 'only', port, base: new URL(base, location.href).href, small }, port ? [port] : []); });
-    const city = JSON.parse(text), { size, x0, z0, nx, nz } = city.tile; plantVerges(city.cover); W.city = city;
+    const city = JSON.parse(text), { size, x0, z0, nx, nz } = city.tile; plantVerges(city.cover); coverHalong(city.cover); W.city = city;
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = x0 + i * size, z = z0 + j * size, k = `${i}_${j}`; tiles.push({ i, j, n: j * nx + i, key: k, slot: i + j * 64, x, z, size, cx: x + size / 2, cz: z + size / 2, y: 0, houses: city.tiles[k]?.[0] ?? 0, trees: city.tiles[k]?.[1] ?? 0, d: 1e9 }); }
     return city;
   }
