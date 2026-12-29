@@ -35,7 +35,7 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
     const surf = make('Gain', { gain: 0 }), air = make('BiquadFilter', { type: 'lowpass', frequency: 8000 }), side = pan(); chain(surf, air, side, deep);
     waves = { surf, air, side };
     // the player's own: motor, tyres, wind
-    const [m1, m2] = [tone('triangle', 60), tone('sine', 120)], motor = make('Gain', { gain: 0 }), whine = make('Gain', { gain: .35 }); chain(m1, motor); chain(m2, whine, motor); chain(motor, make('BiquadFilter', { type: 'lowpass', frequency: 1400 }), town);
+    const [m1, m2] = [tone('sine', 55), tone('sine', 110)], motor = make('Gain', { gain: 0 }), half = make('Gain', { gain: .3 }); chain(m1, motor); chain(m2, half, motor); chain(motor, make('BiquadFilter', { type: 'lowpass', frequency: 260 }), town);      // a low hum only: a real one's whine, held for minutes, hurts the ear
     const tf = make('BiquadFilter', { type: 'lowpass', frequency: 300 }), tg = make('Gain', { gain: 0 }), wf = make('BiquadFilter', { type: 'bandpass', frequency: 500, Q: .5 }), wg = make('Gain', { gain: 0 }); chain(hiss(), tf, tg, town); chain(hiss(), wf, wg, town);
     const rf = make('Gain', { gain: 0 }); chain(hiss(), make('BiquadFilter', { type: 'lowpass', frequency: 260 }), rf, town);
     bike = { m1, m2, motor, tf, tg, wf, wg, far: rf };
@@ -76,7 +76,7 @@ export function makeSound({ land, camera, ride, hour, traffic, still, small, but
     if (s.loud && !waves.asked) fetchSurf();
     to(town.gain, paused ? 0 : 1, .15); if (paused) return;
     const v = ride.on ? Math.abs(ride.speed) : 0, pull = clamp((v - speed) / max(dt, .01) / 4, -.4, 1); speed = v;
-    to(bike.m1.frequency, 55 + v * 21, .08); to(bike.m2.frequency, (55 + v * 21) * 3, .08); to(bike.motor.gain, v > .15 ? .006 + .009 * max(pull, 0) + .003 * min(v / 12, 1) : 0, .12);
+    const hum = 55 + 55 * min(v / 14, 1); to(bike.m1.frequency, hum, .15); to(bike.m2.frequency, hum * 2, .15); to(bike.motor.gain, v > .15 ? .006 + .009 * max(pull, 0) + .003 * min(v / 12, 1) : 0, .12);
     to(bike.tf.frequency, 180 + v * 30); to(bike.tg.gain, .035 * min(v / 14, 1)); to(bike.wf.frequency, 350 + v * 28); to(bike.wg.gain, ride.on ? .08 * min(v / 20, 1.2) ** 2 : .05 * ease(alt, 30, 300));
 
     const all = still || !traffic()?.group.visible ? [] : traffic().stats.list, near = []; to(bike.far.gain, min(all.length / 60, 1) * .08 * low, .8);
