@@ -221,7 +221,7 @@ export function makeRide({ city, height, rough = () => false, land, collider: { 
     }
     const gone = Math.hypot(p.x - bx, p.z - bz), meant = vel.length() * dt;
     if (meant > .001 && gone < meant * .9) speed *= gone / meant;         // ran into something
-    bike.group.position.set(p.x, p.y, p.z); bike.group.rotation.set(0, heading, lean, 'YXZ'); bike.steer(bar); bike.setSpeed(Math.abs(speed) * 3.6);
+    bike.group.position.set(p.x, p.y, p.z); bike.group.rotation.set(0, heading, lean, 'YXZ'); bike.move(dt, speed, lean, bar, still);
     bike.lamp.intensity = 150 * uniforms.uNight.value;
     const face = yaw + (has('back') ? Math.PI : 0);
     if (!behind) {                                       // the head leans out with the scooter

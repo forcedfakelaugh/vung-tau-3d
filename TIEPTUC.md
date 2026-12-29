@@ -29,6 +29,7 @@ Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commi
 - 29/12/2026: con lươn Quang Trung có hai bậc bó vỉa đỏ trắng như ảnh 9/11/2024 (`src/sites/quangtrung/street.js`): bậc ngoài do `src/ground.js` vẽ, bậc trong và dải bê tông do địa danh dựng, dừng lại cùng chỗ ở ngã tư. Thân bách tán để trần tới tầng cành đầu, bỏ khối xanh bọc thân.
 - 29/12/2026: Hạ Long và Trần Phú vòng ba do Codex viết, đã so ảnh từng điểm (bụi thấp ven núi, ven kè dùng loài `bui` trong `garden` của địa danh). Mức Nhẹ ở 11 điểm: tam giác đổi tối đa 3 nghìn, lệnh vẽ thêm tối đa 3. Biển mới đã đối chiếu ảnh: Nhà thuốc tây Khỏe Đẹp, Cầm đồ Anh Đào, MobiFone. Kích thước nhà, độ lùi, tán cây là ước lượng.
 - 29/12/2026: bỏ người gánh hàng rong đi lại trên đường, ngoài đời không có (chủ dự án nói). Thùng rác tự rải đã tắt mọi nơi, chỉ còn thùng dựng theo ảnh ở địa danh. Trụ cứu hỏa, tủ điện, bồn cây, ghế, một phần biển báo trong `src/props-place.js` vẫn tự rải, không theo ảnh.
+- 29/12/2026: nhân vật chính có khung xương (`src/bike-pose.js`): dừng thì chống chân trái, nghiêng người và quay đầu theo cua, ngả theo ga và phanh, lưng áo phồng gió. Áo thun mỏng màu sáng, nón ba phần tư, có mắt mũi miệng (`src/bike.js`, `person` trong `src/vehicles-bikes.js`). Chưa làm: chọn nam hay nữ, màu áo, loại xe.
 
 ## Phạm Hồng Thái: còn lại sau vòng một
 Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.

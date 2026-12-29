@@ -2,11 +2,12 @@ import * as THREE from 'three';
 import { BORN, keyed } from './quality.js';
 import { Kit, S, detail, cone, blob, soft, net, streetEnv } from './vehicles-kit.js';
 import { bike, wheel, fender, person } from './vehicles-bikes.js';
+import { JOINTS as J, makePose } from './bike-pose.js';
 
 // The player's scooter and rider. Forward is -z, origin on the ground under the rider's head.
 // `front` turns with the handlebar. The rider's head and chest are only drawn from outside, but always cast their shadow.
 const PIVOT = -.66, SHIFT = -.22, GRIP = [.335, 1.0, -.63], WRIST = [.004, .03, .088], UPPER = .3, FORE = .27;
-const RED = '#a3231c', SHIRT = '#33475a', V = () => new THREE.Vector3();
+const RED = '#a3231c', SHIRT = '#c7d3d6', HELMET = '#2c5a50', V = () => new THREE.Vector3();
 
 // Kit geometry carries its own colour, roughness and metalness; `grain` lays a CC0 normal map over it from three sides.
 function skin(env, grain, scale = 8, depth = 1) {
@@ -83,27 +84,28 @@ function cockpit(k) {                                    // bars, switches, leve
 }
 const TILT = .52, DASH = [0, 1.034, -.7];
 
-const sleeveFolds = (L, w) => (x, y, z) => .0032 * Math.sin(y * 88 + Math.sin(Math.atan2(z, x) * 2 + y * 9) * 1.6) * (.35 + .65 * Math.exp(-(((y - w) / .07) ** 2))) + .0012 * Math.sin(x * 120 + y * 40);
+const sleeveFolds = (L, w) => (x, y, z) => .0016 * Math.sin(y * 88 + Math.sin(Math.atan2(z, x) * 2 + y * 9) * 1.6) * (.35 + .65 * Math.exp(-(((y - w) / .07) ** 2))) + .0012 * Math.sin(x * 120 + y * 40);
 
 export function makeBike() {
   detail.k = [1, 1.3, 1.9][BORN.n];
-  const g = new THREE.Group(), front = new THREE.Group(), body = new THREE.Group(); g.name = 'player'; g.userData.on = false;
-  const env = streetEnv(), hard = skin(env), cloth = skin(env, 'fabric_n.webp', 16, .9), mats = [hard, cloth];
+  const g = new THREE.Group(), front = new THREE.Group(); g.name = 'player'; g.userData.on = false;
+  const env = streetEnv(), hard = skin(env), cloth = skin(env, 'fabric_n.webp', 34, .28), mats = [hard, cloth];
   const mesh = (k, m, to) => { const o = new THREE.Mesh(k.isBufferGeometry ? k : k.build(), m); o.castShadow = o.receiveShadow = true; to.add(o); return o; };
   const kit = f => { const k = new Kit(1); f(k); return k; }, held = new THREE.Group(); front.position.z = PIVOT; held.position.z = -PIVOT; front.add(held);
   mesh(kit(cockpit), hard, held); mesh(kit(k => { hand(k); mirror(k); }), hard, held);
   const frame = mesh(tintAll(bike('city', 1, 'frame'), RED), hard, g); frame.position.z = SHIFT;
 
-  const J = { hip: [0, .87, .14], neck: [0, 1.37, .02], head: [0, 1.52, -.02], elbow: [.27, 1.12, -.1], wrist: [.3, 1, -.3], knee: [.17, .8, -.3], ankle: [.15, .46, -.22] };
-  const dress = k => { const q = k.build(), a = q.attributes, c = new THREE.Color(); for (let i = 0; i < a.position.count; i++) { const s = a.aMat.getX(i); if (s) { c.set(s === 1 ? SHIRT : s === 2 ? '#2a3648' : '#e9e6df'); a.color.setXYZ(i, c.r, c.g, c.b); } } return q; };
-  const legs = mesh(dress(kit(k => person(k, J, { top: false, arms: false, fine: .7, shoe: { c: '#e4e1da', r: .7, m: 0 } }))), cloth, g); legs.position.z = SHIFT;
-  // an instanced mesh whose count is 0 for the eye and 1 for the shadow maps
-  const chest = new THREE.InstancedMesh(dress(kit(k => person(k, J, { legs: false, arms: false, helmet: 1, fine: .7 }))), cloth, 1); chest.setMatrixAt(0, new THREE.Matrix4()); chest.castShadow = chest.receiveShadow = true; chest.frustumCulled = false; chest.position.z = SHIFT; body.add(chest);
-  let seen = 0; chest.count = 0; chest.onBeforeShadow = () => { chest.count = 1; }; chest.onAfterShadow = () => { chest.count = seen; };
+  const dress = k => { const q = k.build(), a = q.attributes, c = new THREE.Color(); for (let i = 0; i < a.position.count; i++) { const s = a.aMat.getX(i); if (s) { c.set(s === 1 ? SHIRT : s === 2 ? '#2a3648' : HELMET); a.color.setXYZ(i, c.r, c.g, c.b); } } return q; };
+  // legs and trunk hang on one skeleton (bike-pose.js)
+  const pose = makePose(g, SHIFT), rigged = (q, part) => { const o = new THREE.SkinnedMesh(pose.weigh(q.translate(0, 0, SHIFT), part), cloth); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); o.bind(pose.skeleton, new THREE.Matrix4()); return o; };
+  const legs = rigged(dress(kit(k => person(k, J, { top: false, arms: false, fine: .7, shoe: { c: '#e4e1da', r: .7, m: 0 } }))), 'legs');
+  const trunk = rigged(dress(kit(k => person(k, J, { legs: false, arms: false, helmet: 'jet', face: 1, tee: 1, fine: .7 }))), 'trunk');
+  // nothing of the trunk is drawn for the eye, all of it for the shadow maps
+  let seen = false; const draw = all => trunk.geometry.setDrawRange(0, all ? Infinity : 0); draw(false); trunk.onBeforeShadow = () => draw(true); trunk.onAfterShadow = () => draw(seen);
 
   // arms: y runs from shoulder to elbow and from elbow to wrist; a short sleeve covers the upper half
   const upper = kit(k => {
-    net(k, soft([cone([0, 0, 0], [0, UPPER * .62, 0], .066, .06)], .01, { bump: sleeveFolds(UPPER, .12), cut: (x, y) => y - UPPER * .62 }), .009, { c: SHIRT, r: .88, m: 0 });
+    net(k, soft([cone([0, 0, 0], [0, UPPER * .6, 0], .057, .0605)], .01, { bump: sleeveFolds(UPPER, .1), cut: (x, y) => y - UPPER * .56 }), .008, { c: SHIRT, r: .9, m: 0 });
     net(k, soft([cone([0, UPPER * .45, 0], [0, UPPER, 0], .047, .04)], .01), .009, S.skin);
   }).build();
   const fore = kit(k => net(k, soft([cone([0, 0, 0], [0, FORE * .3, 0], .04, .0415), cone([0, FORE * .3, 0], [0, FORE, 0], .0415, .0262)], .02), .0075, S.skin)).build();
@@ -122,17 +124,17 @@ export function makeBike() {
 
   const lamp = new THREE.SpotLight('#fff0cc', 0, 70, .5, .6, 1.4);                        // stays in the scene so shaders never recompile
   lamp.position.set(0, .95, -.95); lamp.target.position.set(0, -.6, -14);
-  g.add(front, body, lamp, lamp.target);
+  g.add(front, lamp, lamp.target);
 
   function show(on, whole) {
-    g.userData.on = on; for (const o of [front, frame, legs, plate, body, ...arms.flat()]) o.visible = on; seen = chest.count = on && whole ? 1 : 0;
+    g.userData.on = on; for (const o of [front, frame, legs, trunk, plate, ...arms.flat()]) o.visible = on; draw(seen = on && whole);
   }
   const Y = V().set(0, 1, 0), wrist = V(), shoulder = V(), elbow = V(), axis = V(), pole = V(), d = V();
   const lay = (o, a, b, L) => { d.subVectors(b, a); o.scale.set(1, d.length() / L, 1); o.position.copy(a); o.quaternion.setFromUnitVectors(Y, d.normalize()); };
   function steer(angle) {
     front.rotation.y = angle; front.updateMatrix();
     arms.forEach(([u, f], i) => {
-      const s = i * 2 - 1; wrist.set(s * (GRIP[0] + WRIST[0] + .013), GRIP[1] + WRIST[1] - .014, GRIP[2] + WRIST[2] + .058 - PIVOT).applyMatrix4(front.matrix); seen ? shoulder.set(s * .17, 1.292, .039 + SHIFT) : shoulder.set(s * .3, 1.13, .06);   // through the rider's eyes the arms come in from below
+      const s = i * 2 - 1; wrist.set(s * (GRIP[0] + WRIST[0] + .013), GRIP[1] + WRIST[1] - .014, GRIP[2] + WRIST[2] + .058 - PIVOT).applyMatrix4(front.matrix); seen ? pose.shoulder(shoulder, s) : shoulder.set(s * .3, 1.13, .06);   // through the rider's eyes the arms come in from below
       axis.subVectors(wrist, shoulder); const D = Math.min(axis.length(), UPPER + FORE - .004), along = (D * D + UPPER * UPPER - FORE * FORE) / (2 * D), out = Math.sqrt(Math.max(UPPER * UPPER - along * along, 0)); axis.normalize();
       pole.set(s * .75, -1, .15).addScaledVector(axis, -pole.dot(axis)).normalize(); elbow.copy(shoulder).addScaledVector(axis, along).addScaledVector(pole, out);
       lay(u, shoulder, elbow, UPPER); lay(f, elbow, wrist, FORE);
@@ -144,8 +146,10 @@ export function makeBike() {
     for (const m of mats) { m.userData.u.uDark.value = dark; m.userData.u.uBrake.value += (slowing - m.userData.u.uBrake.value) * .25; }
     glass.envMapIntensity = .75 - .7 * dark; dial.material.color.setScalar(1 - .45 * dark); dial.set(kmh);
   }
-  steer(0); show(false);
-  return { group: g, lamp, show, steer, setSpeed };
+  // speed in m/s; lean and bar as in ride.js; calm: no idle motion
+  function move(dt, speed, lean, bar, calm) { pose.update(dt, speed, lean, bar, seen, calm); steer(bar); setSpeed(Math.abs(speed) * 3.6); }
+  move(0, 0, 0, 0, true); show(false);
+  return { group: g, lamp, show, move };
 }
 
 function plateMap(a, b) {
