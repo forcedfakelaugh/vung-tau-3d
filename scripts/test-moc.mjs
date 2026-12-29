@@ -24,7 +24,7 @@ const SITES = {
   ubndp1: [9000, 3500, []], thongnhat50: [9000, 3500, ['Pickleball', 'THỐNG NHẤT', 'Budweiser']], bidavenus: [9000, 3500, ['BILLIARDS CLUB']], vuonda: [9000, 3500, ['RUỘNG', 'FOOD GARDEN', 'Trâm']],
   laubo69: [9000, 3500, ['LẨU BÒ 69', 'TÝ RÒM', 'HOP CAFÉ']], biahoitn: [9000, 3500, ['BIA HƠI HÀ NỘI', 'GIÓ HÀ NỘI', 'QUÁN ★ NHẬU', 'Budweiser']],
   moctn: [9000, 3500, ['MỘC', 'BÁNH XÈO RAU RỪNG', 'Thanh Trà']], cozytn: [9000, 3500, ['Cozy', 'TRÀ HOA QUẢ']], maytn: [9000, 3500, ['Mây', 'FOOT AND BODY', 'NƯỚC MÍA']],
-  tn2tuong: [9000, 3500, []], tn2choigac: [9000, 3500, []], tn2camdo: [9000, 3500, ['CÔ NÊN', 'AN HUY', 'MINH HÀ', 'Phố Biển']], tn2nhacu: [9000, 3500, []], tn2chao: [9000, 3500, ['BÚN QUẬY PHÚ QUỐC', 'LÒNG HEO']],
+  tn2khungtrang: [3000, 3000, []], hoitruongtp: [9000, 6000, ['HỘI TRƯỜNG']], tn2tuong: [9000, 3500, []], tn2choigac: [9000, 3500, []], tn2camdo: [9000, 3500, ['CÔ NÊN', 'AN HUY', 'MINH HÀ', 'Phố Biển']], tn2nhacu: [9000, 3500, []], tn2chao: [9000, 3500, ['BÚN QUẬY PHÚ QUỐC', 'LÒNG HEO']],
   phodieu: [9000, 3500, ['CHÙA PHỔ DIỆU', 'ĐÔNG LÂM TỰ']], hungthang: [9000, 3500, ['HƯNG THẮNG TỰ']], mieubacatlo: [9000, 3500, ['MIẾU BÀ CÁT LỞ']],
   longchaubinhgia: [9000, 6000, ['FPT PHARMA', 'TIỀN', 'TRANG', 'HỦ TIẾU NAM VANG']], hem154binhgia: [9000, 4500, ['ÚT LỰC', 'Lẩu Bò Mông Cổ', 'Green']], minhdangbinhgia: [9000, 3500, ['THÁI SƠN QUÁN', '231 BẾN THÀNH', 'TUBORG']],
   kiddietown: [9000, 4500, ['107 BÌNH GIÃ', 'KANSAI', 'MẦM NON', 'GAS']], nhau79binhgia: [9000, 3500, ['QUÁN NHẬU', '79', 'QUẢNG CÁO']], banhkhot18: [9000, 3500, ['BÁNH KHỌT 18 VŨNG TÀU', 'coffee BMT', 'Spa Thu Dương 39']],
@@ -36,7 +36,7 @@ const SITES = {
   'bacu-trai1': [9000, 4000, ['JUNO', 'FPT', 'MINH THANH 2']], 'bacu-phai1': [9000, 4000, ['ADAM STORE', 'NHÀ SÁCH THƯ QUÁN', 'Mashimaru']], 'bacu-trai2': [9000, 4000, ['DOJI', 'ĐẠI HÙNG', 'IVY', 'Salem']],
   'bacu-trai3': [9000, 4000, ['COUPLE TX', '160', 'M90', 'GIA BẢO 1']], 'bacu-phai2': [9000, 4000, ['GIÀY MBN', 'QUỸ ĐẤT', 'mattana', 'JAMUN']], bacunam: [9000, 4000, ['Vietnam Airlines', 'KOI Thé', 'Mây Nhấp Nhấp']],
   chuavanphuoc: [9000, 4500, ['CHÙA VẠN PHƯỚC']], truongnth: [9000, 3500, ['ĐẠO ĐỨC']], duongsach: [9000, 3500, ['KEM TRÀNG TIỀN', 'MARY BOOK']],
-  vtsthap: [800, 800, []], vtsbautrung: [9000, 3500, []], vtsleki: [9000, 5000, ['LÊ KI MA', 'PVI', '88', 'PHÚ QUÝ', 'PINK BILLIARDS CLUB', 'HỦ TIẾU MỰC', 'BÁNH CANH GHẸ', 'CÔ TƯ']], vtscaosu: [9000, 5000, ['CAO SU HOTEL', 'CHÚ Ý KHI LÁI']],
+  vtsthap: [1500, 1500, []], vtsbautrung: [9000, 3500, []], vtsleki: [9000, 5000, ['LÊ KI MA', 'PVI', '88', 'PHÚ QUÝ', 'PINK BILLIARDS CLUB', 'HỦ TIẾU MỰC', 'BÁNH CANH GHẸ', 'CÔ TƯ']], vtscaosu: [9000, 5000, ['CAO SU HOTEL', 'CHÚ Ý KHI LÁI']],
   hh2oc: [9000, 3500, ['LẨU', 'CÁ ĐUỐI', 'ỐC 34', 'THIÊN TÂN', '34']], hh2ngocdiem: [9000, 4500, ['HỦ TIẾU QUỐC', 'NGỌC DIỄM', '89', 'GIA AN']], hh2huynh: [9000, 3500, ['PHỞ', 'Huỳnh Anh']], hh2tuan: [9000, 4500, ["AMY'S WINE HOUSE", 'PHÚ TÀI', 'TẤM BẾN ĐÌNH']], hh2vanhoa: [9000, 3500, ['TRUNG TÂM VĂN HÓA, THỂ THAO', 'TRỤ SỞ KHU PHỐ']],
   vtsosc: [9000, 3500, []], vtsdoi: [9000, 5000, ['UP', 'SHOWROOM']], vtslietsi: [9000, 5000, ['CÁ ĐUỐI', 'Cơm niêu', 'BÃI GIỮ XE']],
 };

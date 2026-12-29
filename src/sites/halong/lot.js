@@ -13,7 +13,7 @@ const DEEP = [-12,-16,-20,-23];
 export function levelFronts({ x0, z0, nx, nz, step }, h, land) {
   const edits = new Map();
   // The last two rows stand further back: forecourts level with the pavement in the photos of 19/5/2025.
-  for (const [start,end,offsets=[-16]] of [[994,1060],[1287,1399],[1681,1771],[2141,2159],[780,912,DEEP],[1985,2080,DEEP]]) {
+  for (const [start,end,offsets=[-16]] of [[994,1060],[1287,1399],[1681,1771],[2141,2159],[780,912,DEEP],[1985,2133,DEEP]]) {
     for (let s=start;s<=end;s+=2) for (const o of offsets) {
       const f=frame(s), [x,z]=f.at(o);
       const i=Math.round((x-x0)/step), j=Math.round((z-z0)/step);

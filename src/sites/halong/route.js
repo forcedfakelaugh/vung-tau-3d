@@ -58,13 +58,23 @@ export function coverHalong(cover) {
 // Frontage stations from local place data. Building corners, storeys and depths estimated from the street.
 // P&T Hotel has a landmark of its own: src/sites/pthotel.
 const lots = [
+  [751, 21.3, 17.3, 26.4, 'HA LONG HOTEL', '#e7decd', '#8b918e', -41.2],
+  [834, 17.8, 13.6, 15.4, '', '#44484b', '#282c30', -15.2],
   [854, 21, 14, 7, 'DAVID PIZZERIA', '#eee6d4', '#243c31'],
   // 989510903349125, 1381157316551312: nhà tôn xanh một tầng.
   [1643, 12, 5, 3.45, '', '#778b82', '#485f5d', -11],
   // 1863152891204379, 3485596308242563, 1757773741752449:
   // cổng ở sát hè, khối ba tầng trên lùi sau sân. Kích thước ước theo cửa.
   [1904, 19, 15, 13.6, '', '#626567', '#333b41', -14],
-  [2118, 16, 15, 16, '', '#ede9df', '#23516c'],
+  // H123–H125 theo mặt tiền đo, H126 chia nhịp theo ảnh 1894586231292468.
+  [2069.5, 9.2, 6.8, 3.8, '', '#deddd7', '#386694', -11.4],
+  [2077.1, 6, 7.5, 10.7, '', '#e9e9e4', '#386694', -11.4],
+  [2084.7, 9.2, 8, 7.4, '', '#d1d3d2', '#386694', -11.4],
+  [2093.6, 8.6, 13.5, 10.8, '', '#dedfdb', '#386694', -11.4],
+  [2102.2, 8.6, 13.5, 13.3, '', '#e8e8e3', '#386694', -11.4],
+  [2110.8, 8.6, 13.5, 11.5, '', '#d8dad8', '#386694', -11.4],
+  [2119.4, 8.6, 13.5, 13.4, '', '#ecebe5', '#386694', -11.4],
+  [2128, 8.6, 13.5, 11.1, '', '#d7d9d8', '#386694', -11.4],
   [2402, 23, 18, 13, '', '#fffaf0', '#ac9470'],
 ];
 export function section(name, start, end, focus, ride, off) {
@@ -100,6 +110,7 @@ export function section(name, start, end, focus, ride, off) {
   // 1035488402013727, 1874627603309764: không có hàng thân cao
   // giữa tường và bó vỉa. Giữ trống các nhánh đường ở cuối kè đá.
   if (start === 690) {
+    clear.push(strip(825,870,-7.3,-15.2));
     clear.push(strip(1064,1152,-7.3,-9.3),strip(1257,1290,-7.3,-9.3));
     for (let s=1066;s<1152;s+=4.4) {
       const [x,z]=frame(s).at(-10.5);
@@ -127,13 +138,20 @@ export function section(name, start, end, focus, ride, off) {
     for (const [a,b,offset,stations] of [
       [1630,1658,-9.5,[1633,1643,1652]], // 706633561729273
       [1860,1900,-9.25,[1866,1877,1887]], // 1219346826447012
-      [2056,2096,-8.25,[2062,2072,2083,2093]], // 9980752505318974, 1894586231292468
     ]) {
       clear.push(strip(a,b,-7.4,-9));
       for (const s of stations) {
         const [x,z]=frame(s).at(offset);
         garden.push([x-at[0],z-at[1],.94+.06*Math.sin(s),null,'bang',0,.52]);
       }
+    }
+  }
+  if (start === 1550) {
+    // Bàng trước hiên, thân cao và tán bẹt. Dọn cả tán tự sinh lẫn gốc trên hè.
+    clear.push(strip(2064.9,2132.3,-7.5,-24));
+    for (const s of [2071,2087,2103,2120]) {
+      const [x,z]=frame(s).at(-8.35);
+      garden.push([x-at[0],z-at[1],1.3,null,'bang',0,.54,.72]);
     }
   }
   if (start === 0) {

@@ -35,13 +35,13 @@ Mỗi lúc mở tối đa ba tuyến, mỗi tuyến một người làm. Lỗi n
 | 7 | Trần Hưng Đạo | xong vòng một | xong vòng một | xong vòng một | 12/16 | chờ ảnh đoạn 0–165 m và 715–1120 m từ đầu bắc; JOY, Chảnh House, dãy gần BỌT còn yếu |
 | 8 | Quang Trung | xong vòng hai | xong vòng hai | xong vòng hai | 9/13 | cây bách tán dải giữa mảnh hơn ảnh; điểm 1 cây che màn hình |
 | 9 | Ba Cu | xong vòng hai | xong vòng hai | xong vòng hai | 12/17 | chờ ảnh đoạn s 476 đến 1200 |
-| 10 | Thống Nhất | xong vòng hai | xong vòng hai | xong vòng hai | 21/31 | cổng trường ở điểm 8 chưa rõ; dãy s 1640 (21) khác nhịp nhà |
+| 10 | Thống Nhất | xong vòng hai | xong vòng hai | xong vòng hai | 23/31 | dãy s 1640 (21) khác nhịp nhà; nhà trắng mái cong bên phải điểm 29 chưa dựng |
 | 11 | Bình Giã | xong vòng ba | xong vòng ba | xong vòng ba | 17/29 | ảnh chỉ có một chuyến (31/1/2025); còn lại là nhà thường, dừng ở đây |
 | 12 | Võ Thị Sáu | xong vòng hai | xong vòng hai | xong vòng hai | 9/12 | bờ hồ Bàu Trũng, dãy quán mái bạt s 235, tên tháp hồng |
-| 13 | Hoàng Hoa Thám | xong vòng hai | xong vòng hai | xong vòng hai | 11/16 | chân tháp hồng điểm 7, nhà trắng điểm 4, dãy khách sạn điểm 15; logo DAVI, LUG, I-COOL |
+| 13 | Hoàng Hoa Thám | xong vòng hai | xong vòng hai | xong vòng hai | 11/16 | chân tháp hồng điểm 7 đã có cửa hàng nhưng cây còn thưa hơn ảnh, nhà trắng điểm 4, dãy khách sạn điểm 15; logo DAVI, LUG, I-COOL |
 | 14 | Phan Chu Trinh | xong vòng hai | xong vòng hai | xong vòng hai | 8/15 | s 0 đến 1262 chỉ có ảnh đêm nên màu ban ngày là đoán; năm quán bar chưa đọc rõ chữ |
-| 15 | Hạ Long | xong vòng ba | xong vòng ba | xong vòng ba | 13/19 | chấm lại 29/12/2026 (agy chấm khắt khe hơn: 4/19, trước khi sửa điểm 4 và 11); còn khối đen trắng bên phải (4), dãy quán dưới tán cây (10), taluy điểm 6 chưa khớp, phi lao điểm 14 còn thấp và tròn |
-| 16 | Trần Phú | xong vòng ba | xong vòng ba | xong vòng ba | 27/41 | chấm lại 29/12/2026 (agy chấm khắt khe hơn: 13/41, trước khi sửa điểm 36); còn nhà trắng và trụ đỏ đầu hẻm (10), nhà điểm 11, 12, 27, 33 |
+| 15 | Hạ Long | xong vòng ba | xong vòng ba | xong vòng ba | 15/19 | chấm lại 29/12/2026 (agy chấm khắt khe hơn: 4/19, trước khi sửa điểm 4, 10, 11); còn taluy điểm 6 chưa khớp, phi lao điểm 14 còn thấp và tròn |
+| 16 | Trần Phú | xong vòng ba | xong vòng ba | xong vòng ba | 28/41 | chấm lại 29/12/2026 (agy chấm khắt khe hơn: 13/41, trước khi sửa điểm 10, 36); còn nhà điểm 11, 12, 27, 33 |
 | 17 | 30 Tháng 4 | xong vòng hai | xong vòng hai | xong vòng hai | 27/65 | tán cây me lá còn to và sẫm hơn ảnh; Mắt Kính ở điểm 41 lệch vài mét; Cherry Pijama che Ly Ly (46); nhà xám điểm 26, 59 |
 | 18 | Nam Kỳ Khởi Nghĩa | chờ ảnh | chờ ảnh | đoán | chưa có ảnh | chờ ảnh |
 | 19 | Phạm Hồng Thái | xong vòng ba | xong vòng ba | xong vòng ba | 10/14 | biển Như Nguyễn còn khuất, MILANO COFFEE chưa dùng logo thật |

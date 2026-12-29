@@ -13,7 +13,7 @@ const { cos, sin, PI, hypot, max, min } = Math;
 const iron = '#273d40', gold = '#bb9864', milk = '#fff8d3', light = { glow: 1 }, fine = { fine: true };
 
 export default function coast(kit) {
-  const { T, R, grp, box, cyl, face } = tools(kit);
+  const { T, R, grp, box, cyl, face, extrude } = tools(kit);
   const { site, land, mesh, post } = kit, [X,Z] = site.at, root = grp(null);
   for (const [x,z,size,,kind] of site.garden) {
     if (['bang','phuong','philao','su'].includes(kind)) post(x,z,(kind==='philao' ? .2 : .3)*size);
@@ -191,7 +191,7 @@ export default function coast(kit) {
       kit.wall([...local(a,-9.77),...local(b,-9.77),...local(b,-12.07),...local(a,-12.07)]);
     }
   }
-  const spans = [[1064,1152,2.2],[1249,1274,2.8],[1280.7,1283.8,2.35],[1396,1458,2.7],[1469,1511,.38],
+  const spans = [[1064,1152,2.2],[1249,1274,2.8],[1280.7,1283.8,1.65],[1396,1458,2.7],[1469,1511,.38],
     [1533,1559,1.8],[1916,1974,2.6],[2181,2198,2.3],[2325,2334,2.2]];
   let stone;
   for (const [start,end,h] of spans) {
@@ -208,6 +208,26 @@ export default function coast(kit) {
     if (start===1249) {
       terrace(stone);
       continue;
+    }
+    if (start===1280.7) {
+      // 1874627603309764: bồn trắng và bảng nằm trên đảo nhỏ giữa hai lối xe.
+      const [x,z]=local(1282.25,-10.75), y=land(...local(1282.25,-9.6));
+      if ([-1.4,0,1.4].every(u=>[-9.85,-12.95].every(o=>free(...local(1282.25+u,o),.25)))) {
+        const g=grp(root,x,y,z,frame(1282.25).angle);
+        box(g,2.8,1.7,1.65,0,-1.06,0,'#eeeade');
+        box(g,2.7,.2,1.5,0,.58,0,'#596741');
+        for (let i=0;i<6;i++) {
+          const u=-1.08+i*.43;
+          ball(g,u,.84,.12,.29,'#6c803a');
+          ball(g,u,.99,.26,.1,i%2?'#e1b944':'#eace64');
+        }
+        for (const [u,z] of [[-.85,.8],[.78,.73]]) {
+          box(g,.39,.65,.09,u,.64,z,'#c7bca4',undefined,-.27);
+          box(g,.052,.94,.075,u,-.3,z,'#595a4b');
+        }
+        for (let i=0;i<5;i++)
+          ball(g,-1.05+i*.52,max(1.68,land(...local(1281.2+i*.52,-12.25))-y+.26),-1.52,.48,'#4c6337');
+      }
     }
     const stepped=start===1280.7;
     const n=Math.ceil((b-a)/(stepped ? 3.2 : 4.5));
@@ -396,6 +416,68 @@ export default function coast(kit) {
     const levels=[-w/2,0,w/2].map(u=>{const [a,b]=f.at(edge,u);return land(a-X,b-Z);});
     const g=grp(root,x,max(...levels),z,f.angle);
     const ivory='#fff9ec', glass={kind:'gloss',glow:.07};
+    if(s===751) {
+      // Chữ trên đầu hồi nam của khối cao sau Trạm Mực Nướng (633280073048569).
+      box(g,w,h+4,d,0,-4,-d/2,wall);
+      const end=grp(g,w/2,h,-d/2,PI/2);
+      for(const [side,span] of [[g,w],[end,d]]) {
+        const top=side===end ? 0 : h;
+        box(side,span+.12,.2,.18,0,top-.2,0,ivory);
+        for(let y=top-2.5;y>top-22;y-=3.05) {
+          const count=Math.floor(span/2.25);
+          for(let j=0;j<count;j++)
+            face(side,.65,1.25,span*((j+.5)/count-.5),y,.035,0,'#627075');
+        }
+      }
+      box(end,11,.87,.14,0,0,0,wall);
+      board(end,title,10.8,.82,.45,.075,wall,'#333e43');
+      continue;
+    }
+    if(s===834) {
+      // H056 cạnh David, đối chiếu 643282288673948 và 1433208481372988.
+      const dark='#282d31', pale='#cdd2d3', r=w/2;
+      const shell=[[-r,-d], [r,-d], [r,-1.45], [r-1.9,0], [-r,0]];
+      const upper=extrude(g,shell, h-4.2,dark);
+      upper.rotation.x=PI/2;
+      upper.position.y=h;
+      box(g,w-.8,9.2,d-.5,0,-5,-d/2,'#3a3e41');
+      face(g,w-1.3,3.1,-.12,1.78,-.19,0,'#232b2d');
+      const facet=(points,color)=>{
+        const geo=new T.BufferGeometry();
+        geo.setAttribute('position',new T.Float32BufferAttribute(points.flat(),3));
+        geo.computeVertexNormals();
+        g.add(mesh(geo,color));
+      };
+      // Mặt đường, từ xa tới gần: vát xám nhạt, mảng đen, tam giác trắng. Phía David để đen.
+      facet([[-r,5.2,.02],[-r+3.6,h,.02],[-r,h,.02]],'#b9c0c2');
+      facet([[-r+.3,4.6,.02],[r-1.9,4.6,.02],[r-1.9,h-2.4,.02]],pale);
+      continue;
+    }
+    if(s>=2069.5 && s<=2128) {
+      box(g,w,h+3,d,0,-3,-d/2,wall);
+      const bays=Math.round(w/2.7);
+      for(let j=0;j<bays;j++) {
+        const u=(j+.5)*w/bays-w/2;
+        face(g,w/bays-.25,2.7,u,1.5,.02,0,['#46555b','#7d8a8d','#303c41'][(j+Math.round(s))%3]);
+        for(let y=4.7;y<h-.9;y+=3.05) {
+          face(g,1.65,1.86,u,y,.025,0,'#58707a');
+          box(g,1.95,.16,.55,u,y-1.04,.23,ivory);
+        }
+      }
+      const r=w/2, front=2;
+      // Một tấm bạt mỗi căn, cùng độ vươn và cùng cao mép ngoài.
+      const awning=box(g,w,.09,hypot(front,.48),0,3.08,front/2,trim);
+      awning.rotation.x=Math.atan2(.48,front);
+      box(g,w,.15,.06,0,3,front,trim);
+      box(g,.075,3.06,.075,-r+.09,0,front,ivory);
+      bar(g,[-r,2.95,front],[0,2.76,front],.014,iron);
+      bar(g,[0,2.76,front],[r,2.95,front],.014,iron);
+      for(let j=1;j<7;j++) {
+        const u=w*(j/7-.5);
+        ball(g,u,2.7+Math.abs(u/r)*.19,front,.055,milk);
+      }
+      continue;
+    }
     if(s===1643) {
       box(g,w,h+3,d,0,-3,-d/2,wall);
       box(g,w+.4,.19,d+1,0,h,-d/2+.3,trim);
