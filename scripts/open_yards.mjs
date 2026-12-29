@@ -52,3 +52,29 @@ export function clearRoads(tiles, roads, room) {
     if (t.yards.length < n) { touched.add(i); gone += n - t.yards.length; } });
   return { touched, gone };
 }
+
+// Guessed walls and gates that hold on to nothing: after the cuts above, or because the next house stands further back, a gate was left alone on the pavement.
+// A run of guessed pieces stays only when both of its ends come within `reach` metres of a house or of a wall copied from a photo.
+export function dropLoose(tiles, reach) {
+  const C = 25, houses = new Map(), joints = new Map(), touched = new Set(), pieces = []; let gone = 0;
+  const add = (map, k, v) => (map.get(k) ?? map.set(k, []).get(k)).push(v);
+  const off = (x, z, [a, b, c, d]) => { const e = c - a, f = d - b, t = Math.min(Math.max(((x - a) * e + (z - b) * f) / (e * e + f * f || 1), 0), 1); return Math.hypot(x - a - e * t, z - b - f * t); };
+  const side = s => { for (let u = Math.floor((Math.min(s[0], s[2]) - reach) / C); u <= Math.floor((Math.max(s[0], s[2]) + reach) / C); u++) for (let v = Math.floor((Math.min(s[1], s[3]) - reach) / C); v <= Math.floor((Math.max(s[1], s[3]) + reach) / C); v++) add(houses, `${u},${v}`, s); };
+  tiles.forEach((t, i) => {
+    for (const [, , p] of t.buildings ?? []) for (let k = 0; k < p.length; k += 2) side([p[k], p[k + 1], p[(k + 2) % p.length], p[(k + 3) % p.length]]);
+    for (const w of t.yards ?? []) if (w[5]) side(w); else pieces.push({ i, w, up: null });
+  });
+  const root = p => { while (p.up) p = p.up; return p; };
+  for (const p of pieces) for (const e of [0, 2]) {      // pieces of one run share their end points, rounded to 0.1 m
+    const x = p.w[e], z = p.w[e + 1], end = { p, x, z, free: true }, u = Math.round(x), v = Math.round(z);
+    for (let a = u - 1; a <= u + 1; a++) for (let b = v - 1; b <= v + 1; b++) for (const o of joints.get(`${a},${b}`) ?? []) if (o.p !== p && Math.hypot(o.x - x, o.z - z) < .3) {
+      o.free = end.free = false; const m = root(o.p), n = root(p); if (m !== n) n.up = m;
+    }
+    add(joints, `${u},${v}`, end);
+  }
+  const loose = new Set();
+  for (const list of joints.values()) for (const { p, x, z, free } of list) if (free && !(houses.get(`${Math.floor(x / C)},${Math.floor(z / C)}`) ?? []).some(s => off(x, z, s) < reach)) loose.add(root(p));
+  const drop = new Set(pieces.filter(p => loose.has(root(p))).map(p => p.w));
+  tiles.forEach((t, i) => { const n = t.yards?.length; if (!n) return; t.yards = t.yards.filter(w => !drop.has(w)); if (t.yards.length < n) { touched.add(i); gone += n - t.yards.length; } });
+  return { touched, gone };
+}
