@@ -57,6 +57,10 @@ Nút Gửi chỗ này trong cùng bảng gửi hoặc chép một liên kết `?
 
 Nhấn M, chọn Bản đồ hoặc chạm bản đồ nhỏ khi lái xe. Kéo để di chuyển, cuộn hoặc chụm hai ngón tay để thay đổi tỷ lệ. Chọn một con đường, xem hướng xe rồi nhấn Đặt xe tại đây. Có thể đổi hướng trên đường hai chiều. Nhấn Esc hoặc M để đóng và giữ vị trí cũ. Khoảng cách tới địa danh được tính theo đường thẳng.
 
+## Âm thanh
+
+Nút loa hoặc phím `N` để bật, tắt; trình duyệt nhớ lựa chọn. Trình duyệt chỉ cho phát tiếng sau lần bấm đầu tiên. Mọi âm thanh do `src/sound.js` tạo ngay trên máy, không tải bản thu nào: sóng theo khoảng cách và hướng tới bờ, tiếng xe điện của người chơi, gió và lốp theo tốc độ, tiếng máy của tối đa 5 xe gần nhất (3 trên máy cảm ứng), còi thỉnh thoảng từ 6 giờ đến 21 giờ 30, chuông nhà thờ Công giáo trong khoảng 420 m vào 4:30 đến 5:30, 11:45 đến 12:15 và 17:00 đến 18:15 theo giờ trên thanh trượt. Vị trí nhà thờ lấy từ OpenStreetMap; giờ chuông là ước lượng.
+
 ## Kiểm tra công viên Bãi Sau
 
 Dùng `/?park=1&time=14` đến `/?park=32&time=14` để xem từng đoạn từ nam lên bắc. Tâm ảnh cách nhau 100 m tính dọc theo mép kè mô hình, kể cả khoảng ngang quảng trường. Góc nhìn có phần chồng lấn để kiểm tra các đoạn nối.

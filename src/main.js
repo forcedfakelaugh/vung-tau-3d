@@ -32,6 +32,7 @@ import { makeFurniture, KIND_NAMES } from './furniture.js';
 import { lean } from './facadeMesh.js';
 import { Q, lean as gon, makeGovernor, small, touch } from './quality.js';
 import { makeDive } from './dive.js';
+import { makeSound } from './sound.js';
 import { readView, streetStops, doorStops, streetTitle } from './search.js';
 import { makeFinder } from './finder.js';
 import { distant, farOff, merge, sortCoast } from './leaner.js';
@@ -203,6 +204,7 @@ function openView(v) {                                     // a link somebody se
   const spot = v && ride.stay(v); if (!spot) return false;
   rideUI(true); ride.see(v.kind === 'sau'); ride.enter(null, spot); return true;
 }
+const sound = makeSound({ land, camera, ride, hour: () => hour, traffic: () => traffic, still, small, button: $('sound') });
 const shortcuts = $('shortcuts');
 const showLifeState = () => { $('lifeState').textContent = streetLife.enabled ? '(đang bật)' : '(đang tắt)'; };
 $('closeShortcuts').onclick = () => shortcuts.close();
@@ -216,6 +218,7 @@ addEventListener('keydown', e => {
   const help = e.key === '/' || e.key === '?';
   if (shortcuts.open) e.stopImmediatePropagation();
   if (e.code === 'KeyF' && !atlas.open && !shortcuts.open) { e.preventDefault(); if (!e.repeat) finder.show(); return; }
+  if (e.code === 'KeyN' && !e.repeat) { e.preventDefault(); return sound.toggle(); }
   if (!help && (e.code !== 'KeyT' || atlas.open)) return;
   e.preventDefault();
   if (e.repeat) return;
@@ -386,6 +389,7 @@ world.onShown = air.touched;
 const seen = { p: new THREE.Vector3(), q: new THREE.Quaternion(), hour: -1 }; let calm = false;      // nothing but the town itself moves
 let last = performance.now(), shown = false, shownAt = 0, drawn = 0; air.warm(scene);     // drawn: 0 waits for the nearest tiles, 1 for their shaders, 2 pictures
 renderer.setAnimationLoop(now => {
+  sound.update(now, atlas.open || shortcuts.open || finder.open || lost);
   if (atlas.open || shortcuts.open || finder.open || lost) { last = now; return governor.pause(); }
   if (governor.skip(now, calm)) return;
   const dt = Math.min((now - last) / 1000, .1); last = now; governor.begin(now);
@@ -445,4 +449,4 @@ renderer.setAnimationLoop(now => {
   if (!shown) { shown = true; shownAt = performance.now(); $('load').classList.add('done'); shownOnce(); }
   governor.end(now, calm);
 });
-if (import.meta.env.DEV) { window.__app = { governor, Q, world, streets, buildings, land, collider, khu5, sites, loaded, scene, camera, renderer, controls, uniforms, city, ctx, parts, air, setTime, go, get furniture() { return furniture; }, get traffic() { return traffic; }, get people() { return people; } }; window.__THREE = THREE; window.__info = renderer.info; window.__ride = ride; window.__cam = ([a, b, c, d, e, f]) => { camera.position.set(a, b, c); controls.target.set(d, e, f); }; }
+if (import.meta.env.DEV) { window.__app = { sound, governor, Q, world, streets, buildings, land, collider, khu5, sites, loaded, scene, camera, renderer, controls, uniforms, city, ctx, parts, air, setTime, go, get furniture() { return furniture; }, get traffic() { return traffic; }, get people() { return people; } }; window.__THREE = THREE; window.__info = renderer.info; window.__ride = ride; window.__cam = ([a, b, c, d, e, f]) => { camera.position.set(a, b, c); controls.target.set(d, e, f); }; }

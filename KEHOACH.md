@@ -63,7 +63,8 @@ Việc không thuộc riêng một tuyến, giữ nguyên từ kế hoạch cũ.
 - [ ] Hẻm chưa có ảnh: theo kiểu nhà của khu lân cận, ghi là đoán
 - [x] Hòn Bà lúc thủy triều xuống ra được (28/12/2026, `src/tide.js`, `src/reef.js`)
 - [ ] Quán ăn, xe đẩy, chợ đông theo giờ; thuyền thúng, ghe cá ở Bến Đá
-- [ ] Âm thanh: sóng, xe máy, chợ, chuông nhà thờ
+- [x] Âm thanh: sóng, gió, xe máy, còi, chuông nhà thờ (`src/sound.js`)
+- [ ] Âm thanh: tiếng chợ (cần bản thu thật có giấy phép)
 - [ ] Mưa, mùa gió, lễ Tết, Lễ hội Nghinh Ông
 - [ ] Nút "Chỗ này chưa đúng": gửi vị trí, hướng nhìn và một câu góp ý
 - [ ] Gửi ảnh nhà mình, phố mình, có duyệt trước khi dùng
