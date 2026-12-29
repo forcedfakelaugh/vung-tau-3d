@@ -89,13 +89,14 @@ export function street(kit) {
   const spray = new T.PlaneGeometry(1, 1).translate(.5, 0, 0).rotateX(-PI/2);
   // Bare dark trunks: the white wraps of older photographs are gone in November 2024.
   const bark = kit.paint(64,256,(g,w,h) => {
-    g.fillStyle = '#544a41'; g.fillRect(-3,-3,w+6,h+6);
+    g.fillStyle = '#453b33'; g.fillRect(-3,-3,w+6,h+6);
   });
   function tree(x,y,z) {
     const r = .15 + random()*.05, h = 8 + random()*3.2;
-    add(trunk,'#ffffff',x,y+1.85,z,r,3.7,r,{cell:bark});
-    const base = y + 1.75, height = h + 1.5;
-    add(crown, '#20382a', x,base+height*.5,z,.5,height,.5);
+    // Bare up to where the braces hold it; the core carries on from the trunk, never wider than it.
+    add(trunk,'#ffffff',x,y+2.6,z,r,5.2,r,{cell:bark});
+    const base = y + 2.65, height = h + .6;
+    add(crown, '#2f2a22', x,base+height*.5+.3,z,r,height-.6,r);
     for (let k = 0; k < 12; k++) {
       const branches = k < 4 ? 6 : k < 8 ? 4 : 3, t = k / 12, span = 2.05 * (1-t) ** .7 + .1;
       for (let j = 0; j < 6; j++) {
@@ -116,16 +117,20 @@ export function street(kit) {
     }
     post(x,z,r);
   }
-  // One asphalt-facing riser and one top lip per side, with a grass
-  // strip between them. Each cross section follows both roads and the DEM.
+  // The median rises in two steps on both sides (1096518518834501, 1228937438373561,
+  // 726759876347089): the road's own painted kerb, a strip of concrete, then this
+  // second painted kerb round the grass. `half`: from the middle to the asphalt.
+  const ROAD = 5, STEP = .85, LIP = .19;                    // half a carriageway; asphalt to second kerb; top of the road's kerb
   const points = [], colors = [], indices = [];
   function quad(a,b,c,d,color) {
     const rgb = new T.Color(color), i = points.length/3;
     indices.push(i,i+1,i+2,i+2,i+3,i);
     for (const p of [a,b,c,d]) { points.push(...p); colors.push(rgb.r,rgb.g,rgb.b); }
   }
-  function section(x,z,nx,nz,r) {
-    return [[-r,0],[-r,.31],[-r+.14,.31],[r-.14,.31],[r,.31],[r,0]]
+  const RED = '#a5303a', PALE = '#cbc7bd', GRASS = '#81984c', CONCRETE = '#a29c90';
+  function section(x,z,nx,nz,half) {
+    const r = half-STEP, e = half-LIP;
+    return [[-e,.17],[-r,.17],[-r,.36],[-r+.16,.36],[r-.16,.36],[r,.36],[r,.17],[e,.17]]
       .map(([d,h]) => [x+nx*d,land(x+nx*d,z+nz*d)+h,z+nz*d]);
   }
   for (const at of [168,321]) { const [x,z] = spot(at,7.2), [u,v] = spot(at+1,7.2); advert(x-X,z-Z,u-x,v-z); }
@@ -139,19 +144,25 @@ export function street(kit) {
       if (split && s > 15) {
         const [u,v,gap] = closest(x+X,z+Z,inland);
         const mx = (x+u-X)/2, mz = (z+v-Z)/2;
-        const r = min(2.3,gap/2-5.5,closest(mx+X,mz+Z,route)[2]-5.5);
-        if (r > .43 && free(mx,mz,r+.08)) {
-          const next = section(mx,mz,(u-X-x)/gap,(v-Z-z)/gap,r);
+        const half = min(2.8,gap/2-ROAD,closest(mx+X,mz+Z,route)[2]-ROAD);
+        // Look ahead and behind: it stops with the road's own kerb at each crossing.
+        const open = d => free(mx+dx/len*d,mz+dz/len*d,half-.62);
+        if (half > 1.1 && open(0) && open(1.9) && open(-1.9)) {
+          const next = section(mx,mz,(u-X-x)/gap,(v-Z-z)/gap,half);
           if (last) {
-            const paint = Math.floor(s/1.25)%2 ? '#e4dfcb' : '#be5342';
-            for (let j=0; j<5; j++) quad(last[j],last[j+1],next[j+1],next[j],j===2?'#81984c':paint);
-          }
+            const paint = Math.floor(s/1.25)%2 ? PALE : RED;
+            const colors = [CONCRETE,paint,paint,GRASS,paint,paint,CONCRETE];
+            colors.forEach((c,j) => quad(last[j],last[j+1],next[j+1],next[j],c));
+          } else quad(next[1],next[6],next[5],next[2],PALE);
           last = next;
           if (s-planted >= 6.4) {
             (count++%5===2 ? globes : tree)(mx,land(mx,mz)+.23,mz);
             planted = s;
           }
-        } else last = null;
+        } else {
+          if (last) quad(last[6],last[1],last[2],last[5],PALE);
+          last = null;
+        }
       }
 
       // Turn the warm lamps towards traffic. The lower white clusters

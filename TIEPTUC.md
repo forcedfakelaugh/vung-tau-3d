@@ -26,6 +26,7 @@ Cập nhật 28/12/2026. Xong việc nào thì sửa file này trong cùng commi
 - 28/12/2026: quảng trường Trưng Vương dựng lại theo ảnh Mapillary 3/8/2024 và ảnh Wikimedia Commons cũ hơn: cổng vòm có màn hình, quầy tròn, chữ nổi "VŨNG TÀU 2026" (chủ dự án chọn năm), bãi nhựa giữa hai đảo, bể dài với cột quả cầu hồng, cọ, hai cây lớn ở Trưng Nhị (`src/sites/trungvuong`). Đoán: vị trí và chiều cao dãy chữ, mặt bãi, cây ở giữa đảo trong. Còn lại: một gờ bó vỉa thừa trước vạch qua đường phía Trần Hưng Đạo; nhà hai bên Trưng Trắc, Trưng Nhị nhiều chỗ còn tường trống hoặc biển cũ.
 - 29/12/2026: hàng cỏ cắt của địa danh (`T.hedge` trong `src/sites/tools.js`) cao tới 1,2 m thì xe chạy xuyên được, như ở con lươn; cao hơn vẫn chặn.
 - 29/12/2026: dọn mã, hình không đổi (891 dấu vân giống hệt): bộ công cụ chép ở 11 địa danh gom về `tools.js`, `solids.js`, `seafront.js`, `boats.js` trong `src/sites`, và `src/builder.js`. Chưa làm: định dạng lại dòng dài bằng Prettier, thêm ESLint; `face` và vòng dựng nhà còn chép ở `cellphones`, `trihai`, `fptshop`, `implant`, `scb`.
+- 29/12/2026: con lươn Quang Trung có hai bậc bó vỉa đỏ trắng như ảnh 9/11/2024 (`src/sites/quangtrung/street.js`): bậc ngoài do `src/ground.js` vẽ, bậc trong và dải bê tông do địa danh dựng, dừng lại cùng chỗ ở ngã tư. Thân bách tán để trần tới tầng cành đầu, bỏ khối xanh bọc thân.
 
 ## Phạm Hồng Thái: còn lại sau vòng một
 Tài liệu ở `../vung-tau-3d-data/tuyen/pht/`: `moc.md` danh sách mốc, `lech.md` sai số GPS. So ảnh dùng thư mục `khop/` (vị trí máy đã chỉnh), không dùng `photos.json` gốc.
